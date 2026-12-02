@@ -405,11 +405,15 @@ label.f{margin-bottom:var(--sp-4)}
 /* ===== v2：header 縮小、回到頂部、篩選面板、分頁、首頁區塊、交流版、刪除帳號、客服、後台 ===== */
 header.top{transition:background .2s,border-color .2s,padding .2s}
 header.top .wrap{transition:max-width .25s,height .25s,border-radius .25s,box-shadow .25s,background .25s}
-header.top.compact{background:transparent;border-bottom-color:transparent;backdrop-filter:none;padding-top:8px}
-header.top.compact .wrap{max-width:860px;height:52px;background:rgba(244,240,226,.97);border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 24px rgba(31,46,61,.14);padding:0 10px 0 16px;backdrop-filter:blur(8px)}
+header.top.compact{background:rgba(244,240,226,.97);box-shadow:0 4px 14px rgba(31,46,61,.10)}
+header.top.compact .wrap{height:44px}
 header.top.compact .reg,header.top.compact .uname{display:none}
-header.top.compact .logo{font-size:17px}
-@media (max-width:900px){header.top.compact .wrap{max-width:calc(100% - 16px)}}
+header.top.compact .logo{font-size:16px}
+header.top.compact .logo i{width:26px;height:26px;font-size:13px}
+@media (min-width:901px){header.top.compact nav.main a{padding:4px 10px;font-size:13px}}
+header.top.compact .userbox .btn.sm{padding:4px 12px}
+header.top.compact .avatar{width:28px;height:28px;font-size:13px}
+@media (max-width:900px){header.top.compact nav.main{top:44px}}
 #totop{position:fixed;right:22px;bottom:22px;z-index:60;width:48px;height:48px;border-radius:50%;border:none;background:var(--brand-pressed);color:#fff;font-size:20px;box-shadow:0 8px 20px rgba(31,46,61,.25);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}
 #totop.show{opacity:1;transform:none;pointer-events:auto}
 #totop:hover{background:var(--brand-hover)}
