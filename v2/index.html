@@ -407,7 +407,7 @@ header.top{transition:background .2s,border-color .2s,padding .2s}
 header.top .wrap{transition:max-width .25s,height .25s,border-radius .25s,box-shadow .25s,background .25s}
 header.top.compact{background:rgba(244,240,226,.97);box-shadow:0 4px 14px rgba(31,46,61,.10)}
 header.top.compact .wrap{height:44px}
-header.top.compact .reg,header.top.compact .uname{display:none}
+header.top.compact .uname{display:none}
 header.top.compact .logo{font-size:16px}
 header.top.compact .logo i{width:26px;height:26px;font-size:13px}
 @media (min-width:901px){header.top.compact nav.main a{padding:4px 10px;font-size:13px}}
@@ -554,7 +554,7 @@ body.admin-mode #totop{right:18px}
    - 純前端：資料存在瀏覽器 localStorage（可按頁尾「重設示範資料」）
    - 示範帳號：學生 demo@nthu.edu.tw / 123456　後台 admin / admin123
    ========================================================= */
-const KEY='xuezu_demo_v3';
+const KEY='xuezu_demo_v4';
 const ZONES=['光復建功生活圈','交大大學路','南大校區','金山關新'];
 const TYPES=['獨立套房','分租套房','雅房','整層住家'];
 const TAGS=['近校區','含網路','有電梯','可開伙','可養寵','有陽台','垃圾代收','機車位','含水電','管理員'];
@@ -647,7 +647,7 @@ function seed(){
     compare:{U1:[]}, finalPick:{}, checklists:{}, carry:{}, viewed:{U1:['L1','L5','L4']},
     session:null, admin:false,
     admins:[{id:'admin',pw:'admin123',email:'admin@xuezu.tw',name:'系統管理員'}],
-    adminLogs:[], postDraft:null
+    adminLogs:[], postDraft:null, myProps:[]
   };
 }
 function dstr(off){const d=new Date(Date.now()+off*864e5);return d.toISOString().slice(0,10)}
@@ -655,6 +655,7 @@ function dstr(off){const d=new Date(Date.now()+off*864e5);return d.toISOString()
 /* ---------- state ---------- */
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){S=seed()}
+S.myProps=S.myProps||[];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('瀏覽器儲存空間已滿，照片可能未保存')}}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -729,7 +730,7 @@ function renderHeader(path){
   document.body.classList.remove('admin-mode');
   const unread=u?u.notices.filter(n=>!n.read).length:0;
   const nav=[['/','找房'],['/guide','看屋須知'],['/compare','看房比較'],['/forum','交流版'],['/faq','常見QA'],['/support','客服中心']];
-  const cp=/^(records|record)/.test(path)?'/compare':'/'+path;
+  const cp=/^(records|record|property)/.test(path)?'/compare':'/'+path;
   const on=p=>cp===p||(p!=='/'&&cp.startsWith(p))?'on':'';
   $('#hdr').innerHTML=`<div class="wrap">
    <a class="logo" href="#/"><i>學</i>學租圈</a>
@@ -749,7 +750,7 @@ function render(){
   let html='';const p0=parts[0]||'';
   try{
     if(p0==='admin') html=vAdmin(parts,q);
-    else html=({'':vHome,listing:vListing,guide:vGuide,records:vRecords,record:vRecordForm,compare:vCompare,forum:vForum,post:vPost,support:vSupport,login:vLogin,register:vRegister,forgot:vForgot,me:vMe,terms:vTerms,faq:vFaq}[p0]||v404)(parts,q);
+    else html=({'':vHome,listing:vListing,guide:vGuide,records:vRecords,record:vRecordForm,compare:vCompare,forum:vForum,post:vPost,support:vSupport,login:vLogin,register:vRegister,forgot:vForgot,me:vMe,terms:vTerms,faq:vFaq,property:vProperty}[p0]||v404)(parts,q);
   }catch(err){console.error(err);html=`<div class="wrap page-head"><h1>發生錯誤</h1><p>${esc(err.message)}</p></div>`}
   $('#app').innerHTML=html+(p0==='admin'?'':footer());
   window.scrollTo(0,0);
@@ -991,27 +992,27 @@ function rName(r){return r.mode==='pick'&&L(r.listingId)?L(r.listingId).title:(r
 function rRent(r){return r.mode==='pick'&&L(r.listingId)?L(r.listingId).price:Number(r.manual&&r.manual.rent)||0}
 function vRecordForm(parts,q){
   const o=owner();
-  if(parts[1]==='edit'){const r=S.records.find(x=>x.id===parts[2]&&x.owner===o);if(!r)return v404();RF=JSON.parse(JSON.stringify(r))}
+  if(RF_KEEP&&RF){RF_KEEP=false}
+  else if(parts[1]==='edit'){const r=S.records.find(x=>x.id===parts[2]&&x.owner===o);if(!r)return v404();RF=JSON.parse(JSON.stringify(r))}
   else{RF=blankRecord();if(q.get('listing')){RF.listingId=q.get('listing')}}
+  if(q.get('prop')&&S.myProps.some(m=>m.id===q.get('prop')&&m.owner===o)){RF.propId=q.get('prop');RF.listingId=''}
   const carry=S.carry[o]||[];
   if(carry.length){carry.forEach(n=>{if(!RF.checks.some(c=>c.name===n))RF.checks.push({name:n,v:''})});S.carry[o]=[];save();setTimeout(()=>toast(`已帶入 ${carry.length} 項看屋須知勾選項目`),200)}
   const u=cur();
   const favs=u?u.favs:[];const viewed=S.viewed[o]||[];
   const opt=(ids,label)=>ids.length?`<optgroup label="${label}">${ids.map(id=>L(id)).filter(Boolean).map(l=>`<option value="${l.id}" ${RF.listingId===l.id?'selected':''}>${esc(l.title)}（${money(l.price)}）</option>`).join('')}</optgroup>`:'';
   const others=S.listings.map(l=>l.id).filter(id=>!favs.includes(id)&&!viewed.includes(id));
+  const mine=S.myProps.filter(m=>m.owner===o&&m.status==='saved');const selId=RF.propId||RF.listingId;
+  const myOpt=mine.length?`<optgroup label="✎ 我手動新增的物件">${mine.map(m=>`<option value="${m.id}" ${selId===m.id?'selected':''}>${esc(propName(m))}${m.rent?'（'+money(m.rent)+'）':''}</option>`).join('')}</optgroup>`:'';
   return `<div class="wrap" style="max-width:860px">
    <div class="page-head"><div class="crumb"><a href="#/compare">看房紀錄比較</a> › <a href="#/records">我的看房紀錄</a> › ${RF.id?'編輯':'新增'}</div><h1 style="margin-top:6px">${RF.id?'編輯':'新增'}現場看房紀錄</h1>
    ${!u?`<div class="hint" style="margin-top:10px"><span>你目前未登入，紀錄會先<b>暫存在這台裝置</b>。登入後會自動雲端同步。</span><a class="btn dark sm" href="#/login?r=/records">登入</a></div>`:''}</div>
    <form data-form="record" class="card" novalidate>
     <div class="fsec"><h3><span class="num">1</span>選擇關聯物件</h3>
-     <div class="seg" style="margin-bottom:12px"><button type="button" class="${RF.mode==='pick'?'on':''}" data-act="rmode" data-v="pick">從已收藏／已瀏覽選擇</button><button type="button" class="${RF.mode==='manual'?'on':''}" data-act="rmode" data-v="manual">手動輸入物件資訊</button></div>
-     <div id="pick-box" class="${RF.mode==='pick'?'':'hide'}"><label class="f">物件 <em>*</em></label>
-      <select class="in" name="listingId"><option value="">請選擇物件</option>${opt(favs,'♥ 已收藏')}${opt(viewed.filter(x=>!favs.includes(x)),'👀 最近瀏覽')}${opt(others,'其他房源')}</select><div class="err" data-err="listing"></div></div>
-     <div id="manual-box" class="grid3 ${RF.mode==='manual'?'':'hide'}">
-      <div><label class="f">物件名稱 <em>*</em></label><input class="in" name="mname" value="${esc(RF.manual.name)}" placeholder="例：光復路頂加套房"><div class="err" data-err="mname"></div></div>
-      <div><label class="f">地址／路段</label><input class="in" name="maddr" value="${esc(RF.manual.addr)}"></div>
-      <div><label class="f">月租金</label><input class="in" name="mrent" type="number" min="0" value="${esc(RF.manual.rent)}"></div>
-     </div></div>
+     <div id="pick-box"><label class="f" for="rec-obj">從已收藏／已瀏覽物件選擇 <em>*</em></label>
+      <select class="in" name="listingId" id="rec-obj"><option value="">請選擇物件</option>${myOpt}${opt(favs,'♥ 已收藏')}${opt(viewed.filter(x=>!favs.includes(x)),'👀 最近瀏覽')}${opt(others,'其他房源')}<option value="__new__">＋ 找不到物件？手動新增物件</option></select><div class="err" data-err="listing"></div>
+      <div class="small muted" style="margin-top:6px">清單裡沒有你看的房子？<a href="javascript:void 0" data-act="prop-new">手動新增物件 →</a></div></div>
+    </div>
     <div class="fsec"><h3><span class="num">2</span>看房基本資訊</h3>
      <div class="grid2"><div><label class="f">看房日期 <em>*</em></label><input class="in" type="date" name="date" value="${esc(RF.date)}"><div class="err" data-err="date"></div></div>
      <div><label class="f">看房時間</label><input class="in" type="time" name="time" value="${esc(RF.time)}"></div></div>
@@ -1048,15 +1049,65 @@ after.record=()=>{
 function compress(file,cb){
   const rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=()=>{const m=640,s=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.7))};img.src=rd.result};rd.readAsDataURL(file)
 }
+let RF_KEEP=false,RF_RET='';
+const DISTRICTS=['新竹市東區','新竹市北區','新竹市香山區','新竹縣竹北市','新竹縣寶山鄉','新竹縣竹東鎮','新竹縣新豐鄉','其他'];
+const propAddr=m=>`${m.district||''}${m.street||''}${m.lane?m.lane+'巷':''}${m.alley?m.alley+'弄':''}${m.no?m.no+'號':''}${m.floor?' '+m.floor:''}`.trim();
+const propName=m=>m.name||`${m.street||''}${m.no?m.no+'號':''}`||'（未命名物件）';
+/* 把選到的物件寫進 RF：平台房源用 listingId，手動新增的物件用 propId */
+function applyObj(v){if(v&&v.startsWith('M')){const m=S.myProps.find(x=>x.id===v);RF.propId=v;RF.listingId='';RF.mode='manual';if(m)RF.manual={name:propName(m),addr:propAddr(m),rent:m.rent||''}}
+  else{RF.listingId=v==='__new__'?'':v;RF.propId='';RF.mode='pick'}}
+function collectRF(){const f=document.querySelector('form[data-form=record]');if(!f)return;
+  RF.date=f.date.value;RF.time=f.time.value;RF.impression=f.impression.value;RF.prosText=f.prosText.value;RF.consText=f.consText.value;RF.notes=f.notes.value}
+function goPropNew(){collectRF();RF_KEEP=true;RF_RET=parse().path==='record/new'||parse().path.startsWith('record/edit')?'/'+parse().path:'/record/new';go('/property/new')}
+let PF=null;
+function vProperty(parts){
+  const o=owner();
+  if(parts[1]==='edit'){const m=S.myProps.find(x=>x.id===parts[2]&&x.owner===o);if(!m)return v404();PF={...m}}
+  else PF={id:null,name:'',district:'',street:'',lane:'',alley:'',no:'',floor:'',rent:'',status:'draft'};
+  const drafts=S.myProps.filter(m=>m.owner===o&&m.status==='draft'&&m.id!==PF.id);
+  const fld=(k,label,req,ph,type='text')=>`<div><label class="f" for="pf-${k}">${label}${req?' <em>*</em>':' <span class="tiny muted">（選填）</span>'}</label><input class="in" id="pf-${k}" name="${k}" type="${type}" value="${esc(PF[k])}" placeholder="${ph}" ${type==='number'?'min="0" step="100"':''}><div class="err" data-perr="${k}"></div></div>`;
+  return `<div class="wrap" style="max-width:760px">
+   <div class="page-head"><div class="crumb"><a href="#/compare">看房紀錄比較</a> › <a href="#${RF_RET||'/record/new'}" data-act="prop-back">新增現場看房紀錄</a> › 手動新增物件</div>
+    <h1 style="margin-top:6px">${PF.id?'編輯':'手動新增'}物件</h1><p>平台上找不到你看的房子時，在這裡輸入物件資訊。這個物件只有你看得到，存好後會回到看房紀錄並自動選好。</p></div>
+   ${drafts.length?`<div class="hint" style="margin-bottom:14px"><span>你有 ${drafts.length} 筆未完成的物件草稿：${drafts.map(d=>`<a href="#/property/edit/${d.id}">${esc(propName(d))}</a>`).join('、')}</span></div>`:''}
+   <form class="card stack" data-form="property" novalidate>
+    <div class="fsec" style="border:none;padding-top:0"><h3><span class="num">1</span>物件名稱</h3>
+     ${fld('name','物件名稱',false,'例：光復路頂加套房（沒填會用地址當名稱）')}</div>
+    <div class="fsec"><h3><span class="num">2</span>輸入地址</h3>
+     <div class="grid2">
+      <div><label class="f" for="pf-district">行政區 <em>*</em></label><select class="in" id="pf-district" name="district"><option value="">請選擇行政區</option>${DISTRICTS.map(d=>`<option ${PF.district===d?'selected':''}>${d}</option>`).join('')}</select><div class="err" data-perr="district"></div></div>
+      ${fld('street','街道',true,'例：光復路二段')}
+     </div>
+     <div class="grid3" style="margin-top:12px">${fld('lane','巷',false,'例：101')}${fld('alley','弄',false,'例：5')}${fld('no','門牌號',true,'例：12')}</div>
+     <div class="grid2" style="margin-top:12px">${fld('floor','樓層／室',true,'例：3F 之 2、305 室')}<div></div></div>
+     <p class="small muted" style="margin-top:8px">完整地址預覽：<b id="pf-preview">${esc(propAddr(PF))||'—'}</b></p></div>
+    <div class="fsec"><h3><span class="num">3</span>月租金</h3><div class="grid2">${fld('rent','月租金（元）',false,'例：7500','number')}<div></div></div></div>
+    <div class="save-bar">
+     <button type="button" class="btn ghost" data-act="prop-back">取消，回看房紀錄</button>
+     <button type="button" class="btn ghost" data-act="prop-save" data-v="draft">儲存為草稿</button>
+     <button type="button" class="btn pri" data-act="prop-save" data-v="saved">儲存物件</button>
+    </div>
+   </form></div>`
+}
+function saveProp(kind){const f=document.querySelector('form[data-form=property]');const v=k=>f[k].value.trim();
+  ['name','district','street','lane','alley','no','floor','rent'].forEach(k=>PF[k]=v(k));PF.rent=PF.rent?Number(PF.rent):'';
+  document.querySelectorAll('[data-perr]').forEach(e=>e.textContent='');f.querySelectorAll('.in.bad').forEach(e=>e.classList.remove('bad'));
+  if(kind==='saved'){const req=[['district','行政區'],['street','街道'],['no','門牌號'],['floor','樓層／室']].filter(([k])=>!PF[k]);
+    if(req.length){req.forEach(([k])=>{f[k].classList.add('bad');document.querySelector(`[data-perr=${k}]`).textContent='此為必填欄位'});
+      toast('儲存失敗：資料不完整，請填寫必填欄位');f[req[0][0]].focus();return}}
+  PF.status=kind;PF.owner=owner();PF.updated=new Date().toISOString();
+  if(!PF.id){PF.id=nid('M');S.myProps.push(PF)}else{const i=S.myProps.findIndex(m=>m.id===PF.id);S.myProps[i]=PF}
+  save();
+  if(kind==='draft'){toast('物件已儲存為草稿，完成後才能用在看房紀錄');if(RF)RF_KEEP=true;return go(RF_RET||'/record/new')}
+  toast(`已新增物件「${propName(PF)}」，並幫你選好了`);if(RF)RF_KEEP=true;go((RF_RET||'/record/new')+'?prop='+PF.id)}
 function saveRecord(kind){
   const f=document.querySelector('form[data-form=record]');
-  RF.listingId=f.listingId.value;RF.manual={name:f.mname.value.trim(),addr:f.maddr.value.trim(),rent:f.mrent.value};
+  applyObj(f.listingId.value);
   RF.date=f.date.value;RF.time=f.time.value;RF.impression=f.impression.value.trim();RF.prosText=f.prosText.value.trim();RF.consText=f.consText.value.trim();RF.notes=f.notes.value.trim();
   document.querySelectorAll('[data-err]').forEach(e=>e.textContent='');document.querySelectorAll('.in.bad').forEach(e=>e.classList.remove('bad'));
   if(kind!=='draft'){
     const errs=[];
-    if(RF.mode==='pick'&&!RF.listingId){errs.push('listing');f.listingId.classList.add('bad')}
-    if(RF.mode==='manual'&&!RF.manual.name){errs.push('mname');f.mname.classList.add('bad')}
+    if(!RF.listingId&&!RF.propId){errs.push('listing');f.listingId.classList.add('bad')}
     if(!RF.date){errs.push('date');f.date.classList.add('bad')}
     if(!RF.overall)errs.push('overall');
     if(!RF.photos.length)errs.push('photo');
@@ -1399,7 +1450,7 @@ function deleteAccount(u){
   S.posts=S.posts.filter(p=>!(p.uid===id&&p.status!=='published'));
   S.posts.forEach(p=>{if(p.uid===id){p.uid=null;p.author='已註銷用戶'}
     p.comments=p.comments.filter(c=>!(c.uid===id&&c.status!=='shown'));p.comments.forEach(c=>{if(c.uid===id){c.uid=null;c.author='已註銷用戶'}})});
-  S.records=S.records.filter(r=>r.owner!==id);
+  S.records=S.records.filter(r=>r.owner!==id);S.myProps=S.myProps.filter(m=>m.owner!==id);
   ['checklists','compare','finalPick','viewed','carry'].forEach(k=>{if(S[k])delete S[k][id]});
   S.tickets=S.tickets.filter(t=>normEmail(t.account)!==em);
   S.users=S.users.filter(x=>x.id!==id);
@@ -1411,6 +1462,7 @@ function loginAs(u){
   let moved=0;S.records.forEach(r=>{if(r.owner===g){r.owner=u.id;moved++}});
   if(S.checklists[g]&&S.checklists[g].length&&(!S.checklists[u.id]||!S.checklists[u.id].length))S.checklists[u.id]=S.checklists[g];delete S.checklists[g];
   if(S.carry[g]&&S.carry[g].length){S.carry[u.id]=S.carry[g];delete S.carry[g]}
+  S.myProps.forEach(m=>{if(m.owner===g)m.owner=u.id});
   if(S.compare[g]){S.compare[u.id]=[...new Set([...(S.compare[u.id]||[]),...S.compare[g]])].slice(0,4);delete S.compare[g]}
   if(S.viewed[g]){S.viewed[u.id]=[...new Set([...S.viewed[g],...(S.viewed[u.id]||[])])];delete S.viewed[g]}
   save();return moved
@@ -1630,7 +1682,9 @@ const A={
   'carry-local':()=>{S.carry.guest=getChecklist().filter(i=>i.checked).map(i=>i.name);save();closeModal();go('/record/new')},
   'carry-login':()=>{S.carry.guest=getChecklist().filter(i=>i.checked).map(i=>i.name);save();closeModal();go('/login?r=/record/new')},
   // record form
-  rmode:t=>{RF.mode=t.dataset.v;t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));$('#pick-box').classList.toggle('hide',RF.mode!=='pick');$('#manual-box').classList.toggle('hide',RF.mode!=='manual')},
+  'prop-new':()=>goPropNew(),
+  'prop-save':t=>saveProp(t.dataset.v),
+  'prop-back':(t,e)=>{e.preventDefault();if(RF)RF_KEEP=true;go(RF_RET||'/record/new')},
   star:t=>{const k=t.dataset.k,v=+t.dataset.v;if(k==='overall'){RF.overall=v;$('#ov-t').textContent=v+' / 5'}else RF.ratings[k]=v;t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v<=v))},
   chk:t=>{const c=RF.checks[t.dataset.i];c.v=c.v===t.dataset.v?'':t.dataset.v;$('#checks').innerHTML=checksHTML()},
   'add-check':()=>{const i=$('#new-check');const v=i.value.trim();if(!v)return;RF.checks.push({name:v,v:''});i.value='';$('#checks').innerHTML=checksHTML()},
@@ -1732,9 +1786,12 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('click',e=>{if(e.target.closest('nav.main a'))$('#nav').classList.remove('open')});
 document.addEventListener('input',e=>{const f=e.target.dataset.f;if(f==='q'){F.q=e.target.value.trim();F.page=1;refreshResults();const b=$('#adv-apply');if(b)b.textContent=`顯示 ${advCount(advDraft)} 間房源`}
+  if(e.target.closest&&e.target.closest('[data-form=property]')){const f=e.target.form,pv=$('#pf-preview');if(f&&pv)pv.textContent=propAddr({district:f.district.value,street:f.street.value.trim(),lane:f.lane.value.trim(),alley:f.alley.value.trim(),no:f.no.value.trim(),floor:f.floor.value.trim()})||'—'}
   if(e.target.id==='del-in'){const b=$('#del-ok');if(b)b.disabled=e.target.value.trim()!=='DELETE'}});
 document.addEventListener('change',e=>{const k=e.target.dataset.adv;if(k!==undefined){advDraft=e.target.checked?[...new Set([...advDraft,k])]:advDraft.filter(x=>x!==k);$('#adv-n').textContent=advDraft.length;$('#adv-apply').textContent=`顯示 ${advCount(advDraft)} 間房源`}
   if(e.target.dataset.fz){forumZone=e.target.value;render()}
+  if(e.target.id==='rec-obj'){if(e.target.value==='__new__'){applyObj('');goPropNew()}else applyObj(e.target.value)}
+  if(e.target.id==='pf-district'){const pv=$('#pf-preview');if(pv){const f=e.target.form;pv.textContent=propAddr({district:f.district.value,street:f.street.value,lane:f.lane.value,alley:f.alley.value,no:f.no.value,floor:f.floor.value})||'—'}}
   if(e.target.name==='cat'&&e.target.closest('[data-form=post]')){const b=$('#score-box');if(b)b.classList.toggle('hide',e.target.value!=='看屋心得')}});
 /* header 縮小、回到頂部 */
 document.body.insertAdjacentHTML('beforeend','<button id="totop" data-act="totop" aria-label="回到頁面頂端" title="回到頂端">↑</button>');
