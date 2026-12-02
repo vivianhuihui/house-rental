@@ -792,8 +792,10 @@ function matchScore(l,u){
   s+=n.tags.filter(t=>l.tags.includes(t)).length;return s
 }
 /* 我手動新增物件的看房紀錄（已完成）也放進找房結果，只有自己看得到 */
-function myRecListings(){const o=owner();return S.records.filter(r=>r.owner===o&&r.status==='saved'&&!L(r.listingId)).map(r=>({id:'R'+r.id,recId:r.id,mine:true,title:rName(r),zone:'',road:(r.manual&&r.manual.addr)||'',price:rRent(r),type:'手動新增物件',size:0,floor:'',tags:[],feat:[],rating:r.overall||0,reviews:0,desc:r.impression||'',walk:99,ride:99,cover:r.photos[0]||''}))}
-const myRec=id=>{const o=owner();return S.records.find(r=>r.owner===o&&r.status==='saved'&&r.listingId===id)};
+/* 登入時只看自己的紀錄；未登入時顯示這台裝置上所有已完成的看房紀錄 */
+const recMine=r=>!cur()||r.owner===owner();
+function myRecListings(){return S.records.filter(r=>recMine(r)&&r.status==='saved'&&!L(r.listingId)).map(r=>({id:'R'+r.id,recId:r.id,mine:true,title:rName(r),zone:'',road:(r.manual&&r.manual.addr)||'',price:rRent(r),type:'手動新增物件',size:0,floor:'',tags:[],feat:[],rating:r.overall||0,reviews:0,desc:r.impression||'',walk:99,ride:99,cover:r.photos[0]||''}))}
+const myRec=id=>S.records.find(r=>recMine(r)&&r.status==='saved'&&r.listingId===id);
 function allListings(){return S.listings.concat(myRecListings())}
 function filtered(){
   const u=cur();
@@ -808,7 +810,7 @@ function lcard(l){
     <div class="row between"><div class="price">${l.price?money(l.price)+'<small> /月</small>':'<small>租金未填</small>'}</div><span class="small" style="color:var(--gold)">${starTxt(l.rating)}</span></div>
     <b>${esc(l.title)}</b>
     <div class="small muted">${esc(l.road||'手動新增物件')}</div>
-    <div class="tiny muted">🔒 手動新增的物件，只有你看得到</div>
+    <div class="tiny muted">${cur()?'🔒 手動新增的物件，只有你看得到':'📱 存在這台裝置的看房紀錄'}</div>
    </div></article>`;
   const u=cur();const rec=myRec(l.id);const fav=u&&u.favs.includes(l.id);const m=matchScore(l,u);
   return `<article class="lcard" data-act="open-listing" data-id="${l.id}">
@@ -1167,7 +1169,7 @@ function recordDetail(r){
    <h4 style="margin:12px 0 6px">缺點</h4><div class="tag-wrap">${r.cons.map(t=>`<span class="chip acc">${t}</span>`).join('')}</div><p class="small">${esc(r.consText)}</p>
    ${r.photos.length?`<div class="thumbs">${r.photos.map(p=>`<div><img src="${p}" alt=""></div>`).join('')}</div>`:''}
    ${r.notes?`<h4 style="margin:12px 0 6px">備註</h4><p class="small">${esc(r.notes)}</p>`:''}
-   <div class="acts"><button class="btn ghost" data-act="close">關閉</button>${r.status==='saved'&&cur()?`<button class="btn ghost" data-act="rec2post" data-id="${r.id}">一鍵轉成心得</button>`:''}<a class="btn dark" href="#/record/edit/${r.id}">編輯</a></div>`)
+   <div class="acts"><button class="btn ghost" data-act="close">關閉</button>${r.status==='saved'&&cur()?`<button class="btn ghost" data-act="rec2post" data-id="${r.id}">一鍵轉成心得</button>`:''}${r.owner===owner()?`<a class="btn dark" href="#/record/edit/${r.id}">編輯</a>`:''}</div>`)
 }
 
 /* =========================================================
