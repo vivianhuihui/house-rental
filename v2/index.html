@@ -561,6 +561,7 @@ const TAGS=['近校區','含網路','有電梯','可開伙','可養寵','有陽�
 const DIMS=[['light','採光'],['sound','隔音'],['space','空間感'],['landlord','房東態度'],['damp','乾爽程度'],['traffic','交通便利'],['water','水費划算'],['power','電費划算']];
 const PROS=['採光好','安靜','近學校','房東友善','設備新','空間大','租金便宜','生活機能好'];
 const CONS=['潮濕','吵雜','隔間薄','離學校遠','電費貴','無電梯','有異味','收訊差'];
+const TICKET_TYPES=['帳號問題','學生身分驗證','房源資訊錯誤','檢舉貼文','功能建議','其他'];
 const BAD_WORDS=['詐騙','白癡','加賴','加line','line','ig','私訊','私訊賺錢','垃圾房東去死'];
 const GENERIC=[['水壓與熱水是否正常','設備'],['網路速度（現場測速）','設備'],['有無異味、霉味','環境'],['牆面有無壁癌、漏水痕跡','環境'],['白天採光與通風','環境'],['關窗後的隔音','環境'],['手機訊號','設備'],['門窗鎖是否牢固','安全'],['插座數量與位置','設備'],['冷氣運作與清潔','設備'],['滅火器、逃生動線','安全']];
 const KNOW=[
@@ -1352,7 +1353,7 @@ function vSupport(){
     <form class="card stack" data-form="ticket" id="ticket-form" novalidate>
      <div><b style="font-size:17px">留言給真人客服</b><div class="small muted">客服確認帳號後，會以站內通知回覆（可在會員中心「通知」查看）。</div></div>
      <div><label class="f">帳號（註冊 email）<em>*</em></label><input class="in" name="account" type="email" value="${esc(u?u.email:'')}"></div>
-     <div><label class="f">問題類型</label><select class="in" name="type">${['帳號問題','學生身分驗證','房源資訊錯誤','檢舉貼文','功能建議','其他'].map(c=>`<option>${c}</option>`).join('')}</select></div>
+     <div><label class="f">問題類型</label><select class="in" name="type">${TICKET_TYPES.map(c=>`<option>${c}</option>`).join('')}</select></div>
      <div><label class="f">意見／問題 <em>*</em></label><textarea class="in" name="body" id="t-body" placeholder="請描述你遇到的狀況"></textarea></div>
      <label class="chk"><input type="checkbox" name="agree"> 我已閱讀並同意 <a href="#/terms" data-act="terms">服務條款及隱私聲明</a></label>
      <div class="err" id="t-err"></div>
@@ -1612,7 +1613,8 @@ function admPosts(id){
    <div class="pstat">${tabs.map(([k,t,col])=>{const n=S.posts.filter(p=>p.status===k).length;const fl=k==='pending'?S.posts.filter(p=>p.status==='pending'&&scanFlags(p)).length:0;return `<button class="${admPostTab===k?'on':''}" data-act="adm-ptab" data-v="${k}" aria-pressed="${admPostTab===k}"><span class="small muted">${t}</span><b style="color:${col}">${n} <small>件</small></b><small>${k==='pending'?(fl?`其中 ${fl} 件系統偵測到疑點`:'系統未偵測到疑點'):k==='published'?'已公開於交流版':k==='deleted'?'違規刪除':'等待作者修改後重送'}</small></button>`}).join('')}</div>
    ${list.length?`<table class="tbl"><thead><tr><th style="width:38%">標題</th><th>分類</th><th>作者</th><th>系統偵測</th><th>時間</th></tr></thead><tbody>${list.map(p=>{const f=scanFlags(p);return `<tr class="click" data-act="adm-open-post" data-id="${p.id}"><td data-l="標題"><b>${esc(p.title)}</b></td><td data-l="分類">${p.cat}</td><td data-l="作者">${esc(p.author)}</td><td data-l="系統偵測"><span class="badge ${f?'b-bad':'b-ok'}">${f?f+' 項疑點':'未發現疑點'}</span></td><td data-l="時間">${fmtT(p.created)}</td></tr>`}).join('')}</tbody></table>`:'<div class="card">這個分類目前沒有文章</div>'}`
 }
-function flagOf(body){const b=String(body).toLowerCase().replace(/\s+/g,'');return BAD_WORDS.filter(w=>b.includes(w.toLowerCase()))}
+/* 敏感詞：純英數詞只比對完整單字（避免 night、online 被誤判），含中文的詞去空白後比對子字串 */
+function flagOf(body){const raw=String(body).toLowerCase(),b=raw.replace(/\s+/g,'');return BAD_WORDS.filter(w=>{w=w.toLowerCase();return /^[a-z0-9]+$/.test(w)?new RegExp('(?<![a-z0-9])'+w+'(?![a-z0-9])').test(raw):b.includes(w)})}
 function admComments(){
   const items=[],done=[];S.posts.forEach(p=>p.comments.forEach(c=>{if(c.status==='pending'&&p.status==='published')items.push({p,c});else if(c.status!=='pending'&&c.handledAt)done.push({p,c})}));
   items.sort((a,b)=>a.c.created.localeCompare(b.c.created));done.sort((a,b)=>b.c.handledAt.localeCompare(a.c.handledAt));
@@ -1625,14 +1627,17 @@ function admComments(){
    <b class="small muted" style="display:block;margin-top:20px">最近處理</b>
    ${done.length?`<table class="tbl" style="margin-top:8px"><tbody>${done.slice(0,10).map(({p,c})=>`<tr><td data-l="留言">${esc(c.body)}<div class="tiny muted">${esc(c.author)}・於〈<a href="#/post/${p.id}" target="_blank">${esc(p.title)}</a>〉</div></td><td data-l="狀態"><span class="badge ${c.status==='shown'?'b-ok':'b-bad'}">${c.status==='shown'?'已顯示':'已隱藏'}</span>${c.reason&&c.status==='hidden'?`<div class="tiny muted">${esc(c.reason)}</div>`:''}</td><td data-l="操作">${c.status==='hidden'?`<button class="btn ghost sm" data-act="adm-cmt-restore" data-p="${p.id}" data-c="${c.id}">處理錯誤：恢復顯示</button>`:`<button class="btn ghost sm" data-act="adm-cmt-rehide" data-p="${p.id}" data-c="${c.id}">改為待審核</button>`}</td></tr>`).join('')}</tbody></table>`:'<p class="small muted" style="margin-top:6px">尚無紀錄</p>'}`
 }
-let admSupF='open',admEdit='';
+let admSupF='open',admSupT='',admEdit='';
 function admSupport(){
   const tabs=[['open','待處理'],['done','已處理'],['all','全部']];
-  const list=S.tickets.slice().reverse().filter(t=>admSupF==='all'||(admSupF==='open'?t.status==='open':t.status!=='open'));
-  const cnt=k=>S.tickets.filter(t=>k==='all'||(k==='open'?t.status==='open':t.status!=='open')).length;
+  const byType=S.tickets.filter(t=>!admSupT||t.type===admSupT);
+  const inTab=(t,k)=>k==='all'||(k==='open'?t.status==='open':t.status!=='open');
+  const list=byType.slice().reverse().filter(t=>inTab(t,admSupF));
+  const cnt=k=>byType.filter(t=>inTab(t,k)).length;
   const form=(t,val)=>`<form class="row" data-form="adm-reply" data-id="${t.id}"><input class="in" name="reply" value="${esc(val||'')}" placeholder="輸入回覆內容" style="flex:1;min-width:180px"><button class="btn dark sm">${val?'儲存修改':'進行回覆'}</button>${val?`<button type="button" class="btn ghost sm" data-act="adm-edit-cancel">取消</button>`:''}</form>`;
   return `<h1 style="margin-bottom:14px">客服回覆</h1>
-   <div class="tabs" style="margin-bottom:14px">${tabs.map(([k,t])=>`<button class="${admSupF===k?'on':''}" data-act="adm-supf" data-v="${k}">${t}（${cnt(k)}）</button>`).join('')}</div>
+   <div class="tabs" style="margin-bottom:14px">${tabs.map(([k,t])=>`<button class="${admSupF===k?'on':''}" data-act="adm-supf" data-v="${k}">${t}（${cnt(k)}）</button>`).join('')}
+    <select class="in" id="adm-supt" aria-label="問題類型篩選" style="width:auto;margin-left:auto;align-self:center"><option value="">全部問題類型</option>${TICKET_TYPES.map(c=>`<option ${admSupT===c?'selected':''}>${c}</option>`).join('')}</select></div>
    ${list.length?list.map(t=>{const exists=S.users.some(u=>normEmail(u.email)===normEmail(t.account));return `<div class="card stack" style="margin-bottom:12px">
     <div class="row between"><span><b>${esc(t.type)}</b> <span class="small muted">${esc(t.account)}・${fmt(t.created)}</span></span>
      ${t.status==='open'?'<span class="badge b-pending">待處理</span>':t.status==='failed'?'<span class="badge b-bad">聯繫失敗</span>':'<span class="badge b-ok">已回覆</span>'}</div>
@@ -1798,6 +1803,7 @@ document.body.insertAdjacentHTML('beforeend','<button id="totop" data-act="totop
 function onScroll(){const y=window.scrollY;const h=$('#hdr');if(h)h.classList.toggle('compact',y>120&&!document.body.classList.contains('admin-mode'));const b=$('#totop');if(b)b.classList.toggle('show',y>400)}
 window.addEventListener('scroll',onScroll,{passive:true});
 document.addEventListener('change',e=>{const f=e.target.dataset.f;if(f&&f!=='q'){F[f]=e.target.value;F.page=1;refreshResults();const b=$('#adv-apply');if(b)b.textContent=`顯示 ${advCount(advDraft)} 間房源`}});
+document.addEventListener('change',e=>{if(e.target.id==='adm-supt'){admSupT=e.target.value;admEdit='';render()}});
 document.addEventListener('change',e=>{if(e.target.name==='kind'&&e.target.closest('[data-form=adm-punish]')){const fm=e.target.form,k=e.target.value;fm.querySelector('.days-box').classList.toggle('hide',k!=='temp');fm.querySelector('.reason-req').classList.toggle('hide',k==='none')}});
 
 const FORMS={
