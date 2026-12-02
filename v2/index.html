@@ -420,8 +420,6 @@ header.top.compact .avatar{width:28px;height:28px;font-size:13px}
 body.admin-mode #totop{right:18px}
 .searchbar{grid-template-columns:2fr 1.2fr auto auto}
 @media (max-width:860px){.searchbar{grid-template-columns:1fr 1fr}.searchbar .q{grid-column:1/-1}.searchbar .btn.pri{grid-column:1/-1}}
-.searchbar .search-btn{padding:12px 32px;font-size:17px;font-weight:700;min-width:120px}
-@media (max-width:860px){.searchbar .search-btn{padding:14px 32px}}
 .adv-btn{border:2px solid var(--brand);background:#fff;color:var(--brand-pressed);border-radius:12px}
 .adv-btn.open{background:var(--brand-tint)}
 .adv-btn .cnt{background:var(--brand-pressed);color:#fff;border-radius:999px;min-width:22px;height:22px;font-size:12px;line-height:22px;text-align:center;padding:0 6px}
@@ -874,7 +872,7 @@ function vHome(){
     <input class="in q" data-f="q" placeholder="搜尋路段、關鍵字（例：光復路、套房）" value="${esc(F.q)}" aria-label="關鍵字">
     <select class="in" data-f="zone" aria-label="租屋區域"><option value="">全部租屋區域</option>${ZONES.map(z=>`<option ${F.zone===z?'selected':''}>${z}</option>`).join('')}</select>
     <button type="button" class="btn adv-btn ${advOpen?'open':''}" id="adv-btn" data-act="adv-toggle" aria-expanded="${advOpen}">${advBtnHTML()}</button>
-    <button class="btn pri search-btn" type="submit">搜尋</button>
+    <button class="btn pri" type="submit">搜尋</button>
    </form>
    <div id="adv">${advHTML()}</div>
    <div class="adv-chips" id="adv-chips">${advChipsHTML()}</div>
