@@ -1,9 +1,1882 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>房屋租賃網站</title>
-<meta http-equiv="refresh" content="0; url=v2/">
-<script>location.replace('v2/'+location.hash)</script></head>
-<body style="font-family:sans-serif;max-width:600px;margin:40px auto;padding:0 20px">
-  <p>正在前往網站…若沒有自動跳轉，請<a href="v2/">點這裡</a>。</p>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>學租圈｜大學生租屋資訊交流平台</title>
+<style>
+:root{
+  /* ===== 色票（以附圖為主）===== */
+  --peach:#F4BAA3; --beige:#F4F0E2; --sky:#A6C8E2; --palette-blue:#619DC6;
+  /* ===== 13 個色彩角色（Design System）===== */
+  --brand:#3A6D93;          /* 品牌／主要操作 */
+  --brand-hover:#2F5C7E;    /* 滑鼠移入 */
+  --brand-pressed:#244A66;  /* 按下 */
+  --focus:#4F87B0;          /* 鍵盤焦點 */
+  --error:#B23A2E;          /* 錯誤 */
+  --success:#2E6F55;        /* 成功 */
+  --brand-tint:#E3EEF7;     /* 品牌淡底 */
+  --text:#1F2E3D;           /* 主要文字 */
+  --text-2:#52606E;         /* 輔助文字 */
+  --surface:#FFFFFF;        /* 表面 */
+  --bg:#F4F0E2;             /* 背景 */
+  --border:#7D8995;         /* 欄位邊界 */
+  --disabled:#E4E1D6;       /* 停用底色 */
+  /* ===== 元件用別名（連到上方角色）===== */
+  --paper:var(--bg); --card:var(--surface); --ink:var(--text); --ink2:var(--text-2); --muted:var(--text-2);
+  --line:#E3DDCC; --accent:var(--brand); --peach-soft:#FBE6DD; --accent-soft:var(--peach-soft);
+  --leaf:var(--success); --leaf-soft:#E2F0E9; --gold:#C26A48; --warn:var(--error); --blue:var(--brand); --blue-soft:var(--brand-tint);
+  /* ===== 字體（Noto Sans TC・字級/行高 px）===== */
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;
+  --fs-display:44px; --lh-display:60px;   /* Display・Bold */
+  --fs-heading:28px; --lh-heading:40px;   /* Heading・Bold */
+  --fs-sub:19px;     --lh-sub:28px;       /* Subheading・Bold */
+  --fs-body:15px;    --lh-body:24px;      /* Body・Regular */
+  --fs-label:14px;   --lh-label:22px;     /* Label・Medium */
+  --fs-caption:12px; --lh-caption:18px;   /* Caption・Regular */
+  /* ===== 間距（4px 基準）===== */
+  --sp-4:4px; --sp-8:8px; --sp-12:12px; --sp-16:16px; --sp-24:24px; --sp-32:32px; --sp-48:48px;
+  --r:14px; --shadow:0 1px 2px rgba(31,46,61,.06),0 6px 18px rgba(31,46,61,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;max-width:100%}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+h1,h2,h3{line-height:1.3;letter-spacing:.01em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.stack>*+*{margin-top:12px}
+.hide{display:none!important}
+p,li,td,h1,h2,h3,span,div{overflow-wrap:anywhere}
+
+/* header */
+header.top{position:sticky;top:0;z-index:40;background:rgba(244,240,226,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;text-decoration:none;white-space:nowrap}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+nav.main{display:flex;gap:2px;margin-left:8px;flex:1;min-width:0}
+nav.main a{padding:7px 11px;border-radius:999px;text-decoration:none;color:var(--ink2);font-size:14px;white-space:nowrap}
+nav.main a.on{background:var(--brand);color:#fff}
+nav.main a:hover{background:var(--brand-tint);color:var(--brand-pressed)}
+nav.main a.on:hover{background:var(--brand-hover);color:#fff}
+.userbox{display:flex;gap:8px;align-items:center;margin-left:auto}
+.menu-btn{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:18px}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;flex-shrink:0}
+.dot{position:relative}
+.dot[data-n]:after{content:attr(data-n);position:absolute;top:-4px;right:-6px;background:var(--error);color:#fff;font-size:10px;border-radius:999px;padding:0 5px;line-height:16px}
+@media (max-width:900px){
+  nav.main{display:none;position:fixed;top:62px;left:0;right:0;flex-direction:column;background:var(--paper);padding:10px 14px 16px;border-bottom:1px solid var(--line);margin:0;box-shadow:var(--shadow)}
+  nav.main.open{display:flex}
+  nav.main a{padding:12px 14px;border-radius:10px;font-size:15px}
+  .menu-btn{display:block}
+  .userbox .uname{display:none}
+}
+
+/* buttons & inputs */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px;border:1px solid transparent;transition:.15s;text-decoration:none;white-space:nowrap}
+.btn.pri{background:var(--brand);color:#fff}
+.btn.pri:hover{background:var(--brand-hover)}
+.btn.pri:active{background:var(--brand-pressed)}
+.btn.dark{background:var(--brand-pressed);color:#fff}
+.btn.dark:hover{background:var(--brand-hover)}
+.btn.ghost{border-color:var(--border);background:var(--surface);color:var(--brand-pressed)}
+.btn.ghost:hover{background:var(--brand-tint)}
+.btn.ghost:active{background:#CFE0EE}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input[type=checkbox]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.btn.leaf{background:var(--leaf);color:#fff}
+.btn.warn{background:var(--warn);color:#fff}
+.btn.sm{padding:6px 12px;font-size:13px}
+.btn:disabled{background:var(--disabled);color:var(--text-2);border-color:var(--disabled);cursor:not-allowed}
+.btn.block{width:100%}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:5px}
+label.f em{color:var(--error);font-style:normal}
+.in,select.in,textarea.in{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;outline:none;min-width:0}
+.in:focus{border-color:var(--focus);box-shadow:0 0 0 3px rgba(79,135,176,.25)}
+.in:disabled{background:var(--disabled);color:var(--text-2)}
+textarea.in{resize:vertical;min-height:90px}
+.err{color:var(--error);font-size:12.5px;margin-top:4px}
+.in.bad{border-color:var(--error);background:#FDF1EE}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer}
+.chk input{margin-top:4px;accent-color:var(--brand);width:16px;height:16px;flex-shrink:0}
+
+/* cards & chips */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);min-width:0}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:12.5px;background:#ECE6D4;color:var(--text);white-space:nowrap}
+.chip.leaf{background:var(--leaf-soft);color:var(--leaf)}
+.chip.acc{background:var(--peach-soft);color:var(--error)}
+.chip.blue{background:var(--blue-soft);color:var(--blue)}
+.chip.gray{background:var(--disabled);color:var(--text-2)}
+button.chip{border:1px solid transparent;cursor:pointer}
+button.chip.on{background:var(--brand);color:#fff}
+.tag-wrap{display:flex;flex-wrap:wrap;gap:6px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px}
+.b-pending{background:var(--peach-soft);color:#8C4228}
+.b-ok{background:var(--leaf-soft);color:var(--leaf)}
+.b-bad{background:#F9E1DC;color:var(--error)}
+.b-gray{background:var(--disabled);color:var(--text-2)}
+.b-blue{background:var(--blue-soft);color:var(--blue)}
+
+/* page */
+main{min-height:calc(100vh - 62px);padding-bottom:60px}
+.page-head{padding:28px 0 18px}
+.page-head h1{font-size:26px}
+.page-head p{color:var(--ink2);margin-top:4px}
+.section-t{font-size:18px;font-weight:800;margin:26px 0 12px;display:flex;align-items:center;gap:8px}
+
+/* hero */
+.hero{background:var(--sky);color:var(--text);border-radius:0 0 28px 28px;padding:34px 0 30px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:var(--peach)}
+.hero:after{content:"";position:absolute;right:120px;bottom:-90px;width:180px;height:180px;border-radius:50%;border:26px solid var(--palette-blue)}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:32px;max-width:560px}
+.hero h1 b{color:var(--brand-pressed);background:linear-gradient(transparent 62%,var(--peach) 62%)}
+.hero p{color:var(--text);margin-top:8px;max-width:520px}
+.searchbar{margin-top:20px;background:var(--card);color:var(--ink);border-radius:18px;padding:14px;display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr auto;gap:10px;box-shadow:0 10px 30px rgba(36,74,102,.18)}
+@media (max-width:860px){.searchbar{grid-template-columns:1fr 1fr}.searchbar .q{grid-column:1/-1}.searchbar .btn{grid-column:1/-1}}
+@media (max-width:640px){.hero h1{font-size:25px}.hero:after{display:none}}
+.tagfilter{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.tagfilter button{padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.6);color:var(--text);font-size:13px;border:1px solid rgba(255,255,255,.9)}
+.tagfilter button:hover{background:#fff}
+.tagfilter button.on{background:var(--brand-pressed);color:#fff;border-color:var(--brand-pressed)}
+
+.banner{margin:18px 0 0;padding:14px 16px;border-radius:var(--r);background:var(--peach-soft);display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px;gap:10px;flex-wrap:wrap}
+.seg{display:inline-flex;background:#E6DFCB;border-radius:999px;padding:3px}
+.seg button{padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--ink2)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+
+/* listing cards (photo wall) */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+@media (max-width:560px){.cards{grid-template-columns:1fr}}
+.lcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;cursor:pointer;transition:.18s;min-width:0}
+.lcard:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(36,74,102,.14)}
+.photo{position:relative;aspect-ratio:4/3;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.photo svg{width:78%;height:auto;margin-bottom:-2px}
+.photo .ptag{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.fav{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;font-size:17px;color:var(--error)}
+.lcard .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.price{font-size:20px;font-weight:800}
+.price small{font-size:12.5px;font-weight:500;color:var(--muted)}
+.match{font-size:12px;color:var(--leaf);font-weight:700}
+
+/* map */
+.map{position:relative;height:430px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);
+ background:
+ linear-gradient(90deg,transparent 48%,#fff 48%,#fff 50%,transparent 50%) 0 0/100% 100%,
+ linear-gradient(0deg,transparent 58%,#fff 58%,#fff 60%,transparent 60%) 0 0/100% 100%,
+ linear-gradient(35deg,transparent 64%,#fff 64%,#fff 65.5%,transparent 65.5%) 0 0/100% 100%,
+ repeating-linear-gradient(0deg,#E6E0CD 0 1px,transparent 1px 38px),
+ repeating-linear-gradient(90deg,#E6E0CD 0 1px,transparent 1px 38px),var(--beige)}
+.zone{position:absolute;border-radius:50%;background:rgba(166,200,226,.35);border:2px dashed var(--palette-blue);transform:translate(-50%,-50%)}
+.zone span{position:absolute;left:50%;top:-12px;transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--brand-pressed);background:var(--beige);padding:0 6px;border-radius:6px;white-space:nowrap}
+.pin{position:absolute;transform:translate(-50%,-100%);background:var(--brand-pressed);color:#fff;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.pin:after{content:"";position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);border:5px solid transparent;border-top-color:var(--brand-pressed);border-bottom:0}
+.pin:hover{background:var(--brand);z-index:3}
+.pin:hover:after{border-top-color:var(--brand)}
+.school{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:800;background:var(--peach);color:var(--text);padding:4px 10px;border-radius:8px}
+@media (max-width:560px){.map{height:340px}.pin{font-size:11px;padding:2px 7px}}
+
+/* about */
+.about{margin-top:44px;display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+@media (max-width:760px){.about{grid-template-columns:1fr}}
+.about .card h3{margin-bottom:8px}
+.feature{display:flex;gap:12px;align-items:flex-start}
+.feature b.n{width:30px;height:30px;border-radius:9px;background:var(--brand-tint);color:var(--brand);display:grid;place-items:center;flex-shrink:0}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px}
+
+/* detail */
+.detail{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;margin-top:20px}
+@media (max-width:820px){.detail{grid-template-columns:1fr}}
+.detail .photo{border-radius:var(--r);aspect-ratio:16/10}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kv div{background:var(--bg);border-radius:10px;padding:10px 12px}
+.kv span{display:block;font-size:12px;color:var(--muted)}
+.kv b{font-size:15px}
+
+/* tabs */
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin-bottom:16px;flex-wrap:wrap}
+.tabs button{padding:10px 16px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:var(--brand-pressed);border-color:var(--brand)}
+.tabs a{padding:10px 16px;font-weight:700;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;text-decoration:none}
+.tabs a.on{color:var(--brand-pressed);border-color:var(--brand)}
+.crumb{font-size:13px;color:var(--muted)}.crumb a{color:var(--muted)}
+
+/* checklist */
+.cl-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.cl-item+.cl-item{margin-top:8px}
+.cl-item.done{background:#F1F7F3;border-color:#C9E0D3}
+.cl-item.done .nm{text-decoration:line-through;color:var(--muted)}
+.cl-item .nm{flex:1;min-width:0}
+.cl-item.pri{border-left:4px solid var(--peach)}
+.x{width:28px;height:28px;border-radius:8px;color:var(--muted);flex-shrink:0}
+.x:hover{background:var(--peach-soft);color:var(--error)}
+.progress{height:8px;background:var(--disabled);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--leaf);border-radius:999px;transition:.3s}
+.hint{padding:12px 14px;border-radius:12px;background:var(--blue-soft);color:var(--blue);font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.know{padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.know+.know{margin-top:10px}
+.sticky-act{position:sticky;bottom:12px;margin-top:18px;background:var(--brand-pressed);color:#fff;border-radius:16px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;box-shadow:0 10px 26px rgba(0,0,0,.2);z-index:5}
+
+.sticky-act .btn.pri{background:var(--peach);color:var(--text)}
+.sticky-act .btn.pri:hover{background:#F8D3C3}
+/* record form */
+.fsec{margin-top:16px}
+.fsec>h3{font-size:16px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.fsec>h3 .num{width:24px;height:24px;border-radius:7px;background:var(--brand);color:#fff;font-size:12px;display:grid;place-items:center}
+.stars{display:inline-flex;gap:2px}
+.stars button{font-size:22px;line-height:1;color:#D3CCB8;padding:2px}
+.stars button.on{color:var(--gold)}
+.rate-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px}
+@media (max-width:640px){.rate-grid{grid-template-columns:1fr}}
+.rate-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.tri{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex-shrink:0}
+.tri button{padding:5px 11px;font-size:13px;color:var(--ink2)}
+.tri button.ok{background:var(--success);color:#fff}
+.tri button.bad{background:var(--error);color:#fff}
+.check-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-top:10px}
+.thumbs div{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#eee}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:12px}
+.upload{display:flex;align-items:center;justify-content:center;gap:8px;border:2px dashed var(--line);border-radius:12px;padding:18px;color:var(--ink2);cursor:pointer;background:#fff;text-align:center}
+.save-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:20px}
+@media (max-width:560px){.save-bar .btn{flex:1 1 100%}}
+
+/* records */
+.rec{display:flex;gap:14px;align-items:center}
+.rec .mini{width:76px;height:76px;border-radius:12px;flex-shrink:0;overflow:hidden;background:var(--sky);display:grid;place-items:center;font-size:26px}
+.rec .mini img{width:100%;height:100%;object-fit:cover}
+.rec .info{flex:1;min-width:0}
+.rec.sel{outline:2px solid var(--brand);outline-offset:-1px}
+.rec-list>*+*{margin-top:10px}
+@media (max-width:560px){.rec{flex-wrap:wrap}.rec .acts{width:100%}}
+
+/* compare */
+.cmp-head{display:grid;gap:10px}
+.cmp-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;position:relative;min-width:0}
+.cmp-card.final{border:2px solid var(--success);background:#F1F7F3}
+.cmp-card .no{position:absolute;top:-10px;left:12px;background:var(--brand);color:#fff;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px}
+.dim{padding:12px 0;border-bottom:1px solid var(--line)}
+.dim h4{font-size:14px;margin-bottom:8px;color:var(--ink2)}
+.dim-vals{display:grid;gap:8px}
+.dv{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:13px;min-width:0}
+.dv.best{background:var(--leaf-soft);outline:2px solid var(--leaf)}
+.dv .bar{height:6px;background:var(--disabled);border-radius:999px;margin-top:6px;overflow:hidden}
+.dv .bar i{display:block;height:100%;background:var(--palette-blue)}
+.dv.best .bar i{background:var(--leaf)}
+.dv .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cols-1{grid-template-columns:1fr}.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:760px){.cols-3,.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.cols-2,.cols-3,.cols-4{grid-template-columns:minmax(0,1fr)}}
+
+/* forum */
+.post{padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);cursor:pointer;box-shadow:var(--shadow)}
+.post+.post{margin-top:10px}
+.post h3{font-size:16px;margin:6px 0 4px}
+.post p{color:var(--ink2);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmt{padding:12px 0;border-bottom:1px dashed var(--line)}
+.cmt.pending{opacity:.6}
+.layout-side{display:grid;grid-template-columns:1fr 300px;gap:20px}
+@media (max-width:880px){.layout-side{grid-template-columns:1fr}}
+.preview-box{border:2px dashed var(--line);border-radius:var(--r);padding:16px;background:#fff}
+
+/* modal & toast */
+.modal-bg{position:fixed;inset:0;background:rgba(31,46,61,.5);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--card);border-radius:18px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal h3{font-size:19px;margin-bottom:10px}
+.modal .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+.modal.wide{max-width:760px}
+.modal .x{position:sticky;top:0;float:right;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:18px;line-height:1;cursor:pointer;margin:-6px -6px 0 8px}
+.modal .x:hover{background:var(--brand-tint)}
+.modal .terms h3,.card .terms h3{font-size:19px;line-height:28px;margin:0 0 2px}
+.terms h4{font-size:15px;color:var(--brand-pressed);margin:14px 0 4px}
+.terms h3+p.tiny{margin-top:-6px}
+.terms p,.terms li{font-size:14px;line-height:24px}
+.terms ul{padding-left:20px;margin:4px 0}
+.terms .sec{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;z-index:200;opacity:0;transition:.25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* auth */
+.auth{max-width:440px;margin:36px auto 0}
+.auth .card{padding:26px}
+.steps{display:flex;gap:6px;margin-bottom:16px}
+.steps i{flex:1;height:5px;border-radius:999px;background:var(--disabled)}
+.steps i.on{background:var(--brand)}
+.demo{background:var(--peach-soft);border:1px dashed var(--peach);border-radius:12px;padding:10px 12px;font-size:13px;margin-top:14px}
+
+/* admin */
+body.admin-mode{background:#EEF3F8}
+.adm{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 62px)}
+.adm aside{background:var(--brand-pressed);color:#E3EEF7;padding:18px 12px}
+.adm aside a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;text-decoration:none;font-size:14px}
+.adm aside a.on,.adm aside a:hover{background:rgba(255,255,255,.16);color:#fff}
+.adm aside .cnt{background:var(--peach);color:var(--text);color:#fff;font-size:11px;padding:0 7px;border-radius:999px}
+.adm .content{padding:24px;min-width:0}
+@media (max-width:820px){.adm{grid-template-columns:1fr}.adm aside{display:flex;flex-wrap:wrap;gap:4px;padding:10px}.adm aside a{padding:7px 11px;font-size:13px}.adm aside .ttl{display:none}.adm .content{padding:16px}}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.stat{background:#fff;border-radius:14px;padding:16px;border:1px solid #DFE3EA}
+.stat b{display:block;font-size:28px}
+.stat span{font-size:13px;color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;table-layout:fixed}
+.tbl th,.tbl td{padding:10px 12px;text-align:left;border-bottom:1px solid #EDEFF3;font-size:14px;vertical-align:middle}
+.tbl th{background:#F6F7FA;font-size:12.5px;color:var(--muted);font-weight:700}
+.tbl tr.click{cursor:pointer}
+.tbl tr.click:hover td{background:#FAFBFD}
+@media (max-width:700px){
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{border-bottom:1px solid #E3E6EC;padding:8px 0}
+  .tbl td{border:none;padding:4px 12px}
+  .tbl td[data-l]:before{content:attr(data-l)"：";color:var(--muted);font-size:12px}
+}
+.adm .card{box-shadow:none;border-color:#DFE3EA;background:#fff}
+.log{font-size:13px;padding:8px 0;border-bottom:1px dashed #E3E6EC}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--ink2);margin-top:6px}
+.flow span{background:#F1F3F7;border-radius:6px;padding:2px 8px}
+
+/* =========================================================
+   Design System：字體與間距（覆寫上方元件的字級設定）
+   ========================================================= */
+body{font-family:var(--font);font-size:var(--fs-body);line-height:var(--lh-body);font-weight:400}
+h1,.t-display{font-size:var(--fs-display);line-height:var(--lh-display);font-weight:700;letter-spacing:0}
+h2,.t-heading,h1.t-heading{font-size:var(--fs-heading);line-height:var(--lh-heading);font-weight:700}
+h3,.t-sub{font-size:var(--fs-sub);line-height:var(--lh-sub);font-weight:700}
+h4,.t-label{font-size:var(--fs-label);line-height:var(--lh-label);font-weight:500}
+.t-body{font-size:var(--fs-body);line-height:var(--lh-body)}
+.t-caption,.small,.tiny{font-size:var(--fs-caption);line-height:var(--lh-caption)}
+/* Display：頁面標題 */
+.page-head h1,.hero h1,.auth h1,.adm .content>h1{font-size:var(--fs-display);line-height:var(--lh-display)}
+/* Heading：區塊標題 */
+.section-t,.modal h3,.price.t-heading,.stat b{font-size:var(--fs-heading);line-height:var(--lh-heading);font-weight:700}
+/* Subheading：群組標題 */
+.fsec>h3,.post h3,.card h3,.logo,.price{font-size:var(--fs-sub);line-height:var(--lh-sub);font-weight:700}
+/* Body：內文、輸入內容 */
+.page-head p,.hero p,.in,.chk,.post p,.hint,.log,.demo,#toast,.tbl td,.kv b,.banner{font-size:var(--fs-body);line-height:var(--lh-body)}
+/* Label：欄位名稱、按鈕、導覽、分頁 */
+label.f,.btn,.btn.sm,nav.main a,.tabs button,.seg button,.tri button,.tagfilter button,.adm aside a,.dv,.dim h4,.avatar{font-size:var(--fs-label);line-height:var(--lh-label);font-weight:500}
+.tabs button.on{font-weight:700}
+/* Caption：提示、錯誤訊息、標籤、輔助資訊 */
+.err,.chip,.badge,.match,.price small,.kv span,.zone span,.pin,.school,.stat span,.tbl th,.tbl td[data-l]:before,.cmp-card .no,.adm aside .cnt,.dot[data-n]:after,footer,.fsec>h3 .num,.photo .ptag{font-size:var(--fs-caption);line-height:var(--lh-caption)}
+.dot[data-n]:after{padding:0 5px;line-height:16px}
+/* 間距：標籤↔輸入區↔提示 4px、欄位之間 16px、群組之間 24px、卡片內距 32px、章節之間 48px */
+label.f{margin-bottom:var(--sp-4)}
+.err{margin-top:var(--sp-4)}
+.stack>*+*{margin-top:var(--sp-16)}
+.grid2,.grid3{gap:var(--sp-16)}
+.fsec{margin-top:var(--sp-24)}
+.card>.fsec:first-child{margin-top:0}
+.fsec>h3{margin-bottom:var(--sp-12)}
+.btn{padding:var(--sp-8) var(--sp-16);min-height:44px;border-radius:8px}
+.btn.sm{padding:var(--sp-4) var(--sp-12);min-height:36px}
+.in,select.in,textarea.in{padding:var(--sp-12);border-radius:8px}
+.card{padding:var(--sp-32)}
+.auth .card{padding:var(--sp-32)}
+.page-head{padding:var(--sp-48) 0 var(--sp-24)}
+.section-t{margin:var(--sp-48) 0 var(--sp-16)}
+.about{margin-top:var(--sp-48);gap:var(--sp-24)}
+.cards{gap:var(--sp-24)}
+.modal{padding:var(--sp-32)}
+@media (max-width:640px){
+  /* 手機版：大標題縮小，避免一行只剩幾個字 */
+  h1,.t-display,.page-head h1,.hero h1,.auth h1,.adm .content>h1{font-size:32px;line-height:44px}
+  h2,.t-heading,h1.t-heading,.section-t,.modal h3,.price.t-heading,.stat b{font-size:24px;line-height:34px}
+  .card,.auth .card,.modal{padding:var(--sp-24)}
+  .page-head{padding:var(--sp-32) 0 var(--sp-16)}
+  .section-t{margin-top:var(--sp-32)}
+  .cards{gap:var(--sp-16)}
+}
+
+@media print{
+  header.top,footer,.no-print,#toast{display:none!important}
+  body{background:#fff}
+  .card{box-shadow:none}
+  main{padding:0}
+}
+/* ===== v2：header 縮小、回到頂部、篩選面板、分頁、首頁區塊、交流版、刪除帳號、客服、後台 ===== */
+header.top{transition:background .2s,border-color .2s,padding .2s}
+header.top .wrap{transition:max-width .25s,height .25s,border-radius .25s,box-shadow .25s,background .25s}
+header.top.compact{background:rgba(244,240,226,.97);box-shadow:0 4px 14px rgba(31,46,61,.10)}
+header.top.compact .wrap{height:44px}
+header.top.compact .uname{display:none}
+header.top.compact .logo{font-size:16px}
+header.top.compact .logo i{width:26px;height:26px;font-size:13px}
+@media (min-width:901px){header.top.compact nav.main a{padding:4px 10px;font-size:13px}}
+header.top.compact .userbox .btn.sm{padding:4px 12px}
+header.top.compact .avatar{width:28px;height:28px;font-size:13px}
+@media (max-width:900px){header.top.compact nav.main{top:44px}}
+#totop{position:fixed;right:22px;bottom:22px;z-index:60;width:48px;height:48px;border-radius:50%;border:none;background:var(--brand-pressed);color:#fff;font-size:20px;box-shadow:0 8px 20px rgba(31,46,61,.25);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}
+#totop.show{opacity:1;transform:none;pointer-events:auto}
+#totop:hover{background:var(--brand-hover)}
+body.admin-mode #totop{right:18px}
+.searchbar{grid-template-columns:2fr 1.2fr auto auto}
+@media (max-width:860px){.searchbar{grid-template-columns:1fr 1fr}.searchbar .q{grid-column:1/-1}.searchbar .btn.pri{grid-column:1/-1}}
+.adv-btn{border:2px solid var(--brand);background:#fff;color:var(--brand-pressed);border-radius:12px}
+.adv-btn.open{background:var(--brand-tint)}
+.adv-btn .cnt{background:var(--brand-pressed);color:#fff;border-radius:999px;min-width:22px;height:22px;font-size:12px;line-height:22px;text-align:center;padding:0 6px}
+.adv{margin-top:10px;background:#fff;border-radius:18px;border:1px solid var(--line);box-shadow:0 12px 32px rgba(31,46,61,.16)}
+.adv-head,.adv-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 20px}
+.adv-head{border-bottom:1px solid var(--line)}
+.adv-foot{border-top:1px solid var(--line);background:#FBFAF5;border-radius:0 0 18px 18px}
+.adv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px 22px;padding:18px 20px;max-height:56vh;overflow:auto}
+.adv-grid fieldset{border:none;min-width:0}
+.adv-grid legend{font-weight:700;color:var(--brand-pressed);margin-bottom:6px;font-size:14px}
+.adv-opt{display:flex;align-items:center;gap:9px;min-height:32px;font-size:14px;cursor:pointer;border-radius:8px;padding:0 4px}
+.adv-opt:hover{background:var(--brand-tint)}
+.adv-opt input{width:18px;height:18px;accent-color:var(--brand);flex-shrink:0}
+.adv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+.adv-chips button{display:inline-flex;align-items:center;gap:6px;padding:5px 8px 5px 12px;border-radius:999px;border:none;background:var(--brand-pressed);color:#fff;font-size:13px;cursor:pointer}
+.linkbtn{background:none;border:none;color:var(--brand-pressed);text-decoration:underline;font-size:13px;cursor:pointer;padding:4px}
+.pager{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:24px;flex-wrap:wrap}
+.pager button{min-width:40px;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--brand-pressed);font-weight:600;cursor:pointer}
+.pager button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.pager button:disabled{opacity:.45;cursor:not-allowed}
+.pager .info{font-size:13px;color:var(--muted);width:100%;text-align:center}
+.band{padding:56px 0;border-top:1px solid var(--line);margin-top:56px}
+.band+.band{margin-top:0}
+.band.white{background:#fff}
+.sec-head{margin-bottom:22px}
+.sec-head .eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--brand);background:var(--brand-tint);padding:3px 12px;border-radius:999px;margin-bottom:8px}
+.sec-head h2{font-size:28px;line-height:40px}
+.sec-head p{color:var(--ink2);margin-top:4px}
+.about2{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:start}
+@media (max-width:760px){.about2{grid-template-columns:1fr}}
+.about2 .pts{display:grid;gap:10px}
+.about2 .pt{background:var(--paper);border-radius:14px;padding:14px 16px}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.feat-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);transition:.15s}
+.feat-card:hover{transform:translateY(-2px);border-color:var(--brand)}
+.feat-card .n{width:36px;height:36px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700}
+.feat-card .go{margin-top:auto;font-size:13px;color:var(--brand-pressed);font-weight:600}
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{background:#fff;box-shadow:var(--shadow);border-radius:14px;padding:0 18px}
+.faq summary{cursor:pointer;padding:14px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"＋";color:var(--brand)}
+.faq details[open] summary:after{content:"－"}
+.faq details p{padding:0 0 16px;color:var(--ink2)}
+.seg2{display:inline-flex;background:var(--paper);border-radius:999px;padding:3px}
+.seg2 button{padding:6px 14px;border-radius:999px;border:none;background:transparent;color:var(--ink2);font-size:13px;font-weight:600;cursor:pointer}
+.seg2 button.on{background:#fff;color:var(--brand-pressed);box-shadow:0 1px 3px rgba(31,46,61,.12)}
+.chip.on{background:var(--brand-pressed);color:#fff}
+.scores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:#FBFAF5;border-radius:10px;padding:10px 12px;margin:6px 0}
+.scores span{font-size:12px;color:var(--muted);display:block}
+.scores b.lo{color:var(--error)}.scores b.hi{color:var(--success)}
+@media (max-width:480px){.scores{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.best{border:1px solid var(--success);background:var(--leaf-soft);border-radius:10px;padding:10px 12px;font-size:14px;margin:6px 0}
+.best b.t{color:var(--success)}
+.post .meta{margin-top:8px;font-size:13px;color:var(--muted);flex-wrap:wrap;gap:8px}
+.post .meta b{color:var(--ink)}
+.chip.link{cursor:pointer;text-decoration:underline}
+.side-list button,.side-list a{display:flex;justify-content:space-between;width:100%;padding:8px 0;border:none;border-bottom:1px solid var(--line);background:none;color:var(--ink);text-decoration:none;font-size:14px;cursor:pointer;text-align:left}
+.side-list>*:last-child{border-bottom:none}
+.tpl{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:14px;border:none;width:100%;text-align:left;cursor:pointer}
+.tpl small{display:block;color:var(--muted);font-size:12px}
+.danger{margin-top:24px;border:1px solid var(--error);border-radius:14px;padding:18px 20px;background:#fff}
+.danger h3{color:var(--error);font-size:17px;margin-bottom:4px}
+.btn.danger-o{border:2px solid var(--error);background:#fff;color:var(--error)}
+.btn.danger-o:hover{background:#FDF1EE}
+.del-box{border-radius:12px;padding:12px 16px;font-size:14px;margin-top:10px}
+.del-box.bad{background:var(--peach-soft)}.del-box.bad b{color:var(--error)}
+.del-box.keep{background:var(--brand-tint)}.del-box.keep b{color:var(--brand-pressed)}
+.del-box ul{padding-left:20px;margin-top:4px}
+.chat{background:#fff;border-radius:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.chat-head .av{width:36px;height:36px;border-radius:50%;background:var(--brand-tint);color:var(--brand-pressed);display:grid;place-items:center;font-weight:700;font-size:13px}
+.chat-log{padding:16px 18px;display:flex;flex-direction:column;gap:10px;background:#FBFAF5;max-height:440px;min-height:260px;overflow:auto}
+.bub{max-width:80%;padding:10px 14px;font-size:14px;line-height:22px;border-radius:14px}
+.bub.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-top-left-radius:4px}
+.bub.me{align-self:flex-end;background:var(--brand);color:#fff;border-top-right-radius:4px}
+.bub .fb{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.bub .fb button{padding:3px 10px;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:12px;cursor:pointer;color:var(--ink)}
+.esc-bar{align-self:center;display:flex;align-items:center;gap:10px;background:var(--peach-soft);border-radius:12px;padding:10px 14px;font-size:14px;flex-wrap:wrap;justify-content:center}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px 0;background:#FBFAF5}
+.quick button{padding:6px 12px;border-radius:999px;border:1px solid var(--brand);background:#fff;color:var(--brand-pressed);font-size:13px;cursor:pointer}
+.chat form{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.hotline{font-size:24px;font-weight:700;color:var(--brand-pressed);letter-spacing:.5px;margin-top:4px}
+.pstat{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:18px}
+.pstat button{background:#fff;border:2px solid transparent;border-radius:14px;padding:14px 16px;text-align:left;cursor:pointer;color:var(--ink)}
+.pstat button.on{border-color:var(--brand)}
+.pstat b{display:block;font-size:30px;line-height:42px}
+.pstat small{font-size:12px;color:var(--muted)}
+.fulltext{white-space:pre-wrap;border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:#FBFAF5;font-size:15px;line-height:27px;margin-top:6px}
+.fulltext mark{background:var(--peach-soft);border-bottom:2px solid var(--error);padding:0 2px;color:inherit}
+.scan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+.scan{border-radius:10px;padding:10px 12px;font-size:13px;border:1px solid}
+.scan b{display:block;font-size:14px}
+.scan.flag{border-color:var(--error);background:var(--peach-soft)}.scan.flag b{color:var(--error)}
+.scan.warn{border-color:var(--gold);background:#FBF1E8}.scan.warn b{color:#8A4A2E}
+.scan.ok{border-color:var(--success);background:var(--leaf-soft)}.scan.ok b{color:var(--success)}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px;margin-top:14px}
+@media (max-width:560px){.rv-grid{grid-template-columns:1fr}}
+.rv-grid fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:0}
+.rv-grid legend{font-weight:700;color:var(--brand-pressed);padding:0 6px}
+.rv-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #F0ECDF;font-size:14px}
+.rv-row:first-of-type{border-top:none}
+.rv-row span{flex:1}
+.rv{height:32px;padding:0 12px;border-radius:999px;font-size:13px;cursor:pointer;background:#fff}
+.rv.ok{border:1px solid var(--success);color:var(--success)}.rv.ok.on{background:var(--success);color:#fff}
+.rv.bad{border:1px solid var(--error);color:var(--error)}.rv.bad.on{background:var(--error);color:#fff}
+.rv:disabled{opacity:.6;cursor:default}
+.kpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.kpi a,.kpi button{background:#fff;border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;border:1px solid transparent;text-align:left;cursor:pointer;font:inherit}
+.kpi a:hover,.kpi button:hover{border-color:var(--brand)}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi b{font-size:28px;line-height:40px;color:var(--brand-pressed)}
+.kpi i{font-style:normal;font-size:12px;color:var(--brand-pressed)}
+.kpi.todo a{background:var(--peach-soft)}.kpi.todo b{color:var(--error)}
+.dash-sec{margin-top:22px}.dash-sec>h2{font-size:17px;margin-bottom:10px}
+.bars{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.bars .card b{display:block;margin-bottom:8px}
+.bar{display:grid;grid-template-columns:110px 1fr 28px;align-items:center;gap:8px;font-size:13px;margin-top:6px}
+.bar i{display:block;height:12px;background:var(--brand-tint);border-radius:999px;overflow:hidden}.bar i u{display:block;height:100%;background:var(--brand);border-radius:999px}
+
+</style>
+</head>
+<body>
+<header class="top no-print" id="hdr"></header>
+<main id="app"></main>
+<div id="toast"></div>
+<div id="modal-root"></div>
+
+<script>
+/* =========================================================
+   學租圈｜大學生租屋資訊交流平台（原型）
+   - 純前端：資料存在瀏覽器 localStorage（可按頁尾「重設示範資料」）
+   - 示範帳號：學生 demo@nthu.edu.tw / 123456　後台 admin / admin123
+   ========================================================= */
+const KEY='xuezu_demo_v4';
+const ZONES=['光復建功生活圈','交大大學路','南大校區','金山關新'];
+const TYPES=['獨立套房','分租套房','雅房','整層住家'];
+const TAGS=['近校區','含網路','有電梯','可開伙','可養寵','有陽台','垃圾代收','機車位','含水電','管理員'];
+const DIMS=[['light','採光'],['sound','隔音'],['space','空間感'],['landlord','房東態度'],['damp','乾爽程度'],['traffic','交通便利'],['water','水費划算'],['power','電費划算']];
+const PROS=['採光好','安靜','近學校','房東友善','設備新','空間大','租金便宜','生活機能好'];
+const CONS=['潮濕','吵雜','隔間薄','離學校遠','電費貴','無電梯','有異味','收訊差'];
+const TICKET_TYPES=['帳號問題','學生身分驗證','房源資訊錯誤','檢舉貼文','功能建議','其他'];
+const BAD_WORDS=['詐騙','白癡','加賴','加line','line','ig','私訊','私訊賺錢','垃圾房東去死'];
+const GENERIC=[['水壓與熱水是否正常','設備'],['網路速度（現場測速）','設備'],['有無異味、霉味','環境'],['牆面有無壁癌、漏水痕跡','環境'],['白天採光與通風','環境'],['關窗後的隔音','環境'],['手機訊號','設備'],['門窗鎖是否牢固','安全'],['插座數量與位置','設備'],['冷氣運作與清潔','設備'],['滅火器、逃生動線','安全']];
+const KNOW=[
+ ['合約','押金上限','依租賃住宅市場發展及管理條例，押金不得超過 2 個月租金。','確認押金不超過 2 個月租金'],
+ ['合約','確認出租人身分','簽約前請對方出示身分證與房屋權狀（或轉租同意書），避免遇到二房東詐騙。','核對房東身分與權狀'],
+ ['合約','可否設籍、報稅','部分房東不讓房客設籍或申報租金，會影響租金補貼申請。','詢問可否設籍與報稅'],
+ ['費用','電費怎麼算','台電計費或每度固定價（常見 5～6 元/度），夏季差異很大。','確認電費每度價格'],
+ ['費用','管理費與網路費','問清楚租金是否含管理費、網路、水費，算出每月總支出。','確認租金包含哪些費用'],
+ ['安全','門鎖是否換新','換房客時應更換門鎖或密碼，可在合約上註記。','確認門鎖已更換'],
+ ['安全','逃生與消防','確認有住宅用火災警報器、滅火器，頂加與違建隔間風險較高。','確認有火災警報器'],
+ ['生活','垃圾怎麼丟','新竹多數地區需追垃圾車，確認是否有垃圾代收或子母車。','確認垃圾處理方式'],
+ ['生活','訪客與噪音規定','有些房子限制訪客過夜或晚間噪音，先問清楚避免糾紛。','詢問訪客與作息規定'],
+];
+const PALETTE=[['#F4BAA3','#EBA58A'],['#A6C8E2','#8DB7D7'],['#F4F0E2','#E3DCC4'],['#C7DCEC','#619DC6'],['#F8D3C3','#F4BAA3'],['#DCE9F4','#A6C8E2'],['#EFE8D2','#F4BAA3'],['#B9D4E8','#7FB0D2']];
+
+/* ---------- 房源補充資料（距離、設備、規則） ---------- */
+const EXTRA={
+ L1:{walk:5,ride:2,feat:['冷氣','對外窗','有書桌','可報稅','門禁磁扣','近公車站']},
+ L2:{walk:8,ride:3,feat:['含水費','含電費','有書桌','冷氣','押金兩個月以下']},
+ L3:{walk:25,ride:10,feat:['冷氣','洗衣機','冰箱','獨立陽台','汽車位','可入籍','可訪客過夜']},
+ L4:{walk:20,ride:8,feat:['冷氣','洗衣機','監視器','門禁磁扣','含管理費','可報稅','可入籍']},
+ L5:{walk:6,ride:3,feat:['冷氣','冰箱','對外窗','有書桌','門禁磁扣','押金兩個月以下']},
+ L6:{walk:15,ride:6,feat:['含水費','含電費','冷氣','可短租（學期制）','腳踏車位','近公車站']},
+ L7:{walk:40,ride:15,feat:['冷氣','洗衣機','冰箱','對外窗','獨立陽台','監視器','門禁磁扣','含管理費','汽車位']},
+ L8:{walk:7,ride:3,feat:['含水費','含電費','押金兩個月以下','可短租（學期制）','腳踏車位']},
+ L9:{walk:12,ride:5,feat:['冷氣','對外窗','獨立陽台','近公車站','可報稅']},
+ L10:{walk:9,ride:4,feat:['含水費','含電費','冷氣','洗衣機','可訪客過夜']},
+ L11:{walk:14,ride:5,feat:['冷氣','冰箱','有書桌','監視器','門禁磁扣','含管理費','可報稅','可入籍']},
+ L12:{walk:45,ride:15,feat:['冷氣','洗衣機','冰箱','獨立陽台','汽車位','監視器','可入籍']},
+ L13:{walk:6,ride:2,feat:['含水費','含電費','押金兩個月以下','腳踏車位']},
+ L14:{walk:18,ride:7,feat:['冷氣','洗衣機','冰箱','對外窗']},
+};
+const DEMO_PHOTO=(c1,c2)=>'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120"><rect width="160" height="120" fill="${c1}"/><rect x="18" y="20" width="58" height="44" rx="3" fill="#fff" opacity=".85"/><rect x="92" y="34" width="48" height="86" fill="${c2}"/><rect x="0" y="92" width="160" height="28" fill="#E3DDCC"/></svg>`);
+const withExtra=arr=>arr.map(l=>({walk:30,ride:12,feat:[],...l,...(EXTRA[l.id]||{})}));
+
+/* ---------- seed ---------- */
+function seed(){
+  const t=(d)=>new Date(Date.now()-d*864e5).toISOString();
+  return {
+    listings:withExtra([
+      {id:'L1',title:'光復路一段・清大正門旁 獨立套房',zone:'光復建功生活圈',road:'光復路一段',price:7800,type:'獨立套房',size:6,floor:'4F / 7F',tags:['近校區','含網路','有電梯','可開伙'],rating:4.4,reviews:12,desc:'步行到清大正門 5 分鐘，對外窗採光好。學長姐回報夏天電費偏高，建議確認冷氣年份。',x:52,y:42},
+      {id:'L2',title:'建功路 學生雅房（含水電）',zone:'光復建功生活圈',road:'建功路',price:5200,type:'雅房',size:4,floor:'3F / 5F',tags:['近校區','含水電','垃圾代收'],rating:4.0,reviews:8,desc:'共用衛浴（3 人一間），含水電與網路，適合預算有限的同學。',x:44,y:50},
+      {id:'L3',title:'高翠路 兩房整層・適合合租',zone:'南大校區',road:'高翠路',price:16000,type:'整層住家',size:18,floor:'2F / 4F',tags:['可養寵','有陽台','可開伙','機車位'],rating:4.2,reviews:5,desc:'兩房一廳，兩人合租每人 8,000。可養貓，客廳大有陽台可曬衣。',x:30,y:72},
+      {id:'L4',title:'寶山路 電梯套房・垃圾代收',zone:'南大校區',road:'寶山路',price:9200,type:'獨立套房',size:7,floor:'6F / 10F',tags:['有電梯','垃圾代收','管理員','含網路'],rating:4.6,reviews:15,desc:'有管理員代收包裹，騎車到清大約 8 分鐘。',x:40,y:80},
+      {id:'L5',title:'大學路 陽明交大旁 新裝潢套房',zone:'交大大學路',road:'大學路',price:8500,type:'獨立套房',size:6.5,floor:'5F / 7F',tags:['近校區','有電梯','含網路'],rating:4.3,reviews:10,desc:'走路到交大光復校區 6 分鐘，去年重新裝潢。',x:74,y:24},
+      {id:'L6',title:'食品路 分租套房・生活機能佳',zone:'光復建功生活圈',road:'食品路',price:6300,type:'分租套房',size:5,floor:'2F / 4F',tags:['可開伙','機車位','含水電'],rating:3.8,reviews:6,desc:'附近有全聯與小吃，機車位免費。一樓有點吵。',x:60,y:56},
+      {id:'L7',title:'金城一路 新大樓套房・管理員',zone:'金山關新',road:'金城一路',price:10500,type:'獨立套房',size:8,floor:'9F / 14F',tags:['有電梯','管理員','垃圾代收','有陽台'],rating:4.5,reviews:7,desc:'新大樓，安全性高，離竹科近，適合研究生。',x:86,y:62},
+      {id:'L8',title:'南大路 平價雅房・近南大校區',zone:'南大校區',road:'南大路',price:4600,type:'雅房',size:3.5,floor:'4F / 4F',tags:['近校區','含水電'],rating:3.6,reviews:9,desc:'頂樓，夏天較熱，但租金是附近最低的之一。',x:22,y:62},
+      {id:'L9',title:'光復路二段 採光套房・近公車站',zone:'光復建功生活圈',road:'光復路二段',price:8200,type:'獨立套房',size:7,floor:'3F / 6F',tags:['含網路','可開伙','有陽台'],rating:4.1,reviews:6,desc:'公車站就在樓下，房間朝東早上很亮，但臨馬路需要注意噪音。',x:56,y:36},
+      {id:'L10',title:'大學路 分租套房・可養寵',zone:'交大大學路',road:'大學路',price:6800,type:'分租套房',size:5.5,floor:'2F / 5F',tags:['可養寵','含水電','機車位'],rating:4.0,reviews:4,desc:'房東接受貓狗，需另付清潔押金。附近小吃多。',x:70,y:30},
+      {id:'L11',title:'建中路 研究生套房・安靜',zone:'光復建功生活圈',road:'建中路',price:9800,type:'獨立套房',size:8,floor:'7F / 12F',tags:['有電梯','管理員','含網路','垃圾代收'],rating:4.7,reviews:11,desc:'社區安靜，適合需要專心寫論文的研究生。',x:48,y:32},
+      {id:'L12',title:'關新路 整層兩房・近竹科',zone:'金山關新',road:'關新路',price:18000,type:'整層住家',size:22,floor:'5F / 12F',tags:['有電梯','可開伙','有陽台','機車位'],rating:4.3,reviews:3,desc:'兩到三人合租划算，離清大騎車約 15 分鐘。',x:90,y:70},
+      {id:'L13',title:'仙宮街 平價雅房・含水電',zone:'光復建功生活圈',road:'仙宮街',price:4800,type:'雅房',size:4,floor:'3F / 4F',tags:['含水電','近校區'],rating:3.7,reviews:5,desc:'共用衛浴兩人一間，價格便宜但房間較小。',x:36,y:46},
+      {id:'L14',title:'高峰路 新裝潢分租套房',zone:'南大校區',road:'高峰路',price:7200,type:'分租套房',size:6,floor:'4F / 5F',tags:['含網路','可開伙','垃圾代收'],rating:4.2,reviews:4,desc:'去年剛裝潢，附洗衣機與冰箱，坡道較陡。',x:26,y:78},
+    ]),
+    users:[
+      {id:'U1',name:'趙同學',email:'demo@nthu.edu.tw',pw:'123456',phone:'0912-345-678',school:'國立清華大學',schoolEmail:'demo@gapp.nthu.edu.tw',verify:'verified',status:'active',created:t(40),
+       needs:{budget:9000,zones:['光復建功生活圈'],type:'獨立套房',tags:['含網路','可開伙']},favs:['L1','L5'],notices:[{t:t(2),msg:'歡迎加入學租圈！你的學生身分已通過驗證。',read:false}],violations:[],logs:[]},
+      {id:'U2',name:'王小明',email:'ming@nycu.edu.tw',pw:'123456',phone:'0922-111-222',school:'國立陽明交通大學',schoolEmail:'ming@nycu.edu.tw',verify:'pending',status:'active',created:t(3),needs:{budget:0,zones:[],type:'',tags:[]},favs:[],notices:[],violations:[],logs:[]},
+      {id:'U3',name:'林小安',email:'an@nthu.edu.tw',pw:'123456',phone:'0933-555-666',school:'國立清華大學',schoolEmail:'an@gapp.nthu.edu.tw',verify:'verified',status:'active',created:t(60),needs:{budget:0,zones:[],type:'',tags:[]},favs:[],notices:[],
+       violations:[{t:t(5),type:'留言違規',desc:'於交流版留言含人身攻擊字眼（被 2 位會員檢舉）'},{t:t(1),type:'疑似廣告',desc:'貼文內含外部聯絡方式招攬'}],logs:[]},
+      {id:'U4',name:'陳宥睿',email:'rui@gmail.com',pw:'123456',phone:'0955-000-111',school:'',schoolEmail:'',verify:'none',status:'active',created:t(1),needs:{budget:0,zones:[],type:'',tags:[]},favs:[],notices:[],violations:[],logs:[]},
+    ],
+    posts:[
+      {id:'P1',uid:'U3',author:'林小安',cat:'看屋心得',title:'光復路套房看房紀錄：採光很好但要注意電費',listingId:'L1',body:'上週去看了光復路一段的套房，對外窗很大、早上很亮。房東人很好，但冷氣是 2015 年的，電費一度 5.5 元，夏天可能會破千。建議看房時開冷氣測一下噪音。',zone:'光復建功生活圈',scores:{sound:3,light:5,landlord:5,cp:4},status:'published',created:t(6),likes:18,
+       comments:[{id:'C1',uid:'U1',author:'趙同學',body:'謝謝分享！請問網路速度大概多少？',status:'shown',created:t(5)},{id:'C2',uid:'U2',author:'王小明',body:'我住過隔壁棟，隔音其實還可以。',status:'shown',created:t(4)}]},
+      {id:'P2',uid:'U1',author:'趙同學',cat:'租屋心得',title:'住寶山路一年的心得：管理員代收包裹超方便',listingId:'L4',body:'住了一年，最喜歡的是管理員代收包裹跟垃圾代收，不用追垃圾車。缺點是騎車上學要爬坡，下雨天比較麻煩。',zone:'南大校區',status:'published',created:t(12),likes:25,comments:[]},
+      {id:'P3',uid:'U2',author:'王小明',cat:'問題求助',title:'第一次在外租屋，簽約要注意什麼？',listingId:'',body:'下學期要搬出宿舍，第一次自己租房，想問大家簽約有沒有一定要確認的地方？押金一般收幾個月？',zone:'',best:'C3',status:'published',created:t(3),likes:9,
+       comments:[{id:'C3',uid:'U3',author:'林小安',body:'押金最多兩個月！可以先看平台的「看屋須知」。',status:'shown',created:t(2)},{id:'C4',uid:'U3',author:'林小安',body:'有便宜房源要的話加賴私訊我，私訊賺錢機會也有',status:'pending',created:t(0.2)}]},
+      {id:'P4',uid:'U3',author:'林小安',cat:'生活圈情報',title:'南大校區附近平價小吃整理',listingId:'',body:'整理了南大路、高翠路一帶學生常吃的店，晚餐 100 元有找的選擇很多。\n\n1. 南大路巷口的滷味：份量大，晚上 11 點才收，宵夜首選。\n2. 高翠路上的便當店：主菜可以選兩樣，飯可以免費加。\n3. 學校側門的豆花：冬天有熱的，加湯圓不用另外加錢。\n\n另外我學長在附近有房間出租，想租的可以加 LINE：abc12345，報我名字有優惠。\n店家地址整理在這裡：bit.ly/xz-food',zone:'南大校區',status:'pending',created:t(0.5),likes:0,comments:[]},
+      {id:'P5',uid:'U2',author:'王小明',cat:'看屋心得',title:'食品路分租套房看房：一樓有點吵',listingId:'L6',body:'機車位免費這點很加分，但房間在一樓靠馬路，晚上車聲明顯，淺眠的人要考慮。',zone:'光復建功生活圈',scores:{sound:2,light:3,landlord:4,cp:4},status:'pending',created:t(0.3),likes:0,comments:[]},
+      {id:'P6',uid:'U1',author:'趙同學',cat:'問題求助',title:'南大附近有可以養貓的套房嗎？',listingId:'',body:'下學期要搬去南大校區，想找可以養貓的獨立套房，預算 8,000 以內，有推薦的嗎？',zone:'南大校區',status:'published',created:t(0.12),likes:2,comments:[]},
+      {id:'P7',uid:'U1',author:'趙同學',cat:'找室友',title:'徵室友：高翠路兩房整層，下學期入住',listingId:'L3',body:'想找一位室友合租高翠路的兩房整層，每人 8,000，可養貓。希望作息正常、不抽菸。',zone:'南大校區',status:'published',created:t(1.5),likes:4,comments:[]},
+    ],
+    tickets:[
+      {id:'T1',account:'ming@nycu.edu.tw',type:'帳號問題',body:'學生證上傳後多久會審核完成？',created:t(1),status:'open',reply:''},
+      {id:'T2',account:'nobody@xx.com',type:'其他',body:'我收藏的房源不見了',created:t(0.4),status:'open',reply:''},
+    ],
+    records:[
+      {id:'R1',owner:'U1',status:'saved',mode:'pick',listingId:'L1',manual:{},date:dstr(-3),time:'14:00',overall:4,impression:'採光很好，房間方正，房東很親切。',ratings:{light:5,sound:3,space:4,landlord:5,damp:4,traffic:5,water:4,power:2},checks:[{name:'水壓',v:'ok'},{name:'網路',v:'ok'},{name:'異味',v:'ok'},{name:'壁癌',v:'ok'}],pros:['採光好','近學校','房東友善'],cons:['電費貴'],prosText:'走路 5 分鐘到校',consText:'冷氣較舊',photos:[DEMO_PHOTO('#A6C8E2','#619DC6')],notes:'房東說可以下個月 1 號入住',created:t(3),updated:t(3)},
+      {id:'R2',owner:'U1',status:'saved',mode:'pick',listingId:'L5',manual:{},date:dstr(-2),time:'10:30',overall:4,impression:'裝潢新，但空間比照片小。',ratings:{light:3,sound:4,space:3,landlord:4,damp:5,traffic:4,water:4,power:4},checks:[{name:'水壓',v:'ok'},{name:'網路',v:'ok'},{name:'異味',v:'ok'},{name:'壁癌',v:'ok'}],pros:['設備新','安靜'],cons:['離學校遠'],prosText:'',consText:'離清大要騎車',photos:[DEMO_PHOTO('#F4BAA3','#C26A48')],notes:'',created:t(2),updated:t(2)},
+      {id:'R3',owner:'U1',status:'saved',mode:'manual',listingId:'',manual:{name:'仙宮里 頂加套房（朋友介紹）',addr:'新竹市東區',rent:6000},date:dstr(-1),time:'19:00',overall:2,impression:'便宜但頂加夏天很熱，有漏水痕跡。',ratings:{light:4,sound:2,space:4,landlord:3,damp:1,traffic:3,water:5,power:3},checks:[{name:'水壓',v:'bad'},{name:'網路',v:'ok'},{name:'異味',v:'bad'},{name:'壁癌',v:'bad'}],pros:['租金便宜','空間大'],cons:['潮濕','有異味'],prosText:'',consText:'天花板有水漬',photos:[DEMO_PHOTO('#E3EEF7','#7D8995')],notes:'',created:t(1),updated:t(1)},
+    ],
+    compare:{U1:[]}, finalPick:{}, checklists:{}, carry:{}, viewed:{U1:['L1','L5','L4']},
+    session:null, admin:false,
+    admins:[{id:'admin',pw:'admin123',email:'admin@xuezu.tw',name:'系統管理員'}],
+    adminLogs:[], postDraft:null, myProps:[]
+  };
+}
+function dstr(off){const d=new Date(Date.now()+off*864e5);return d.toISOString().slice(0,10)}
+
+/* ---------- state ---------- */
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){S=seed()}
+S.myProps=S.myProps||[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('瀏覽器儲存空間已滿，照片可能未保存')}}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const fmt=iso=>{const d=new Date(iso);return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`};
+const money=n=>'$'+Number(n||0).toLocaleString();
+const cur=()=>S.users.find(u=>u.id===S.session);
+const owner=()=>S.session||'guest';
+const L=id=>S.listings.find(l=>l.id===id);
+const go=h=>{location.hash=h};
+const starTxt=v=>'★'.repeat(v||0)+'☆'.repeat(5-(v||0));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600)}
+function modal(html,cls=''){$('#modal-root').innerHTML=`<div class="modal-bg" data-act="modal-bg"><div class="modal ${cls}" role="dialog" aria-modal="true">${html}</div></div>`}
+const normEmail=s=>String(s||'').trim().toLowerCase();
+const fmtT=iso=>{const d=new Date(iso);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+function ago(iso){const m=(Date.now()-new Date(iso))/6e4;if(m<60)return Math.max(1,Math.round(m))+' 分鐘前';if(m<1440)return Math.round(m/60)+' 小時前';if(m<10080)return Math.round(m/1440)+' 天前';return fmt(iso)}
+const schoolShort=s=>({'國立清華大學':'清華大學','國立陽明交通大學':'陽明交大','國立臺灣大學':'臺灣大學'}[s]||String(s||'').replace(/^國立/,''));
+/* 作者只顯示學校＋姓氏 */
+function authorLabel(uid){const u=S.users.find(x=>x.id===uid);if(!u)return '已註銷用戶';return `${u.school?schoolShort(u.school):'學租圈會員'}・${u.name[0]}同學`}
+/* 停權期滿自動恢復 */
+function syncStatus(u){if(u&&u.status==='suspended'&&u.until&&new Date(u.until)<=new Date()){u.status='active';u.until=null;u.logs.push({t:new Date().toISOString(),msg:'停權期滿，系統自動恢復帳號'});return true}return false}
+function syncAllStatus(){let ch=false;S.users.forEach(u=>{if(syncStatus(u))ch=true});if(ch)save()}
+/* 已登入但被停權的會員不能發文、留言 */
+function blockedByStatus(){const u=cur();if(!u)return false;syncStatus(u);if(u.status==='active')return false;
+  modal(`<h3>帳號目前無法使用此功能</h3><p class="muted">${u.status==='disabled'?'你的帳號已被永久停權。':`你的帳號暫時停權至 ${fmt(u.until)}。`}如有疑問請聯絡客服中心。</p><div class="acts"><a class="btn ghost" href="#/support" data-act="close">聯絡客服</a><button class="btn pri" data-act="close">知道了</button></div>`);return true}
+/* 記錄違規 */
+function addViolation(uid,type,desc,ref){const u=S.users.find(x=>x.id===uid);if(u)u.violations.push({t:new Date().toISOString(),type,desc,ref:ref||'',handled:false})}
+/* 服務條款彈窗 */
+let termsBox=null;
+function termsBody(){return `<div class="terms">
+ <h3>服務條款</h3><p class="tiny muted">Terms of Service</p>
+ <h4>1. 服務對象與帳號驗證</h4><p>「學租圈」僅供在學大學生及研究生使用。使用者完成基本註冊後，須依平台指示完成學生身分驗證，方可解鎖完整瀏覽、發文與互動功能；帳號僅限本人使用，不得轉讓或出借予他人。</p>
+ <h4>2. 內容發表規範</h4><p>會員分享之房源評價、租屋心得與相關資訊應基於真實親身經驗，並對所發布之內容負完全責任。嚴禁刊登商業廣告、仲介推銷、留下外部聯絡方式進行招攬，或發表不實、誹謗、人身攻擊及違反善良風俗之言論。</p>
+ <h4>3. 平台審核與違規處分</h4><p>為維護社群品質與資訊真實性，本平台保留對所有發布內容進行審查之權利。若發現違反本條款之情事，平台得不經事先通知逕行退回或刪除違規內容，並視情節輕重給予警告、暫時停權或永久停權等處分。</p>
+ <h4>4. 免責聲明</h4><p>本平台僅提供大學生租屋資訊交流與經驗分享空間，站內所有房源評價與心得均為會員個人主觀經驗，不代表本平台立場。使用者於實際簽約租屋前，仍應自行審慎查證屋況與契約內容，本平台不對任何租賃交易糾紛負賠償責任。</p>
+ <div class="sec"><h3>隱私權保護政策</h3><p class="tiny muted">Privacy Policy</p></div>
+ <h4>1. 個人資料之蒐集範圍</h4><p>當您註冊「學租圈」帳號及使用相關功能時，我們會請您提供姓名、聯絡電話、電子郵件（Email）及在學證明文件（如學生證或學校信箱驗證）。此外，系統亦會紀錄您在站內的收藏清單與「看房紀錄」，以提供完整的個人化使用體驗。</p>
+ <h4>2. 資料使用目的與隱私保護</h4><ul><li><b>身分核實：</b>學生證明文件僅用於審核「在學大學生／研究生」資格，確保社群單純性，驗證完成後將加密保存，絕不會對外公開顯示。</li><li><b>個人紀錄保密：</b>您所建立的看房紀錄、筆記與收藏房源均預設為「僅本人可見」，其他會員及未經授權之人員均無法檢視您的私人紀錄。</li></ul>
+ <h4>3. 資料分享與第三方揭露原則</h4><p>本平台承諾絕不會將您的個人資料提供、出租、交換或出售給任何第三方廣告商、房東或房仲業者。僅在以下例外情況下才會依法提供：</p><ul><li>事前取得您的書面或電子明確同意。</li><li>配合政府或司法機關之合法調查程序。</li></ul>
+ <h4>4. 資料保存期限與安全維護</h4><p>我們採取合理的資訊安全技術保護您的帳號密碼與上傳文件，防止未經授權的存取或洩漏。當您決定停止使用本服務並申請刪除帳號時，我們將於合理期間內移除您的個人識別資料與上傳之證明文件。</p>
+ <h4>5. 您的資料自主權</h4><p>依據個人資料保護相關規範，您有權隨時透過個人帳號設定查詢、閱覽、補充或更正您的個人資料，亦可隨時聯繫平台管理員要求停止蒐集、處理或刪除您的帳號與所有紀錄。</p>
+ <p class="small muted" style="margin-top:16px;padding:10px 12px;background:var(--disabled);border-radius:10px">＊本頁為課程專題示範內容，僅供學術研究與系統原型展示使用。</p></div>`}
+function openTerms(box){termsBox=box||null;
+  modal(`<button class="x" data-act="close" aria-label="關閉">✕</button><h3 style="margin-top:0">服務條款與隱私聲明</h3>${termsBody()}
+  <div class="acts"><button class="btn ghost" data-act="close">關閉</button>${box?'<button class="btn pri" data-act="terms-agree">我已閱讀並同意</button>':''}</div>`,'wide');
+  const x=$('#modal-root .x');if(x)x.focus()}
+function closeModal(){$('#modal-root').innerHTML=''}
+let nextModal=null;
+function hasNeeds(u){const n=u&&u.needs;return !!(n&&(n.budget||n.zones.length||n.type||n.tags.length))}
+function needLogin(redirect,msg){
+  modal(`<h3>請先登入會員</h3><p class="muted">${esc(msg||'這個功能需要登入學租圈會員才能使用。')}</p>
+  <div class="acts"><button class="btn ghost" data-act="close">取消</button><a class="btn ghost" href="#/register" data-act="close">註冊會員</a><a class="btn pri" href="#/login?r=${encodeURIComponent(redirect||location.hash.slice(1))}" data-act="close">前往登入</a></div>`)
+}
+function photo(l,extra=''){
+  const i=(parseInt(String(l.id).replace(/\D/g,''))||1)%PALETTE.length;const [a,b]=PALETTE[i];
+  const tall=l.type==='整層住家'||l.tags.includes('有電梯');
+  return `<div class="photo" style="background:linear-gradient(160deg,${a},${b})">
+  <svg viewBox="0 0 200 ${tall?150:120}" aria-hidden="true">
+   ${tall?`<rect x="45" y="10" width="110" height="140" rx="4" fill="#FFFFFF"/>${[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect x="${58+c*32}" y="${22+r*30}" width="20" height="18" rx="2" fill="${(r+c)%3?'#619DC6':'#F4BAA3'}"/>`).join('')).join('')}`
+   :`<path d="M30 60 L100 12 L170 60 Z" fill="${b}" stroke="#FFFFFF" stroke-width="4"/><rect x="40" y="58" width="120" height="62" fill="#FFFFFF"/><rect x="56" y="72" width="28" height="22" rx="2" fill="#F4BAA3"/><rect x="116" y="72" width="28" height="22" rx="2" fill="#619DC6"/><rect x="88" y="88" width="24" height="32" rx="2" fill="${a}"/>`}
+  </svg><span class="ptag">${esc(l.zone)}</span>${extra}</div>`
+}
+
+/* ---------- header ---------- */
+function renderHeader(path){
+  const u=cur();
+  if(path.startsWith('admin')){
+    $('#hdr').innerHTML=`<div class="wrap"><a class="logo" href="#/admin"><i>學</i>學租圈 <span class="chip blue">後台</span></a>
+    <div class="userbox">${S.admin?`<span class="small muted uname">系統管理員</span><button class="btn ghost sm" data-act="admin-logout">登出</button>`:''}<a class="btn ghost sm" href="#/">回前台</a></div></div>`;
+    document.body.classList.add('admin-mode');return
+  }
+  document.body.classList.remove('admin-mode');
+  const unread=u?u.notices.filter(n=>!n.read).length:0;
+  const nav=[['/','找房'],['/guide','看屋須知'],['/compare','看房比較'],['/forum','交流版'],['/faq','常見QA'],['/support','客服中心']];
+  const cp=/^(records|record|property)/.test(path)?'/compare':'/'+path;
+  const on=p=>cp===p||(p!=='/'&&cp.startsWith(p))?'on':'';
+  $('#hdr').innerHTML=`<div class="wrap">
+   <a class="logo" href="#/"><i>學</i>學租圈</a>
+   <nav class="main" id="nav">${nav.map(([h,t])=>`<a href="#${h}" class="${on(h)}">${t}</a>`).join('')}</nav>
+   <div class="userbox">
+    ${u?`<a href="#/me" class="row dot" style="text-decoration:none;gap:8px" ${unread?`data-n="${unread}"`:''}><span class="avatar">${esc(u.name[0])}</span><span class="uname small">${esc(u.name)}</span></a>`
+      :`<a class="btn ghost sm" href="#/login">登入</a><a class="btn pri sm reg" href="#/register">註冊</a>`}
+    <button class="menu-btn" data-act="menu" aria-label="選單">☰</button>
+   </div></div>`
+}
+
+/* ---------- router ---------- */
+function parse(){const h=location.hash.slice(1)||'/';const [p,q]=h.split('?');return {path:p.replace(/^\//,''),parts:p.split('/').filter(Boolean),q:new URLSearchParams(q||'')}}
+function render(){
+  const {path,parts,q}=parse();
+  syncAllStatus();renderHeader(path);closeModal();
+  let html='';const p0=parts[0]||'';
+  try{
+    if(p0==='admin') html=vAdmin(parts,q);
+    else html=({'':vHome,listing:vListing,guide:vGuide,records:vRecords,record:vRecordForm,compare:vCompare,forum:vForum,post:vPost,support:vSupport,login:vLogin,register:vRegister,forgot:vForgot,me:vMe,terms:vTerms,faq:vFaq,property:vProperty}[p0]||v404)(parts,q);
+  }catch(err){console.error(err);html=`<div class="wrap page-head"><h1>發生錯誤</h1><p>${esc(err.message)}</p></div>`}
+  $('#app').innerHTML=html+(p0==='admin'?'':footer());
+  window.scrollTo(0,0);
+  after[p0]&&after[p0](parts,q);
+  if(nextModal){modal(nextModal);nextModal=null}
+}
+window.addEventListener('hashchange',render);
+const after={};
+function footer(){return `<footer class="no-print"><div class="wrap row between"><span>© 學租圈 — 只屬於大學生的租屋資訊交流平台（課程原型）</span><span class="row"><a href="#/terms" data-act="terms">服務條款與隱私聲明</a><a href="#/admin">後台</a><button class="btn ghost sm" data-act="reset">重設示範資料</button></span></div></footer>`}
+function v404(){return `<div class="wrap page-head"><h1>找不到頁面</h1><p><a href="#/">回首頁</a></p></div>`}
+
+/* =========================================================
+   前台：找房（照片牆 / 地圖 / 篩選）
+   ========================================================= */
+const F={q:'',zone:'',type:'',max:'',tags:[],adv:[],sort:'match',view:'grid',page:1};
+const PER_PAGE=6;
+let advOpen=false,advDraft=[];
+const hasF=(l,x)=>l.tags.includes(x)||(l.feat||[]).includes(x);
+const FG=[
+ ['房屋類型',TYPES.map(t=>[t,l=>l.type===t])],
+ ['租金（每月）',[['5,000 以下',l=>l.price<5000],['5,000–7,000',l=>l.price>=5000&&l.price<7000],['7,000–9,000',l=>l.price>=7000&&l.price<9000],['9,000–12,000',l=>l.price>=9000&&l.price<12000],['12,000 以上',l=>l.price>=12000]]],
+ ['坪數',[['5 坪以下',l=>l.size<5],['5–8 坪',l=>l.size>=5&&l.size<8],['8–12 坪',l=>l.size>=8&&l.size<12],['12 坪以上',l=>l.size>=12]]],
+ ['距離學校',[['步行 5 分鐘內',l=>l.walk<=5],['步行 10 分鐘內',l=>l.walk<=10],['騎車 10 分鐘內',l=>l.ride<=10],['近公車站',l=>hasF(l,'近公車站')]]],
+ ['費用包含',[['含網路',l=>hasF(l,'含網路')],['含水費',l=>hasF(l,'含水費')||hasF(l,'含水電')],['含電費',l=>hasF(l,'含電費')||hasF(l,'含水電')],['含管理費',l=>hasF(l,'含管理費')],['押金兩個月以下',l=>hasF(l,'押金兩個月以下')]]],
+ ['室內設備',[['冷氣',l=>hasF(l,'冷氣')],['洗衣機',l=>hasF(l,'洗衣機')],['冰箱',l=>hasF(l,'冰箱')],['對外窗',l=>hasF(l,'對外窗')],['獨立陽台',l=>hasF(l,'獨立陽台')||hasF(l,'有陽台')],['有書桌',l=>hasF(l,'有書桌')]]],
+ ['生活規則',[['可開伙',l=>hasF(l,'可開伙')],['可養寵',l=>hasF(l,'可養寵')],['可短租（學期制）',l=>hasF(l,'可短租（學期制）')],['可報稅',l=>hasF(l,'可報稅')],['可入籍',l=>hasF(l,'可入籍')],['可訪客過夜',l=>hasF(l,'可訪客過夜')]]],
+ ['安全與管理',[['有電梯',l=>hasF(l,'有電梯')],['管理員',l=>hasF(l,'管理員')],['監視器',l=>hasF(l,'監視器')],['門禁磁扣',l=>hasF(l,'門禁磁扣')],['垃圾代收',l=>hasF(l,'垃圾代收')]]],
+ ['交通與停車',[['機車位',l=>hasF(l,'機車位')],['汽車位',l=>hasF(l,'汽車位')],['腳踏車位',l=>hasF(l,'腳踏車位')]]],
+ ['學生評價',[['4 星以上',l=>l.rating>=4],['評價 10 則以上',l=>l.reviews>=10],['有同學看房紀錄',l=>S.records.some(r=>r.listingId===l.id&&r.status==='saved')]]],
+];
+/* 同一組內「任一符合」，不同組之間「全部符合」 */
+function passAdv(l,sel){const by={};sel.forEach(k=>{const i=k.indexOf('|');const g=k.slice(0,i),o=k.slice(i+1);(by[g]=by[g]||[]).push(o)});
+  return Object.entries(by).every(([g,os])=>{const grp=FG.find(x=>x[0]===g);if(!grp)return true;return os.some(o=>{const it=grp[1].find(x=>x[0]===o);return it?it[1](l):true})})}
+const baseMatch=l=>(!F.q||(l.title+l.road+l.zone+l.desc).includes(F.q))&&(!F.zone||l.zone===F.zone);
+function matchScore(l,u){
+  if(!hasNeeds(u))return 0;const n=u.needs;let s=0;
+  if(n.budget&&l.price<=n.budget)s++; if(n.zones.includes(l.zone))s++; if(n.type&&l.type===n.type)s++;
+  s+=n.tags.filter(t=>l.tags.includes(t)).length;return s
+}
+function filtered(){
+  const u=cur();
+  let arr=S.listings.filter(l=>baseMatch(l)&&passAdv(l,F.adv));
+  const so={price:(a,b)=>a.price-b.price,priceD:(a,b)=>b.price-a.price,rating:(a,b)=>b.rating-a.rating,match:(a,b)=>matchScore(b,u)-matchScore(a,u)||b.rating-a.rating};
+  return arr.sort(so[F.sort]||so.match)
+}
+function lcard(l){
+  const u=cur();const fav=u&&u.favs.includes(l.id);const m=matchScore(l,u);
+  return `<article class="lcard" data-act="open-listing" data-id="${l.id}">
+   ${photo(l,`<button class="fav" data-act="fav" data-id="${l.id}" aria-label="收藏">${fav?'♥':'♡'}</button>`)}
+   <div class="body">
+    <div class="row between"><div class="price">${money(l.price)}<small> /月</small></div><span class="small">★ ${l.rating} <span class="muted">(${l.reviews})</span></span></div>
+    <b>${esc(l.title)}</b>
+    <div class="small muted">${esc(l.type)}・${l.size} 坪・${esc(l.road)}</div>
+    <div class="tag-wrap">${l.tags.slice(0,3).map(t=>`<span class="chip">${t}</span>`).join('')}</div>
+    ${m?`<div class="match">✓ 符合你的 ${m} 項租屋需求</div>`:''}
+   </div></article>`
+}
+function mapView(arr){
+  const zp={'光復建功生活圈':[52,48,34],'交大大學路':[74,24,24],'南大校區':[32,72,32],'金山關新':[86,62,22]};
+  return `<div class="map">
+   ${ZONES.map(z=>`<div class="zone" style="left:${zp[z][0]}%;top:${zp[z][1]}%;width:${zp[z][2]}%;aspect-ratio:1"><span>${z}</span></div>`).join('')}
+   <div class="school" style="left:58%;top:36%">清華大學</div><div class="school" style="left:80%;top:15%">陽明交大</div><div class="school" style="left:24%;top:82%">清大南大校區</div>
+   ${arr.map(l=>`<button class="pin" style="left:${l.x}%;top:${l.y}%" data-act="open-listing" data-id="${l.id}" title="${esc(l.title)}">${money(l.price)}</button>`).join('')}
+  </div><p class="tiny muted" style="margin-top:6px">＊示意地圖，點價格標籤可查看房源。</p>`
+}
+function resultsHTML(){
+  const arr=filtered();const pages=Math.max(1,Math.ceil(arr.length/PER_PAGE));if(F.page>pages)F.page=pages;
+  const show=arr.slice((F.page-1)*PER_PAGE,F.page*PER_PAGE);
+  const pager=pages>1?`<nav class="pager" aria-label="房源分頁"><button data-act="page" data-v="${F.page-1}" ${F.page<=1?'disabled':''}>‹ 上一頁</button>${Array.from({length:pages},(_,i)=>`<button data-act="page" data-v="${i+1}" class="${F.page===i+1?'on':''}" ${F.page===i+1?'aria-current="page"':''}>${i+1}</button>`).join('')}<button data-act="page" data-v="${F.page+1}" ${F.page>=pages?'disabled':''}>下一頁 ›</button><span class="info">第 ${(F.page-1)*PER_PAGE+1}–${(F.page-1)*PER_PAGE+show.length} 間，共 ${arr.length} 間</span></nav>`:'';
+  return `<div class="toolbar">
+    <b>共 ${arr.length} 間房源</b>
+    <div class="row">
+     <select class="in" style="width:auto" data-f="sort" aria-label="排序">
+      ${[['match','依符合需求'],['price','租金低→高'],['priceD','租金高→低'],['rating','評價最高']].map(([v,t])=>`<option value="${v}" ${F.sort===v?'selected':''}>${t}</option>`).join('')}
+     </select>
+     <div class="seg"><button class="${F.view==='grid'?'on':''}" data-act="view" data-v="grid">照片牆</button><button class="${F.view==='map'?'on':''}" data-act="view" data-v="map">租屋地圖</button></div>
+    </div></div>
+   ${arr.length?(F.view==='map'?mapView(arr):`<div class="cards">${show.map(lcard).join('')}</div>${pager}`)
+     :`<div class="card" style="text-align:center;padding:40px">找不到符合條件的房源，試著放寬篩選條件吧！<br><br><button class="btn ghost" data-act="clear-filter">清除篩選</button></div>`}`
+}
+function advCount(sel){return S.listings.filter(l=>baseMatch(l)&&passAdv(l,sel)).length}
+function advBtnHTML(){const n=F.adv.length;return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>篩選條件${n?`<span class="cnt">${n}</span>`:''}<span aria-hidden="true" style="font-size:11px">${advOpen?'▲':'▼'}</span>`}
+function advHTML(){
+  if(!advOpen)return '';
+  return `<div class="adv" role="region" aria-label="篩選條件">
+   <div class="adv-head"><b style="font-size:17px">篩選條件</b><span class="small muted">可複選；同一組內為「任一符合」，不同組之間為「全部符合」</span></div>
+   <div class="adv-grid">${FG.map(([g,opts])=>`<fieldset><legend>${g}</legend>${opts.map(([o])=>{const k=g+'|'+o;return `<label class="adv-opt"><input type="checkbox" data-adv="${esc(k)}" ${advDraft.includes(k)?'checked':''}>${o}</label>`}).join('')}</fieldset>`).join('')}</div>
+   <div class="adv-foot"><span class="small muted">已選 <b id="adv-n" style="color:var(--ink)">${advDraft.length}</b> 項條件</span>
+    <div class="row"><button type="button" class="btn ghost" data-act="adv-clear">清除全部</button><button type="button" class="btn pri" data-act="adv-apply" id="adv-apply">顯示 ${advCount(advDraft)} 間房源</button></div></div>
+  </div>`
+}
+function advChipsHTML(){return F.adv.length?`${F.adv.map(k=>`<button type="button" data-act="adv-rm" data-k="${esc(k)}" aria-label="移除 ${esc(k.split('|')[1])}">${esc(k.split('|')[1])}<span aria-hidden="true">×</span></button>`).join('')}<button type="button" class="linkbtn" data-act="adv-reset">清除全部</button>`:''}
+function refreshSearch(){const b=$('#adv-btn');if(b){b.innerHTML=advBtnHTML();b.classList.toggle('open',advOpen);b.setAttribute('aria-expanded',advOpen)}
+  const a=$('#adv');if(a)a.innerHTML=advHTML();const c=$('#adv-chips');if(c)c.innerHTML=advChipsHTML();refreshResults()}
+const FAQ=[
+ ['學租圈跟一般租屋網站有什麼不同？','學租圈只開放大學生與研究生使用，不刊登房東與仲介廣告；所有房源評價與心得都來自通過學生身分驗證的同學。',['不同','差別','特色','廣告','學租圈是']],
+ ['一定要是學生才能註冊嗎？','註冊不限身分，但要完成學生身分驗證（學校信箱＋學生證），才能收藏房源、發文與留言。',['註冊','學生才','資格','身分']],
+ ['學生身分驗證要多久？','通常 1～2 個工作天。請到「會員中心 › 學生身分驗證」填寫學校信箱並上傳學生證；未通過會通知你補件。',['驗證','學生證','多久']],
+ ['我的貼文為什麼還沒出現？','所有貼文都要經過管理員審核，通常 1～2 個工作天。可以在交流版右側「我的貼文狀態」查看；被退回時會附上修改意見。',['貼文','發文','沒出現','待審核','還沒']],
+ ['為什麼找不到房東電話？','學租圈是學生之間的資訊交流平台，不刊登房東廣告，也不提供房東聯絡方式。看到喜歡的房源，可以參考路段與學長姐心得，再透過一般租屋管道聯繫。',['房東','電話','聯絡']],
+ ['看房紀錄別人看得到嗎？','看不到。看房紀錄、筆記與收藏都只有你自己看得到；想分享的話，可以另外到交流版發文。',['看房紀錄','隱私','別人','公開','看得到']],
+ ['押金最多可以收幾個月？','依租賃住宅市場發展及管理條例，押金不得超過 2 個月租金。簽約前可以先看「看屋須知」的合約重點。',['押金','合約','簽約']],
+ ['要怎麼刪除帳號？','到「會員中心 › 個人檔案」最下方的「帳號管理」，按「刪除帳號」並輸入 DELETE 確認。個人資料會全部刪除，公開心得會改以「已註銷用戶」匿名保留。',['刪除','註銷','刪帳']],
+ ['如何檢舉不當貼文或留言？','到客服中心留言，問題類型選「檢舉貼文」，附上貼文標題；管理員確認後會處理。',['檢舉','不當','騷擾','攻擊']],
+];
+function vFaq(){
+  return `<div class="wrap" style="max-width:900px">
+   <div class="page-head"><h1>常見 Q&amp;A</h1><p>使用學租圈前最常被問到的問題。找不到答案的話，可以問客服中心。</p></div>
+   <div class="faq" style="max-width:none">${FAQ.map(([q,a],i)=>`<details ${i===0?'open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+   <div class="card row between" style="margin-top:22px;flex-wrap:wrap;gap:12px"><span><b>還有其他問題？</b><br><span class="small muted">AI 客服 24 小時在線，也可以轉接真人客服。</span></span><a class="btn pri" href="#/support">前往客服中心 →</a></div>
+  </div>`
+}
+function vHome(){
+  const u=cur();
+  return `<section class="hero"><div class="wrap">
+   <h1>沒有房東廣告，<br>只有<b>學長姐的真心話</b>。</h1>
+   <p>學租圈是只給大學生使用的租屋資訊交流平台：比較房源、做看房紀錄、交流實際居住經驗。</p>
+   <form class="searchbar" data-form="search">
+    <input class="in q" data-f="q" placeholder="搜尋路段、關鍵字（例：光復路、套房）" value="${esc(F.q)}" aria-label="關鍵字">
+    <select class="in" data-f="zone" aria-label="租屋區域"><option value="">全部租屋區域</option>${ZONES.map(z=>`<option ${F.zone===z?'selected':''}>${z}</option>`).join('')}</select>
+    <button type="button" class="btn adv-btn ${advOpen?'open':''}" id="adv-btn" data-act="adv-toggle" aria-expanded="${advOpen}">${advBtnHTML()}</button>
+    <button class="btn pri" type="submit">搜尋</button>
+   </form>
+   <div id="adv">${advHTML()}</div>
+   <div class="adv-chips" id="adv-chips">${advChipsHTML()}</div>
+  </div></section>
+  <div class="wrap">
+   ${!u?`<div class="banner"><span>👋 你正在以訪客身分瀏覽。<b>註冊並完成學生身分驗證</b>，就能收藏房源、建立看房紀錄、在交流版發文。</span><a class="btn pri sm" href="#/register">免費註冊</a></div>`
+     :!hasNeeds(u)?`<div class="banner" style="background:var(--brand-tint)"><span>設定你的<b>個人租屋需求</b>，房源會依符合程度排序，看屋須知也會客製化。</span><a class="btn dark sm" href="#/me?tab=needs">設定需求</a></div>`:''}
+   <div id="results">${resultsHTML()}</div>
+  </div>
+  <section class="band white" id="about"><div class="wrap">
+   <div class="sec-head"><span class="eyebrow">關於我們</span><h2>只屬於大學生的租屋資訊交流平台</h2></div>
+   <div class="about2">
+    <p class="muted" style="font-size:16px;line-height:28px">學租圈由一群新竹的大學生發起。我們發現租屋網站多半是房東與仲介的廣告，學生很難知道「實際住起來怎麼樣」。因此我們做了一個<b style="color:var(--ink)">單向、只有學生</b>的平台：不接受房東刊登廣告，所有資訊都來自通過學生身分驗證的同學。</p>
+    <div class="pts"><div class="pt"><b>學生身分驗證</b><div class="small muted">學校信箱＋學生證，確保社群單純</div></div><div class="pt"><b>無房東廣告</b><div class="small muted">不刊登招租廣告，只有真實心得</div></div><div class="pt"><b>貼文人工審核</b><div class="small muted">系統初篩＋管理員逐項檢查</div></div></div>
+   </div></div></section>
+  <section class="band" id="features"><div class="wrap">
+   <div class="sec-head"><span class="eyebrow">平台功能</span><h2>從找房到簽約前，一路陪你</h2></div>
+   <div class="feat-grid">
+    <a class="feat-card" href="#/guide"><span class="n">1</span><b>看屋須知</b><span class="small muted">依你的需求產生看房檢查清單與租屋知識</span><span class="go">前往看屋須知 →</span></a>
+    <a class="feat-card" href="#/record/new"><span class="n">2</span><b>現場看房紀錄</b><span class="small muted">評分、檢查、拍照、備註，一次記錄完</span><span class="go">新增看房紀錄 →</span></a>
+    <a class="feat-card" href="#/compare"><span class="n">3</span><b>看房紀錄比較</b><span class="small muted">2～4 間並排比較，自動標出每項最佳</span><span class="go">開始比較 →</span></a>
+    <a class="feat-card" href="#/forum"><span class="n">4</span><b>交流版</b><span class="small muted">搜尋學長姐心得，分享你的看屋與居住經驗</span><span class="go">逛逛交流版 →</span></a>
+   </div></div></section>`
+}
+function refreshResults(){const r=$('#results');if(r)r.innerHTML=resultsHTML()}
+
+/* ---------- listing detail ---------- */
+function vListing(parts){
+  const l=L(parts[1]);if(!l)return v404();
+  const u=cur();const o=owner();
+  S.viewed[o]=[l.id,...(S.viewed[o]||[]).filter(x=>x!==l.id)].slice(0,20);save();
+  const fav=u&&u.favs.includes(l.id);
+  const posts=S.posts.filter(p=>p.listingId===l.id&&p.status==='published');
+  return `<div class="wrap">
+   <div style="padding-top:18px"><a href="#/" class="small muted">← 回到找房</a></div>
+   <div class="detail">
+    <div>${photo(l)}
+     <div class="card" style="margin-top:14px"><h3 style="margin-bottom:6px">房源描述（學生整理）</h3><p class="muted">${esc(l.desc)}</p>
+      <div class="tag-wrap" style="margin-top:10px">${l.tags.map(t=>`<span class="chip">${t}</span>`).join('')}</div></div>
+     <h3 class="section-t">💬 相關心得（${posts.length}）</h3>
+     ${posts.length?posts.map(postCard).join(''):`<div class="card muted">還沒有人分享這間的心得。<a href="#/forum?new=1&listing=${l.id}">成為第一個分享的人 →</a></div>`}
+    </div>
+    <div class="stack">
+     <div class="card stack">
+      <span class="chip">${esc(l.zone)}</span>
+      <h1 class="t-heading">${esc(l.title)}</h1>
+      <div class="price t-heading">${money(l.price)}<small> /月</small></div>
+      <div class="kv"><div><span>類型</span><b>${l.type}</b></div><div><span>坪數</span><b>${l.size} 坪</b></div><div><span>樓層</span><b>${l.floor}</b></div><div><span>學生評價</span><b>★ ${l.rating}（${l.reviews}）</b></div></div>
+      <button class="btn ${fav?'ghost':'pri'} block" data-act="fav" data-id="${l.id}">${fav?'♥ 已收藏':'♡ 加入收藏名單'}</button>
+      <a class="btn dark block" href="#/record/new?listing=${l.id}">📝 新增現場看房紀錄</a>
+      <a class="btn ghost block" href="#/guide">📋 看房前先看「看屋須知」</a>
+     </div>
+     <div class="card small muted">學租圈不提供房東聯絡方式，房源資訊皆由學生整理分享。看房時請結伴同行，簽約前務必核對房東身分。</div>
+    </div>
+   </div></div>`
+}
+
+/* =========================================================
+   看屋須知（雙分頁：檢查清單 / 租屋知識）
+   ========================================================= */
+let guideTab='A',knowCat='全部';
+function needItems(u){
+  const n=u.needs,out=[];
+  if(n.budget)out.push([`每月總支出（租金＋水電網）≤ ${money(n.budget)}`,'費用']);
+  if(n.type)out.push([`確認實際格局符合「${n.type}」`,'環境']);
+  n.zones.forEach(z=>out.push([`實際通勤時間（${z} → 學校）`,'環境']));
+  const map={'可養寵':'合約是否明文允許養寵物','可開伙':'有無廚房／電磁爐與排煙','含網路':'網路是否包含在租金、速度多少','機車位':'機車位位置與是否另收費','有電梯':'電梯是否定期保養','有陽台':'陽台可否曬衣','垃圾代收':'垃圾代收時間與費用','含水電':'水電是否真的全包、有無度數上限','管理員':'管理員服務時間','近校區':'步行到校實際時間'};
+  n.tags.forEach(t=>map[t]&&out.push([map[t],'需求']));
+  return out
+}
+function buildChecklist(u){
+  const base=GENERIC.map(([name,cat])=>({id:nid('c'),name,cat,checked:false}));
+  if(u&&hasNeeds(u))return [...needItems(u).map(([name,cat])=>({id:nid('c'),name,cat,checked:false,pri:true})),...base];
+  return base
+}
+function getChecklist(){const o=owner();if(!S.checklists[o]||!S.checklists[o].length){S.checklists[o]=buildChecklist(cur());save()}return S.checklists[o]}
+function vGuide(){
+  const u=cur();const custom=u&&hasNeeds(u);const list=getChecklist();
+  const done=list.filter(i=>i.checked).length;
+  const cats=['全部',...new Set(KNOW.map(k=>k[0]))];
+  return `<div class="wrap">
+   <div class="page-head"><h1>看屋須知</h1><p>出門看房前，先準備好檢查清單與租屋知識。勾選的項目可以直接帶入「現場看房紀錄」。</p></div>
+   ${custom?`<div class="hint" style="background:var(--leaf-soft);color:var(--success)"><span>✓ 已依你的個人租屋需求載入<b>客製清單</b>，相關條件已自動置頂。</span><button class="btn ghost sm" data-act="cl-reset">重置客製化清單</button></div>`
+     :`<div class="hint"><span>目前顯示<b>通用清單</b>。${u?'設定個人租屋需求後，可產生專屬你的客製清單。':'登入並設定個人租屋需求，即可產生客製清單。'}</span><a class="btn dark sm" href="${u?'#/me?tab=needs':'#/login?r=/guide'}">${u?'去設定需求':'登入／設定'}</a></div>`}
+   <div class="card" style="margin-top:16px">
+    <div class="tabs"><button class="${guideTab==='A'?'on':''}" data-act="gtab" data-v="A">Tab A｜檢查清單</button><button class="${guideTab==='B'?'on':''}" data-act="gtab" data-v="B">Tab B｜租屋知識</button></div>
+    ${guideTab==='A'?`
+     <div class="row between" style="margin-bottom:10px"><span class="small muted">已完成 ${done} / ${list.length}</span><button class="btn ghost sm" data-act="cl-add">＋ 新增項目</button></div>
+     <div class="progress" style="margin-bottom:14px"><i style="width:${list.length?done/list.length*100:0}%"></i></div>
+     <div>${list.map(i=>`<div class="cl-item ${i.checked?'done':''} ${i.pri?'pri':''}">
+       <input type="checkbox" ${i.checked?'checked':''} data-act="cl-toggle" data-id="${i.id}" style="width:18px;height:18px;accent-color:var(--leaf);flex-shrink:0">
+       <span class="nm">${esc(i.name)} ${i.pri?'<span class="chip acc tiny">依你的需求</span>':''}${i.custom?'<span class="chip blue tiny">自訂</span>':''}</span>
+       <span class="chip">${esc(i.cat)}</span>
+       <button class="x" data-act="cl-del" data-id="${i.id}" aria-label="刪除">✕</button></div>`).join('')}</div>`
+    :`<div class="tag-wrap" style="margin-bottom:14px">${cats.map(c=>`<button class="chip ${knowCat===c?'on':''}" data-act="kcat" data-v="${c}">${c}</button>`).join('')}</div>
+     ${KNOW.filter(k=>knowCat==='全部'||k[0]===knowCat).map((k,i)=>{const added=list.some(x=>x.name===k[3]);return `<div class="know">
+       <div class="row between"><b>${k[1]}</b><span class="chip">${k[0]}</span></div>
+       <p class="small muted" style="margin:6px 0 10px">${k[2]}</p>
+       <button class="btn ${added?'ghost':'leaf'} sm" data-act="k-add" data-i="${KNOW.indexOf(k)}" ${added?'disabled':''}>${added?'✓ 已在清單中':'＋ 加入檢查清單'}</button></div>`}).join('')}`}
+   </div>
+   <div class="sticky-act no-print"><span class="small">已勾選 <b>${done}</b> 項，可帶入現場看房紀錄</span><button class="btn pri sm" data-act="carry">帶入現場看房紀錄 →</button></div>
+  </div>`
+}
+function clAddModal(){
+  modal(`<h3>新增檢查項目</h3><div class="stack"><div><label class="f">項目名稱 <em>*</em></label><input class="in" id="m-name" placeholder="例：浴室有無對外窗"></div>
+  <div><label class="f">分類</label><select class="in" id="m-cat">${['環境','設備','安全','費用','需求','其他'].map(c=>`<option>${c}</option>`).join('')}</select></div><div class="err hide" id="m-err">請輸入項目名稱</div></div>
+  <div class="acts"><button class="btn ghost" data-act="close">取消</button><button class="btn pri" data-act="cl-add-ok">確定</button></div>`);
+  setTimeout(()=>$('#m-name')&&$('#m-name').focus(),50)
+}
+
+/* =========================================================
+   現場看房紀錄（新增 / 編輯）
+   ========================================================= */
+let RF=null;
+function blankRecord(){return {id:null,owner:owner(),status:'draft',mode:'pick',listingId:'',manual:{name:'',addr:'',rent:''},date:dstr(0),time:'',overall:0,impression:'',ratings:{},checks:['水壓','網路','異味','壁癌'].map(name=>({name,v:''})),pros:[],cons:[],prosText:'',consText:'',photos:[],notes:''}}
+function rName(r){return r.mode==='pick'&&L(r.listingId)?L(r.listingId).title:(r.manual&&r.manual.name)||'（未命名物件）'}
+function rRent(r){return r.mode==='pick'&&L(r.listingId)?L(r.listingId).price:Number(r.manual&&r.manual.rent)||0}
+function vRecordForm(parts,q){
+  const o=owner();
+  if(RF_KEEP&&RF){RF_KEEP=false}
+  else if(parts[1]==='edit'){const r=S.records.find(x=>x.id===parts[2]&&x.owner===o);if(!r)return v404();RF=JSON.parse(JSON.stringify(r))}
+  else{RF=blankRecord();if(q.get('listing')){RF.listingId=q.get('listing')}}
+  if(q.get('prop')&&S.myProps.some(m=>m.id===q.get('prop')&&m.owner===o)){RF.propId=q.get('prop');RF.listingId=''}
+  const carry=S.carry[o]||[];
+  if(carry.length){carry.forEach(n=>{if(!RF.checks.some(c=>c.name===n))RF.checks.push({name:n,v:''})});S.carry[o]=[];save();setTimeout(()=>toast(`已帶入 ${carry.length} 項看屋須知勾選項目`),200)}
+  const u=cur();
+  const favs=u?u.favs:[];const viewed=S.viewed[o]||[];
+  const opt=(ids,label)=>ids.length?`<optgroup label="${label}">${ids.map(id=>L(id)).filter(Boolean).map(l=>`<option value="${l.id}" ${RF.listingId===l.id?'selected':''}>${esc(l.title)}（${money(l.price)}）</option>`).join('')}</optgroup>`:'';
+  const others=S.listings.map(l=>l.id).filter(id=>!favs.includes(id)&&!viewed.includes(id));
+  const mine=S.myProps.filter(m=>m.owner===o&&m.status==='saved');const selId=RF.propId||RF.listingId;
+  const myOpt=mine.length?`<optgroup label="✎ 我手動新增的物件">${mine.map(m=>`<option value="${m.id}" ${selId===m.id?'selected':''}>${esc(propName(m))}${m.rent?'（'+money(m.rent)+'）':''}</option>`).join('')}</optgroup>`:'';
+  return `<div class="wrap" style="max-width:860px">
+   <div class="page-head"><div class="crumb"><a href="#/compare">看房紀錄比較</a> › <a href="#/records">我的看房紀錄</a> › ${RF.id?'編輯':'新增'}</div><h1 style="margin-top:6px">${RF.id?'編輯':'新增'}現場看房紀錄</h1>
+   ${!u?`<div class="hint" style="margin-top:10px"><span>你目前未登入，紀錄會先<b>暫存在這台裝置</b>。登入後會自動雲端同步。</span><a class="btn dark sm" href="#/login?r=/records">登入</a></div>`:''}</div>
+   <form data-form="record" class="card" novalidate>
+    <div class="fsec"><h3><span class="num">1</span>選擇關聯物件</h3>
+     <div id="pick-box"><label class="f" for="rec-obj">從已收藏／已瀏覽物件選擇 <em>*</em></label>
+      <select class="in" name="listingId" id="rec-obj"><option value="">請選擇物件</option>${myOpt}${opt(favs,'♥ 已收藏')}${opt(viewed.filter(x=>!favs.includes(x)),'👀 最近瀏覽')}${opt(others,'其他房源')}<option value="__new__">＋ 找不到物件？手動新增物件</option></select><div class="err" data-err="listing"></div>
+      <div class="small muted" style="margin-top:6px">清單裡沒有你看的房子？<a href="javascript:void 0" data-act="prop-new">手動新增物件 →</a></div></div>
+    </div>
+    <div class="fsec"><h3><span class="num">2</span>看房基本資訊</h3>
+     <div class="grid2"><div><label class="f">看房日期 <em>*</em></label><input class="in" type="date" name="date" value="${esc(RF.date)}"><div class="err" data-err="date"></div></div>
+     <div><label class="f">看房時間</label><input class="in" type="time" name="time" value="${esc(RF.time)}"></div></div>
+     <div style="margin-top:12px"><label class="f">整體印象 <em>*</em></label>
+      <div class="row"><div class="stars" data-k="overall">${[1,2,3,4,5].map(v=>`<button type="button" data-act="star" data-k="overall" data-v="${v}" class="${RF.overall>=v?'on':''}">★</button>`).join('')}</div><span class="small muted" id="ov-t">${RF.overall?RF.overall+' / 5':'請評分'}</span></div>
+      <div class="err" data-err="overall"></div>
+      <textarea class="in" name="impression" placeholder="一句話描述你的整體感受" style="margin-top:8px;min-height:64px">${esc(RF.impression)}</textarea></div></div>
+    <div class="fsec"><h3><span class="num">3</span>進行評分 <span class="tiny muted">（分數越高代表越好）</span></h3>
+     <div class="rate-grid">${DIMS.map(([k,t])=>`<div class="rate-row"><span>${t}</span><div class="stars">${[1,2,3,4,5].map(v=>`<button type="button" data-act="star" data-k="${k}" data-v="${v}" class="${(RF.ratings[k]||0)>=v?'on':''}">★</button>`).join('')}</div></div>`).join('')}</div></div>
+    <div class="fsec"><h3><span class="num">4</span>現場檢查清單</h3><div id="checks">${checksHTML()}</div>
+     <div class="row" style="margin-top:10px"><input class="in" id="new-check" placeholder="新增檢查項目" style="flex:1;min-width:160px"><button type="button" class="btn ghost sm" data-act="add-check">＋ 新增</button></div></div>
+    <div class="fsec"><h3><span class="num">5</span>優點與缺點</h3>
+     <label class="f">快速標記優點</label><div class="tag-wrap" style="margin-bottom:8px">${PROS.map(t=>`<button type="button" class="chip ${RF.pros.includes(t)?'on':''}" data-act="ptag" data-g="pros" data-t="${t}">＋ ${t}</button>`).join('')}</div>
+     <textarea class="in" name="prosText" placeholder="其他優點" style="min-height:60px">${esc(RF.prosText)}</textarea>
+     <label class="f" style="margin-top:12px">快速標記缺點</label><div class="tag-wrap" style="margin-bottom:8px">${CONS.map(t=>`<button type="button" class="chip ${RF.cons.includes(t)?'on':''}" data-act="ptag" data-g="cons" data-t="${t}">－ ${t}</button>`).join('')}</div>
+     <textarea class="in" name="consText" placeholder="其他缺點" style="min-height:60px">${esc(RF.consText)}</textarea></div>
+    <div class="fsec" id="ph-sec"><h3><span class="num">6</span>現場照片 <em style="color:var(--error);font-style:normal">*</em> <span class="tiny muted">（至少 1 張才能儲存並比較，沒有照片只能存成草稿）</span></h3>
+     <label class="upload"><input type="file" accept="image/*" multiple id="ph-in" class="hide">📷 點此上傳照片（可多張，會自動壓縮）</label>
+     <div class="thumbs" id="thumbs">${thumbsHTML()}</div><div class="err" data-err="photo"></div></div>
+    <div class="fsec"><h3><span class="num">7</span>其他備註</h3><textarea class="in" name="notes" placeholder="例：房東說可議價、下個月可入住">${esc(RF.notes)}</textarea></div>
+    <div class="save-bar">
+     <button type="button" class="btn ghost" data-act="rsave" data-v="draft">儲存為草稿</button>
+     <button type="button" class="btn dark" data-act="rsave" data-v="only">僅儲存</button>
+     <button type="button" class="btn pri" data-act="rsave" data-v="compare">儲存並加入比較</button>
+    </div>
+   </form></div>`
+}
+function checksHTML(){return RF.checks.map((c,i)=>`<div class="check-row"><span>${esc(c.name)}</span><div class="row" style="gap:6px"><div class="tri"><button type="button" data-act="chk" data-i="${i}" data-v="ok" class="${c.v==='ok'?'ok':''}">✓ 正常</button><button type="button" data-act="chk" data-i="${i}" data-v="bad" class="${c.v==='bad'?'bad':''}">✕ 有問題</button></div>${i>3?`<button type="button" class="x" data-act="del-check" data-i="${i}">✕</button>`:''}</div></div>`).join('')}
+function thumbsHTML(){return RF.photos.map((p,i)=>`<div><img src="${p}" alt="現場照片 ${i+1}"><button type="button" data-act="del-photo" data-i="${i}">✕</button></div>`).join('')}
+after.record=()=>{
+  const inp=$('#ph-in');if(!inp)return;
+  inp.addEventListener('change',e=>{[...e.target.files].slice(0,8).forEach(f=>compress(f,url=>{RF.photos.push(url);$('#thumbs').innerHTML=thumbsHTML()}));inp.value=''})
+};
+function compress(file,cb){
+  const rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=()=>{const m=640,s=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.7))};img.src=rd.result};rd.readAsDataURL(file)
+}
+let RF_KEEP=false,RF_RET='';
+const DISTRICTS=['新竹市東區','新竹市北區','新竹市香山區','新竹縣竹北市','新竹縣寶山鄉','新竹縣竹東鎮','新竹縣新豐鄉','其他'];
+const propAddr=m=>`${m.district||''}${m.street||''}${m.lane?m.lane+'巷':''}${m.alley?m.alley+'弄':''}${m.no?m.no+'號':''}${m.floor?' '+m.floor:''}`.trim();
+const propName=m=>m.name||`${m.street||''}${m.no?m.no+'號':''}`||'（未命名物件）';
+/* 把選到的物件寫進 RF：平台房源用 listingId，手動新增的物件用 propId */
+function applyObj(v){if(v&&v.startsWith('M')){const m=S.myProps.find(x=>x.id===v);RF.propId=v;RF.listingId='';RF.mode='manual';if(m)RF.manual={name:propName(m),addr:propAddr(m),rent:m.rent||''}}
+  else{RF.listingId=v==='__new__'?'':v;RF.propId='';RF.mode='pick'}}
+function collectRF(){const f=document.querySelector('form[data-form=record]');if(!f)return;
+  RF.date=f.date.value;RF.time=f.time.value;RF.impression=f.impression.value;RF.prosText=f.prosText.value;RF.consText=f.consText.value;RF.notes=f.notes.value}
+function goPropNew(){collectRF();RF_KEEP=true;RF_RET=parse().path==='record/new'||parse().path.startsWith('record/edit')?'/'+parse().path:'/record/new';go('/property/new')}
+let PF=null;
+function vProperty(parts){
+  const o=owner();
+  if(parts[1]==='edit'){const m=S.myProps.find(x=>x.id===parts[2]&&x.owner===o);if(!m)return v404();PF={...m}}
+  else PF={id:null,name:'',district:'',street:'',lane:'',alley:'',no:'',floor:'',rent:'',status:'draft'};
+  const drafts=S.myProps.filter(m=>m.owner===o&&m.status==='draft'&&m.id!==PF.id);
+  const fld=(k,label,req,ph,type='text')=>`<div><label class="f" for="pf-${k}">${label}${req?' <em>*</em>':' <span class="tiny muted">（選填）</span>'}</label><input class="in" id="pf-${k}" name="${k}" type="${type}" value="${esc(PF[k])}" placeholder="${ph}" ${type==='number'?'min="0" step="100"':''}><div class="err" data-perr="${k}"></div></div>`;
+  return `<div class="wrap" style="max-width:760px">
+   <div class="page-head"><div class="crumb"><a href="#/compare">看房紀錄比較</a> › <a href="#${RF_RET||'/record/new'}" data-act="prop-back">新增現場看房紀錄</a> › 手動新增物件</div>
+    <h1 style="margin-top:6px">${PF.id?'編輯':'手動新增'}物件</h1><p>平台上找不到你看的房子時，在這裡輸入物件資訊。這個物件只有你看得到，存好後會回到看房紀錄並自動選好。</p></div>
+   ${drafts.length?`<div class="hint" style="margin-bottom:14px"><span>你有 ${drafts.length} 筆未完成的物件草稿：${drafts.map(d=>`<a href="#/property/edit/${d.id}">${esc(propName(d))}</a>`).join('、')}</span></div>`:''}
+   <form class="card stack" data-form="property" novalidate>
+    <div class="fsec" style="border:none;padding-top:0"><h3><span class="num">1</span>物件名稱</h3>
+     ${fld('name','物件名稱',false,'例：光復路頂加套房（沒填會用地址當名稱）')}</div>
+    <div class="fsec"><h3><span class="num">2</span>輸入地址</h3>
+     <div class="grid2">
+      <div><label class="f" for="pf-district">行政區 <em>*</em></label><select class="in" id="pf-district" name="district"><option value="">請選擇行政區</option>${DISTRICTS.map(d=>`<option ${PF.district===d?'selected':''}>${d}</option>`).join('')}</select><div class="err" data-perr="district"></div></div>
+      ${fld('street','街道',true,'例：光復路二段')}
+     </div>
+     <div class="grid3" style="margin-top:12px">${fld('lane','巷',false,'例：101')}${fld('alley','弄',false,'例：5')}${fld('no','門牌號',true,'例：12')}</div>
+     <div class="grid2" style="margin-top:12px">${fld('floor','樓層／室',true,'例：3F 之 2、305 室')}<div></div></div>
+     <p class="small muted" style="margin-top:8px">完整地址預覽：<b id="pf-preview">${esc(propAddr(PF))||'—'}</b></p></div>
+    <div class="fsec"><h3><span class="num">3</span>月租金</h3><div class="grid2">${fld('rent','月租金（元）',false,'例：7500','number')}<div></div></div></div>
+    <div class="save-bar">
+     <button type="button" class="btn ghost" data-act="prop-back">取消，回看房紀錄</button>
+     <button type="button" class="btn ghost" data-act="prop-save" data-v="draft">儲存為草稿</button>
+     <button type="button" class="btn pri" data-act="prop-save" data-v="saved">儲存物件</button>
+    </div>
+   </form></div>`
+}
+function saveProp(kind){const f=document.querySelector('form[data-form=property]');const v=k=>f[k].value.trim();
+  ['name','district','street','lane','alley','no','floor','rent'].forEach(k=>PF[k]=v(k));PF.rent=PF.rent?Number(PF.rent):'';
+  document.querySelectorAll('[data-perr]').forEach(e=>e.textContent='');f.querySelectorAll('.in.bad').forEach(e=>e.classList.remove('bad'));
+  if(kind==='saved'){const req=[['district','行政區'],['street','街道'],['no','門牌號'],['floor','樓層／室']].filter(([k])=>!PF[k]);
+    if(req.length){req.forEach(([k])=>{f[k].classList.add('bad');document.querySelector(`[data-perr=${k}]`).textContent='此為必填欄位'});
+      toast('儲存失敗：資料不完整，請填寫必填欄位');f[req[0][0]].focus();return}}
+  PF.status=kind;PF.owner=owner();PF.updated=new Date().toISOString();
+  if(!PF.id){PF.id=nid('M');S.myProps.push(PF)}else{const i=S.myProps.findIndex(m=>m.id===PF.id);S.myProps[i]=PF}
+  save();
+  if(kind==='draft'){toast('物件已儲存為草稿，完成後才能用在看房紀錄');if(RF)RF_KEEP=true;return go(RF_RET||'/record/new')}
+  toast(`已新增物件「${propName(PF)}」，並幫你選好了`);if(RF)RF_KEEP=true;go((RF_RET||'/record/new')+'?prop='+PF.id)}
+function saveRecord(kind){
+  const f=document.querySelector('form[data-form=record]');
+  applyObj(f.listingId.value);
+  RF.date=f.date.value;RF.time=f.time.value;RF.impression=f.impression.value.trim();RF.prosText=f.prosText.value.trim();RF.consText=f.consText.value.trim();RF.notes=f.notes.value.trim();
+  document.querySelectorAll('[data-err]').forEach(e=>e.textContent='');document.querySelectorAll('.in.bad').forEach(e=>e.classList.remove('bad'));
+  if(kind!=='draft'){
+    const errs=[];
+    if(!RF.listingId&&!RF.propId){errs.push('listing');f.listingId.classList.add('bad')}
+    if(!RF.date){errs.push('date');f.date.classList.add('bad')}
+    if(!RF.overall)errs.push('overall');
+    if(!RF.photos.length)errs.push('photo');
+    if(errs.length){errs.forEach(k=>{const e=document.querySelector(`[data-err=${k}]`);if(e)e.textContent=k==='photo'?'請至少上傳 1 張現場照片；沒有照片的話請先「儲存為草稿」':'此為必填欄位'});toast(errs.length===1&&errs[0]==='photo'?'請先上傳至少 1 張現場照片，或改存為草稿':'儲存失敗：資料不完整，請填寫必填欄位');document.querySelector(`[data-err=${errs[0]}]`).scrollIntoView({behavior:'smooth',block:'center'});return}
+  }
+  RF.status=kind==='draft'?'draft':'saved';RF.updated=new Date().toISOString();RF.owner=owner();
+  if(!RF.id){RF.id=nid('R');RF.created=RF.updated;S.records.unshift(RF)}else{const i=S.records.findIndex(r=>r.id===RF.id);S.records[i]=RF}
+  if(kind==='compare'){const o=owner();S.compare[o]=S.compare[o]||[];if(!S.compare[o].includes(RF.id)){if(S.compare[o].length>=4){toast('比較清單已滿 4 筆，未加入比較')}else S.compare[o].push(RF.id)}}
+  save();
+  if(kind==='draft'){toast('已儲存為草稿');go('/records');return}
+  modal(`<h3>✓ 儲存成功</h3><p class="muted">「${esc(rName(RF))}」已${kind==='compare'?'儲存並加入比較清單':'儲存到我的看房紀錄'}。接下來要做什麼？</p>
+   <div class="acts"><a class="btn ghost" href="#/records">返回紀錄列表</a><a class="btn ghost" href="#/record/new" data-act="new-again">繼續新增下一筆</a><a class="btn pri" href="#/compare">${kind==='compare'?'前往比較':'看房紀錄比較'}</a></div>`)
+}
+
+/* ---------- 我的看房紀錄 ---------- */
+function vRecords(){
+  const u=cur();if(!u)return loginGate('我的看房紀錄','/records');
+  const o=owner();
+  const list=S.records.filter(r=>r.owner===o);const sel=S.compare[o]||[];
+  return `<div class="wrap" style="max-width:900px">
+   <div class="page-head"><div class="crumb"><a href="#/compare">看房紀錄比較</a> › 我的看房紀錄</div><h1 style="margin-top:6px">我的看房紀錄</h1><p>勾選 2～4 筆已完成的紀錄即可開始比較。草稿需補上現場照片並完成儲存後才能比較。</p></div>
+   ${cmpTabs('rec')}
+   ${list.length?`<div class="rec-list">${list.map(r=>{const l=L(r.listingId);const on=sel.includes(r.id);const bad=r.checks.filter(c=>c.v==='bad').length;return `
+    <div class="card rec ${on?'sel':''}">
+     <label class="chk" style="align-self:center" title="${r.status==='draft'?'草稿無法比較，請補上照片並儲存':''}"><input type="checkbox" data-act="rsel" data-id="${r.id}" ${on?'checked':''} ${r.status==='draft'?'disabled':''}></label>
+     <div class="mini">${r.photos[0]?`<img src="${r.photos[0]}" alt="">`:'🏠'}</div>
+     <div class="info"><div class="row" style="gap:6px">${r.status==='draft'?'<span class="badge b-pending">草稿</span>':'<span class="badge b-ok">已完成</span>'}${S.finalPick[o]===r.id?'<span class="badge b-blue">最終選擇</span>':''}</div>
+      <b>${esc(rName(r))}</b>
+      <div class="small muted">${esc(r.date)} ${esc(r.time)}・${money(rRent(r))}/月・整體 ${starTxt(r.overall)}${bad?`・<span style="color:var(--warn)">${bad} 項檢查有問題</span>`:''}</div></div>
+     <div class="row acts" style="gap:6px"><button class="btn ghost sm" data-act="rview" data-id="${r.id}">查看</button><a class="btn ghost sm" href="#/record/edit/${r.id}">編輯</a>${r.status==='saved'?`<button class="btn ghost sm" data-act="rec2post" data-id="${r.id}">轉成心得</button>`:''}<button class="btn ghost sm" data-act="rdel" data-id="${r.id}">刪除</button></div>
+    </div>`}).join('')}</div>`
+   :`<div class="card" style="text-align:center;padding:40px"><div style="font-size:40px;line-height:1.3;margin-bottom:8px">📝</div><p>還沒有看房紀錄。看房時打開這裡，邊看邊記！</p><br><a class="btn pri" href="#/record/new">新增第一筆</a> <a class="btn ghost" href="#/guide">先看看屋須知</a></div>`}
+   <div class="sticky-act no-print"><span class="small">已選 <b>${sel.length}</b> / 4 筆（需 2～4 筆）</span><div class="row"><button class="btn ghost sm" style="color:#fff;border-color:rgba(255,255,255,.3);background:transparent" data-act="rsel-clear" ${sel.length?'':'disabled'}>清除</button><a class="btn pri sm" href="#/compare" ${sel.length<2?'data-act="need2"':''}>開始比較 →</a></div></div>
+  </div>`
+}
+function recordDetail(r){
+  modal(`<h3>${esc(rName(r))}</h3>
+   <div class="small muted">${esc(r.date)} ${esc(r.time)}・${money(rRent(r))}/月</div>
+   <p style="margin:10px 0"><span style="color:var(--gold)">${starTxt(r.overall)}</span> ${esc(r.impression)}</p>
+   <div class="rate-grid small">${DIMS.map(([k,t])=>`<div class="rate-row"><span>${t}</span><span style="color:var(--gold)">${starTxt(r.ratings[k])}</span></div>`).join('')}</div>
+   <h4 style="margin:12px 0 6px">檢查結果</h4><div class="tag-wrap">${r.checks.map(c=>`<span class="chip ${c.v==='ok'?'leaf':c.v==='bad'?'acc':'gray'}">${c.v==='ok'?'✓':c.v==='bad'?'✕':'－'} ${esc(c.name)}</span>`).join('')}</div>
+   <h4 style="margin:12px 0 6px">優點</h4><div class="tag-wrap">${r.pros.map(t=>`<span class="chip leaf">${t}</span>`).join('')}</div><p class="small">${esc(r.prosText)}</p>
+   <h4 style="margin:12px 0 6px">缺點</h4><div class="tag-wrap">${r.cons.map(t=>`<span class="chip acc">${t}</span>`).join('')}</div><p class="small">${esc(r.consText)}</p>
+   ${r.photos.length?`<div class="thumbs">${r.photos.map(p=>`<div><img src="${p}" alt=""></div>`).join('')}</div>`:''}
+   ${r.notes?`<h4 style="margin:12px 0 6px">備註</h4><p class="small">${esc(r.notes)}</p>`:''}
+   <div class="acts"><button class="btn ghost" data-act="close">關閉</button>${r.status==='saved'&&cur()?`<button class="btn ghost" data-act="rec2post" data-id="${r.id}">一鍵轉成心得</button>`:''}<a class="btn dark" href="#/record/edit/${r.id}">編輯</a></div>`)
+}
+
+/* =========================================================
+   看房紀錄比較
+   ========================================================= */
+function cmpTabs(active){const o=owner();const n=S.records.filter(r=>r.owner===o).length;const sel=(S.compare[o]||[]).length;
+  return `<div class="tabs no-print" style="margin-bottom:18px"><a href="#/compare" class="${active==='cmp'?'on':''}">比較結果${sel?`（${sel}）`:''}</a><a href="#/records" class="${active==='rec'?'on':''}">我的看房紀錄（${n}）</a><a href="#/record/new" class="${active==='new'?'on':''}">＋ 新增現場看房紀錄</a></div>`}
+function loginGate(title,r){return `<div class="wrap" style="max-width:760px"><div class="page-head"><h1>${title}</h1><p>看房紀錄比較是會員功能，登入後才能勾選你的看房紀錄進行比較。</p></div>
+  <div class="card" style="text-align:center;padding:40px"><div style="font-size:40px;line-height:1.3;margin-bottom:8px">🔒</div><p style="margin-top:8px">請先登入學租圈會員</p><p class="small muted">還沒登入時新增的現場看房紀錄會暫存在這台裝置，登入後自動同步到你的帳號。</p><br>
+  <a class="btn pri" href="#/login?r=${encodeURIComponent(r)}">登入</a> <a class="btn ghost" href="#/register">註冊會員</a></div></div>`}
+function vCompare(){
+  if(!cur())return loginGate('看房紀錄比較','/records');
+  const o=owner();
+  const ids=(S.compare[o]||[]).filter(id=>S.records.some(r=>r.id===id&&r.owner===o&&r.status==='saved'));S.compare[o]=ids;
+  const recs=ids.map(id=>S.records.find(r=>r.id===id));
+  if(recs.length<2)return `<div class="wrap" style="max-width:700px"><div class="page-head"><h1>看房紀錄比較</h1></div>
+   ${cmpTabs('cmp')}<div class="card" style="text-align:center;padding:40px"><div style="font-size:40px;line-height:1.3;margin-bottom:8px">⚖️</div><p>請先在「我的看房紀錄」勾選 <b>2～4 筆</b>要比較的紀錄（目前 ${recs.length} 筆）。</p><br><a class="btn pri" href="#/records">前往我的看房紀錄勾選</a></div></div>`;
+  const n=recs.length;const fin=S.finalPick[o];
+  const rows=[['rent','月租金',r=>rRent(r),'low'],['overall','整體印象',r=>r.overall,'high'],...DIMS.map(([k,t])=>[k,t,r=>r.ratings[k]||0,'high'])];
+  const maxRent=Math.max(...recs.map(rRent),1);
+  const bestCount={};recs.forEach(r=>bestCount[r.id]=0);
+  const dims=rows.map(([k,t,fn,dir])=>{
+    const vals=recs.map(fn);const valid=vals.filter(v=>v>0);const best=valid.length?(dir==='low'?Math.min(...valid):Math.max(...valid)):null;
+    recs.forEach((r,i)=>{if(vals[i]===best&&best!==null)bestCount[r.id]++});
+    return `<div class="dim"><h4>${t}${dir==='low'?' <span class="tiny muted">（越低越好）</span>':''}</h4><div class="dim-vals cols-${n}">
+     ${recs.map((r,i)=>{const v=vals[i];const isB=v===best&&best!==null;return `<div class="dv ${isB?'best':''}"><div class="nm">${i+1}. ${esc(rName(r))}</div>
+      <div class="row between"><b>${k==='rent'?money(v):v?v+' / 5':'未評分'}</b>${isB?'<span class="tiny" style="color:var(--leaf);font-weight:700">最佳</span>':''}</div>
+      <div class="bar"><i style="width:${k==='rent'?(v/maxRent*100):(v/5*100)}%"></i></div></div>`}).join('')}</div></div>`}).join('');
+  return `<div class="wrap">
+   <div class="page-head row between"><div><h1>看房紀錄比較</h1><p>綠框為該項目表現最佳的物件。可調整順序、移除或標記最終選擇。</p></div>
+    <div class="row no-print"><button class="btn ghost sm" data-act="export">⬇ 匯出（PDF／圖片）</button><button class="btn dark sm" data-act="share">分享</button></div></div>
+   ${cmpTabs('cmp')}
+   <div class="cmp-head cols-${n}" style="display:grid">
+    ${recs.map((r,i)=>`<div class="cmp-card ${fin===r.id?'final':''}"><span class="no">#${i+1}</span>
+     <b style="display:block;margin-top:4px">${esc(rName(r))}</b>
+     <div class="small muted">${money(rRent(r))}/月・${esc(r.date)}</div>
+     <div class="small" style="margin-top:4px">🏆 ${bestCount[r.id]} 項最佳</div>
+     ${fin===r.id?'<div class="badge b-ok" style="margin-top:6px">✓ 最終選擇</div>':''}
+     <div class="row no-print" style="gap:4px;margin-top:8px">
+      <button class="btn ghost sm" data-act="cmp-move" data-i="${i}" data-d="-1" ${i===0?'disabled':''} aria-label="左移">◀</button>
+      <button class="btn ghost sm" data-act="cmp-move" data-i="${i}" data-d="1" ${i===n-1?'disabled':''} aria-label="右移">▶</button>
+      <button class="btn ghost sm" data-act="rview" data-id="${r.id}">詳細</button>
+      <button class="btn ghost sm" data-act="cmp-rm" data-id="${r.id}">移除</button>
+     </div>
+     <button class="btn ${fin===r.id?'leaf':'ghost'} sm block no-print" style="margin-top:6px" data-act="final" data-id="${r.id}">${fin===r.id?'已標記最終選擇':'標記為最終選擇'}</button>
+    </div>`).join('')}
+   </div>
+   <div class="card" style="margin-top:16px">${dims}
+    <div class="dim"><h4>優點</h4><div class="dim-vals cols-${n}">${recs.map((r,i)=>`<div class="dv"><div class="nm">${i+1}. ${esc(rName(r))}</div><div class="tag-wrap" style="margin-top:6px">${r.pros.map(t=>`<span class="chip leaf">${t}</span>`).join('')||'<span class="muted">—</span>'}</div>${r.prosText?`<div class="small" style="margin-top:4px">${esc(r.prosText)}</div>`:''}</div>`).join('')}</div></div>
+    <div class="dim"><h4>缺點</h4><div class="dim-vals cols-${n}">${recs.map((r,i)=>`<div class="dv"><div class="nm">${i+1}. ${esc(rName(r))}</div><div class="tag-wrap" style="margin-top:6px">${r.cons.map(t=>`<span class="chip acc">${t}</span>`).join('')||'<span class="muted">—</span>'}</div>${r.consText?`<div class="small" style="margin-top:4px">${esc(r.consText)}</div>`:''}</div>`).join('')}</div></div>
+    <div class="dim" style="border:none"><h4>現場檢查有問題的項目</h4><div class="dim-vals cols-${n}">${recs.map((r,i)=>{const b=r.checks.filter(c=>c.v==='bad');return `<div class="dv ${b.length?'':'best'}"><div class="nm">${i+1}. ${esc(rName(r))}</div><div style="margin-top:4px">${b.length?b.map(c=>esc(c.name)).join('、'):'全部正常 ✓'}</div></div>`}).join('')}</div></div>
+   </div>
+   <div class="row no-print" style="justify-content:flex-end;margin-top:16px"><button class="btn ghost" data-act="cmp-end">結束比較</button></div>
+  </div>`
+}
+function compareSummary(){
+  const o=owner();const recs=(S.compare[o]||[]).map(id=>S.records.find(r=>r.id===id)).filter(Boolean);
+  return '【學租圈 看房比較】\n'+recs.map((r,i)=>`${i+1}. ${rName(r)}${S.finalPick[o]===r.id?'（最終選擇）':''}\n   租金 ${money(rRent(r))}／整體 ${r.overall}/5／`+DIMS.map(([k,t])=>`${t}${r.ratings[k]||'-'}`).join(' ')+`\n   優點：${[...r.pros,r.prosText].filter(Boolean).join('、')||'—'}\n   缺點：${[...r.cons,r.consText].filter(Boolean).join('、')||'—'}`).join('\n')
+}
+function exportImage(){
+  const o=owner();const recs=(S.compare[o]||[]).map(id=>S.records.find(r=>r.id===id)).filter(Boolean);
+  const W=Math.max(720,200+recs.length*220),rowH=34,rows=[['月租金',r=>money(rRent(r))],['整體印象',r=>r.overall+'/5'],...DIMS.map(([k,t])=>[t,r=>(r.ratings[k]||'-')+'/5']),['優點',r=>r.pros.slice(0,3).join('、')||'—'],['缺點',r=>r.cons.slice(0,3).join('、')||'—']];
+  const H=120+rows.length*rowH+40;const c=document.createElement('canvas');c.width=W*2;c.height=H*2;const g=c.getContext('2d');g.scale(2,2);
+  g.fillStyle='#F4F0E2';g.fillRect(0,0,W,H);g.fillStyle='#1F2E3D';g.font='bold 22px sans-serif';g.fillText('學租圈｜看房紀錄比較',24,40);
+  g.font='13px sans-serif';g.fillStyle='#52606E';g.fillText(new Date().toLocaleDateString(),24,62);
+  const cw=(W-200)/recs.length;g.font='bold 14px sans-serif';
+  recs.forEach((r,i)=>{g.fillStyle=S.finalPick[o]===r.id?'#2E6F55':'#1F2E3D';g.fillText((i+1)+'. '+rName(r).slice(0,12)+(S.finalPick[o]===r.id?' ✓':''),180+i*cw,98)});
+  rows.forEach(([t,fn],ri)=>{const y=120+ri*rowH;g.fillStyle=ri%2?'#FFFFFF':'#E3EEF7';g.fillRect(16,y,W-32,rowH);g.fillStyle='#52606E';g.font='13px sans-serif';g.fillText(t,28,y+22);g.fillStyle='#1F2E3D';recs.forEach((r,i)=>g.fillText(String(fn(r)).slice(0,16),180+i*cw,y+22))});
+  const a=document.createElement('a');a.download='看房比較.png';a.href=c.toDataURL('image/png');a.click();toast('已下載比較圖片')
+}
+
+/* =========================================================
+   交流版
+   ========================================================= */
+let forumQ='',forumCat='全部',forumSort='new',forumZone='';
+const CATS=['看屋心得','租屋心得','問題求助','生活圈情報','找室友'];
+const SCORE_KEYS=[['sound','隔音'],['light','採光通風'],['landlord','房東好溝通'],['cp','CP 值']];
+const HOT_WORDS=['電費','隔音','押金','頂樓加蓋','室友','可養寵'];
+const postZone=p=>p.zone||(L(p.listingId)||{}).zone||'';
+const shownCmts=p=>p.comments.filter(c=>c.status==='shown');
+function scoreRow(sc){return sc&&Object.keys(sc).length?`<div class="scores">${SCORE_KEYS.filter(([k])=>sc[k]).map(([k,t])=>`<div><span>${t}</span><b class="${sc[k]<=2?'lo':'hi'}">${sc[k]}</b><small class="muted"> / 5</small></div>`).join('')}</div>`:''}
+function postCard(p){const l=L(p.listingId);const nc=shownCmts(p).length;const z=postZone(p);const u=cur();const saved=u&&(u.savedPosts||[]).includes(p.id);
+ const best=p.best&&p.comments.find(c=>c.id===p.best&&c.status==='shown');
+ return `<article class="post" data-act="open-post" data-id="${p.id}"><div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip">${p.cat}</span>${z?`<span class="chip blue">${z}</span>`:''}${l?`<span class="chip leaf link" data-act="open-listing" data-id="${l.id}">連結房源：${esc(l.title)} →</span>`:''}${p.cat==='問題求助'?(best?'<span class="badge b-ok">已解決</span>':'<span class="badge b-bad">待解答</span>'):''}</div>
+ <h3>${esc(p.title)}</h3>${scoreRow(p.scores)}
+ ${best?`<div class="best"><b class="t">最佳解答</b>・<span class="muted">${esc(authorLabel(best.uid))}</span><br>${esc(best.body)}</div>`:`<p>${esc(p.body)}</p>`}
+ <div class="row between meta"><span><b>${esc(authorLabel(p.uid))}</b>・${ago(p.created)}</span><span class="row" style="gap:12px"><span>有幫助 ${p.likes}</span><span>留言 ${nc}</span><button class="linkbtn" data-act="save-post" data-id="${p.id}" aria-pressed="${!!saved}">${saved?'已收藏':'收藏'}</button></span></div></article>`}
+function vForum(parts,q){
+  const u=cur();
+  if(q.get('new')||parts[1]==='edit')return vPostForm(parts,q);
+  const all=S.posts.filter(p=>p.status==='published');
+  let pubs=all.filter(p=>(forumCat==='全部'||p.cat===forumCat)&&(!forumZone||postZone(p)===forumZone)&&(!forumQ||(p.title+p.body).toLowerCase().includes(forumQ.toLowerCase())));
+  if(forumSort==='open')pubs=pubs.filter(p=>p.cat==='問題求助'&&!p.best);
+  pubs.sort(forumSort==='hot'?(a,b)=>(b.likes+shownCmts(b).length*2)-(a.likes+shownCmts(a).length*2):(a,b)=>b.created.localeCompare(a.created));
+  const mine=u?S.posts.filter(p=>p.uid===u.id&&p.status!=='published'&&p.status!=='deleted'):[];
+  const open=all.filter(p=>p.cat==='問題求助'&&!p.best).sort((a,b)=>b.created.localeCompare(a.created)).slice(0,4);
+  return `<div class="wrap">
+   <div class="page-head row between" style="align-items:flex-end"><div><h1>交流版</h1><p>搜尋學長姐的看屋、居住心得，或分享你的經驗。所有貼文經審核後公開。</p></div><button class="btn pri" data-act="forum-new">＋ 分享貼文</button></div>
+   <div class="layout-side"><div>
+    <div class="card stack" style="margin-bottom:12px">
+     <form class="row" data-form="forum-search"><input class="in" name="q" placeholder="輸入關鍵字（例：電費、隔音、光復路）" value="${esc(forumQ)}" style="flex:1;min-width:180px" aria-label="搜尋貼文">
+      <select class="in" data-fz="1" style="width:auto" aria-label="生活圈"><option value="">生活圈：全部</option>${ZONES.map(z=>`<option ${forumZone===z?'selected':''}>${z}</option>`).join('')}</select><button class="btn dark">搜尋</button></form>
+     <div class="row between" style="flex-wrap:wrap;gap:10px">
+      <div class="tag-wrap">${['全部',...CATS].map(c=>`<button class="chip ${forumCat===c?'on':''}" data-act="fcat" data-v="${c}">${c}</button>`).join('')}</div>
+      <div class="seg2" role="tablist">${[['new','最新'],['hot','熱門'],['open','待解答']].map(([k,t])=>`<button role="tab" aria-selected="${forumSort===k}" class="${forumSort===k?'on':''}" data-act="fsort" data-v="${k}">${t}</button>`).join('')}</div>
+     </div></div>
+    ${forumQ||forumZone?`<p class="small muted" style="margin-bottom:8px">${forumQ?`「${esc(forumQ)}」`:''}${forumZone?`［${forumZone}］`:''}的結果：${pubs.length} 篇 <a href="javascript:void 0" data-act="fclear">清除</a></p>`:''}
+    ${pubs.length?pubs.map(postCard).join(''):'<div class="card muted">沒有符合的貼文，試試其他關鍵字。</div>'}
+   </div><aside class="stack">
+    <div class="card stack" style="gap:8px"><div><b>分享你的經驗</b><div class="small muted">選一個範本，幾分鐘就能寫完。</div></div>
+     <button class="tpl" style="background:var(--brand-tint)" data-act="forum-new" data-cat="看屋心得"><b>看屋心得範本</b><small>隔音、採光、房東、CP 值評分＋文字</small></button>
+     <button class="tpl" style="background:var(--peach-soft)" data-act="forum-new" data-cat="問題求助"><b>發問求助</b><small>問題被解決後可選最佳解答</small></button>
+     <button class="linkbtn" style="text-align:left" data-act="rec2post-pick">從我的看房紀錄一鍵轉成心得 →</button></div>
+    ${u?`<div class="card"><b>我的貼文狀態</b>${mine.length?mine.map(p=>`<div class="log"><div class="row between"><span>${esc(p.title)}</span>${p.status==='pending'?'<span class="badge b-pending">待審核</span>':'<span class="badge b-bad">已退回</span>'}</div>${p.status==='returned'?`<div class="small" style="color:var(--warn)">修改意見：${esc(p.reason)}</div><a class="small" href="#/forum/edit/${p.id}">修改貼文內容 →</a>`:''}</div>`).join(''):'<p class="small muted" style="margin-top:6px">沒有審核中的貼文</p>'}</div>`:''}
+    <div class="card"><b>熱門關鍵字</b><div class="tag-wrap" style="margin-top:8px">${HOT_WORDS.map(w=>`<button class="chip" data-act="fq" data-v="${w}"># ${w}</button>`).join('')}</div></div>
+    <div class="card"><b>依生活圈瀏覽</b><div class="side-list" style="margin-top:4px">${ZONES.map(z=>`<button data-act="fzone" data-v="${z}"><span>${z}</span><span class="muted">${all.filter(p=>postZone(p)===z).length} 篇</span></button>`).join('')}</div></div>
+    <div class="card"><b>幫幫學弟妹：待解答</b><div class="side-list" style="margin-top:4px">${open.length?open.map(p=>`<a href="#/post/${p.id}"><span>${esc(p.title)}<br><small class="muted">${shownCmts(p).length} 則回覆・${ago(p.created)}</small></span></a>`).join(''):'<p class="small muted">目前沒有待解答的問題</p>'}</div></div>
+    <div class="card small muted"><b style="color:var(--ink)">發文規範</b><br>禁止廣告、外部聯絡方式招攬、人身攻擊與不實資訊。違規將被刪文或停權。</div>
+   </aside></div></div>`
+}
+function vPostForm(parts,q){
+  const u=cur();
+  if(!u){setTimeout(()=>needLogin('/forum?new=1','發表貼文需要登入並完成學生身分驗證。'),50);return vForumList()}
+  let p={id:null,title:'',cat:CATS.includes(q.get('cat'))?q.get('cat'):'看屋心得',listingId:q.get('listing')||'',body:'',zone:'',scores:{}};
+  if(parts[1]==='edit'){const e=S.posts.find(x=>x.id===parts[2]&&x.uid===u.id);if(e)p={...e}}
+  let fromRec=null;if(q.get('rec')){const r=S.records.find(x=>x.id===q.get('rec')&&x.owner===u.id&&x.status==='saved');if(r){fromRec=r;Object.assign(p,recordToPost(r))}}
+  if(S.postDraft){p.body=S.postDraft;p.cat='看屋心得';p.title='我的看房比較結果';S.postDraft=null;save()}
+  return `<div class="wrap" style="max-width:820px">
+   <div class="page-head"><a href="javascript:void 0" data-act="forum-back" class="small muted">← 回交流版</a><h1 style="margin-top:6px">${p.id?'修改貼文':'分享貼文'}</h1>
+   ${fromRec?`<div class="hint" style="margin-top:10px"><span>已從看房紀錄「${esc(rName(fromRec))}」帶入內容。<b>私人備註與照片不會帶入</b>，發布前請再確認一次內容。</span></div>`:''}
+   ${u.verify!=='verified'?`<div class="hint" style="margin-top:10px;background:var(--peach-soft);color:#8C4228"><span>你的學生身分尚未驗證，貼文仍可送出，但審核時間可能較長。</span><a class="btn ghost sm" href="#/me?tab=verify">去驗證</a></div>`:''}</div>
+   <form class="card stack" data-form="post" data-id="${p.id||''}">
+    <div class="grid2"><div><label class="f">分類</label><select class="in" name="cat">${CATS.map(c=>`<option ${p.cat===c?'selected':''}>${c}</option>`).join('')}</select></div>
+     <div><label class="f">相關房源（選填）</label><select class="in" name="listingId"><option value="">無</option>${S.listings.map(l=>`<option value="${l.id}" ${p.listingId===l.id?'selected':''}>${esc(l.title)}</option>`).join('')}</select></div></div>
+    <div><label class="f">生活圈（選填，選了房源會自動帶入）</label><select class="in" name="zone"><option value="">不指定</option>${ZONES.map(z=>`<option ${p.zone===z?'selected':''}>${z}</option>`).join('')}</select></div>
+    <div id="score-box" class="${p.cat==='看屋心得'?'':'hide'}"><label class="f">看屋評分（1～5 分，選填）</label><div class="grid2" style="grid-template-columns:repeat(4,minmax(0,1fr))">${SCORE_KEYS.map(([k,t])=>`<label class="small">${t}<select class="in" name="s_${k}"><option value="">—</option>${[5,4,3,2,1].map(v=>`<option ${(p.scores||{})[k]===v?'selected':''}>${v}</option>`).join('')}</select></label>`).join('')}</div></div>
+    <div><label class="f">標題 <em>*</em></label><input class="in" name="title" maxlength="60" value="${esc(p.title)}"></div>
+    <div><label class="f">貼文內容 <em>*</em></label><textarea class="in" name="body" style="min-height:180px" placeholder="分享你的看房、居住經驗……">${esc(p.body)}</textarea></div>
+    <div class="err" id="post-err"></div>
+    <div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" data-act="post-preview">預覽貼文</button><button class="btn pri">發布貼文</button></div>
+    <div id="preview"></div>
+   </form></div>`
+}
+function recordToPost(r){const l=L(r.listingId);const bad=r.checks.filter(c=>c.v==='bad').map(c=>c.name);
+  const pros=[...r.pros,r.prosText].filter(Boolean).join('、'),cons=[...r.cons,r.consText].filter(Boolean).join('、');
+  const other=DIMS.filter(([k])=>!['sound','light','landlord'].includes(k)&&r.ratings[k]).map(([k,t])=>`${t} ${r.ratings[k]}/5`).join('、');
+  const body=[`看房日期：${r.date}`,`整體印象：${r.overall}/5${r.impression?'，'+r.impression:''}`,pros&&`優點：${pros}`,cons&&`缺點：${cons}`,bad.length?`現場檢查有問題：${bad.join('、')}`:r.checks.some(c=>c.v==='ok')?'現場檢查：都正常':'',other&&`其他評分：${other}`].filter(Boolean).join('\n');
+  const scores={};[['sound','sound'],['light','light'],['landlord','landlord']].forEach(([a,b])=>{if(r.ratings[b])scores[a]=r.ratings[b]});
+  return {cat:'看屋心得',title:`${rName(r)} 看屋心得`.slice(0,60),listingId:l?l.id:'',zone:l?l.zone:'',body,scores}}
+function vForumList(){return vForum([],new URLSearchParams())}
+function vPost(parts){
+  const p=S.posts.find(x=>x.id===parts[1]);const u=cur();
+  if(!p||(p.status!=='published'&&!(u&&u.id===p.uid)))return v404();
+  const l=L(p.listingId);const z=postZone(p);const saved=u&&(u.savedPosts||[]).includes(p.id);
+  const cm=p.comments.filter(c=>c.status==='shown'||(u&&c.uid===u.id&&c.status==='pending'));
+  const canBest=p.cat==='問題求助'&&u&&u.id===p.uid&&!p.best;
+  cm.sort((a,b)=>(b.id===p.best)-(a.id===p.best));
+  return `<div class="wrap" style="max-width:820px">
+   <div class="page-head"><a href="#/forum" class="small muted">← 回交流版</a></div>
+   <article class="card"><div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip">${p.cat}</span>${z?`<span class="chip blue">${z}</span>`:''}${p.cat==='問題求助'?(p.best?'<span class="badge b-ok">已解決</span>':'<span class="badge b-bad">待解答</span>'):''}${p.status!=='published'?'<span class="badge b-pending">審核中，僅你可見</span>':''}</div>
+    <h1 class="t-heading" style="margin:8px 0">${esc(p.title)}</h1><div class="small muted"><b style="color:var(--ink)">${esc(authorLabel(p.uid))}</b>・${fmt(p.created)}</div>
+    ${scoreRow(p.scores)}
+    <p style="margin-top:14px;white-space:pre-wrap">${esc(p.body)}</p>
+    ${l?`<a href="#/listing/${l.id}" class="card row" style="margin-top:14px;text-decoration:none;padding:12px;box-shadow:none"><span>🏠</span><span style="flex:1;min-width:0"><b>${esc(l.title)}</b><br><span class="small muted">${money(l.price)}/月</span></span><span>→</span></a>`:''}
+    <div class="row" style="margin-top:14px"><button class="btn ghost sm" data-act="like" data-id="${p.id}">👍 有幫助（${p.likes}）</button><button class="btn ghost sm" data-act="save-post" data-id="${p.id}" aria-pressed="${!!saved}">${saved?'已收藏':'收藏貼文'}</button></div>
+   </article>
+   <h3 class="section-t">留言（${shownCmts(p).length}）</h3>
+   ${canBest&&cm.some(c=>c.status==='shown')?'<p class="small muted" style="margin-bottom:8px">問題解決了嗎？在最有幫助的回覆旁按「選為最佳解答」。</p>':''}
+   <div class="card">${cm.map(c=>`<div class="cmt ${c.status==='pending'?'pending':''}" ${c.id===p.best?'style="background:var(--leaf-soft);border-radius:10px;padding:12px"':''}>${c.id===p.best?'<b class="small" style="color:var(--success)">最佳解答・</b>':''}<b class="small">${esc(authorLabel(c.uid))}</b> <span class="tiny muted">${fmt(c.created)}</span>${c.status==='pending'?' <span class="badge b-pending">審核中</span>':''}<div>${esc(c.body)}</div>${canBest&&c.status==='shown'&&c.uid!==p.uid?`<button class="btn ghost sm" style="margin-top:6px" data-act="best" data-p="${p.id}" data-c="${c.id}">選為最佳解答</button>`:''}</div>`).join('')||'<p class="muted small">還沒有留言</p>'}
+    <form data-form="comment" data-id="${p.id}" class="row" style="margin-top:12px"><input class="in" name="body" placeholder="${u?'留言（送出後需審核）':'登入後即可留言'}" style="flex:1;min-width:180px" aria-label="留言"><button class="btn dark">送出</button></form></div>
+  </div>`
+}
+/* =========================================================
+   客服中心
+   ========================================================= */
+let CHAT=null;
+function chatInit(){if(!CHAT)CHAT={msgs:[{who:'bot',t:'嗨！我是學租圈 AI 客服，有什麼可以幫你？你也可以直接點下面的常見問題。'}],asked:false}}
+function botAnswer(qs){const q=qs.toLowerCase();let best=null,sc=0;FAQ.forEach(f=>{const n=f[2].filter(k=>q.includes(k.toLowerCase())).length;if(n>sc){sc=n;best=f}});
+  return best?{who:'bot',t:best[1],fb:true}:{who:'bot',t:'這個問題我可能回答不好，建議轉接真人客服，我們會盡快回覆你。',esc:true}}
+function chatLogHTML(){return CHAT.msgs.map((m,i)=>m.who==='me'?`<div class="bub me">${esc(m.t)}</div>`
+  :`<div class="bub bot">${esc(m.t)}${m.fb&&!m.voted?`<div class="fb"><button data-act="chat-fb" data-i="${i}" data-v="ok">有幫助</button><button data-act="chat-fb" data-i="${i}" data-v="no">沒解決</button></div>`:''}</div>`).join('')
+  +(CHAT.asked?`<div class="esc-bar"><span>AI 沒解決你的問題嗎？</span><button class="btn dark sm" data-act="chat-esc">轉接真人客服</button></div>`:'')}
+function chatAsk(q){chatInit();CHAT.msgs.push({who:'me',t:q});CHAT.msgs.push(botAnswer(q));CHAT.asked=true;refreshChat()}
+function refreshChat(){const b=$('#chat-log');if(b){b.innerHTML=chatLogHTML();b.scrollTop=b.scrollHeight}}
+function vSupport(){
+  const u=cur();const mine=u?S.tickets.filter(t=>normEmail(t.account)===normEmail(u.email)):[];chatInit();
+  return `<div class="wrap" style="max-width:1080px">
+   <div class="page-head"><h1>客服中心</h1><p>先問 AI 客服，通常馬上就有答案；解決不了再轉給真人客服。</p></div>
+   <div class="layout-side"><div class="stack">
+    <section class="chat" aria-label="AI 客服對話">
+     <div class="chat-head"><span class="av">AI</span><div><b>學租圈 AI 客服</b><div class="tiny" style="color:var(--success)">● 24 小時在線</div></div></div>
+     <div class="quick">${FAQ.slice(1,5).map(f=>`<button data-act="chat-q" data-v="${esc(f[0])}">${f[0]}</button>`).join('')}</div>
+     <div class="chat-log" id="chat-log" aria-live="polite">${chatLogHTML()}</div>
+     <form data-form="chat"><input class="in" name="q" placeholder="輸入你的問題…" autocomplete="off" style="flex:1" aria-label="輸入問題"><button class="btn pri">送出</button></form>
+    </section>
+    <form class="card stack" data-form="ticket" id="ticket-form" novalidate>
+     <div><b style="font-size:17px">留言給真人客服</b><div class="small muted">客服確認帳號後，會以站內通知回覆（可在會員中心「通知」查看）。</div></div>
+     <div><label class="f">帳號（註冊 email）<em>*</em></label><input class="in" name="account" type="email" value="${esc(u?u.email:'')}"></div>
+     <div><label class="f">問題類型</label><select class="in" name="type">${TICKET_TYPES.map(c=>`<option>${c}</option>`).join('')}</select></div>
+     <div><label class="f">意見／問題 <em>*</em></label><textarea class="in" name="body" id="t-body" placeholder="請描述你遇到的狀況"></textarea></div>
+     <label class="chk"><input type="checkbox" name="agree"> 我已閱讀並同意 <a href="#/terms" data-act="terms">服務條款及隱私聲明</a></label>
+     <div class="err" id="t-err"></div>
+     <button class="btn pri">送出給真人客服</button></form>
+   </div>
+   <aside class="stack">
+    <div class="card"><b>客服專線</b><div class="hotline">0800-XXX-XXX</div><div class="small muted">服務時間：週一至週五 10:00–18:00<br>＊課程原型示意號碼，非實際專線</div></div>
+    <div class="card"><b>真人客服如何回覆？</b><ol class="small muted" style="padding-left:18px;margin-top:6px;display:grid;gap:4px"><li>按「轉接真人客服」，AI 對話內容會帶入表單</li><li>後台「客服回覆」收到，由管理員處理</li><li>以站內通知回覆，可在會員中心查看</li></ol></div>
+    ${u?`<div class="card"><b>我的客服紀錄</b>${mine.length?mine.map(t=>`<div class="log"><div class="row between"><span>${esc(t.type)}</span>${t.status==='open'?'<span class="badge b-pending">處理中</span>':t.status==='failed'?'<span class="badge b-bad">聯繫失敗</span>':'<span class="badge b-ok">已回覆</span>'}</div><div class="small muted">${esc(t.body)}</div>${t.reply?`<div class="small" style="margin-top:4px">💬 ${esc(t.reply)}</div>`:''}</div>`).join(''):'<p class="small muted" style="margin-top:6px">尚無紀錄</p>'}</div>`:''}
+   </aside></div></div>`
+}
+function vTerms(){return `<div class="wrap" style="max-width:760px"><div class="page-head"><h1>服務條款與隱私聲明</h1></div><div class="card">${termsBody()}</div></div>`}
+
+/* =========================================================
+   會員：登入 / 註冊 / 忘記密碼 / 會員中心
+   ========================================================= */
+function demoBox(admin){return `<div class="demo">🔑 示範帳號：${admin?'<b>admin</b> / <b>admin123</b>':'<b>demo@nthu.edu.tw</b> / <b>123456</b>'}</div>`}
+function vLogin(parts,q){
+  if(cur())return setTimeout(()=>go('/me'),0),'';
+  return `<div class="wrap auth"><div class="card">
+   <h1>會員登入</h1><p class="muted small" style="margin:4px 0 16px">歡迎回來！登入後可收藏房源、同步看房紀錄。</p>
+   <form class="stack" data-form="login" data-r="${esc(q.get('r')||'')}" novalidate>
+    <div><label class="f">帳號（email）</label><input class="in" name="email" type="email" autocomplete="username"></div>
+    <div><label class="f">密碼</label><input class="in" name="pw" type="password" autocomplete="current-password"></div>
+    <div class="err" id="login-err"></div>
+    <button class="btn pri block">登入</button>
+    <div class="row between small"><a href="#/forgot">忘記密碼？</a><span>還沒有帳號？<a href="#/register">註冊會員</a></span></div>
+   </form>${demoBox()}</div></div>`
+}
+function vRegister(){
+  return `<div class="wrap auth"><div class="card">
+   <h1>註冊會員</h1><p class="muted small" style="margin:4px 0 16px">建立基本資料，註冊後再完成學生身分驗證。</p>
+   <form class="stack" data-form="register" novalidate>
+    <div><label class="f">姓名 <em>*</em></label><input class="in" name="name"></div>
+    <div><label class="f">電話 <em>*</em></label><input class="in" name="phone" type="tel" placeholder="09xx-xxx-xxx"></div>
+    <div><label class="f">Email（登入帳號）<em>*</em></label><input class="in" name="email" type="email"></div>
+    <div class="grid2"><div><label class="f">密碼 <em>*</em></label><input class="in" name="pw" type="password" placeholder="至少 6 碼"></div><div><label class="f">確認密碼 <em>*</em></label><input class="in" name="pw2" type="password"></div></div>
+    <label class="chk"><input type="checkbox" name="agree"> 我已閱讀並同意 <a href="#/terms" data-act="terms">服務條款及隱私聲明</a></label>
+    <div class="err" id="reg-err"></div>
+    <button class="btn pri block">註冊</button>
+    <p class="small" style="text-align:center">已經有帳號？<a href="#/login">登入</a></p>
+   </form></div></div>`
+}
+let FP={step:1,email:'',code:'',admin:false};
+function vForgot(parts,q){
+  const admin=q.get('admin')==='1';if(FP.admin!==admin)FP={step:1,email:'',code:'',admin};
+  const s=FP.step;
+  return `<div class="wrap auth"><div class="card">
+   <h1>${admin?'後台人員':''}忘記密碼</h1>
+   <div class="steps" style="margin-top:14px">${[1,2,3].map(i=>`<i class="${s>=i?'on':''}"></i>`).join('')}</div>
+   ${s===1?`<form class="stack" data-form="fp1" novalidate><p class="small muted">請輸入註冊的電子郵件，我們會寄送驗證碼。</p><div><label class="f">電子郵件</label><input class="in" name="email" type="email" value="${esc(FP.email)}"></div><div class="err" id="fp-err"></div><button class="btn pri block">寄送驗證碼</button>
+     ${admin?'<p class="small muted">無法收信？請<b>聯絡後台管理人員</b>協助重設。</p>':''}</form>`:''}
+   ${s===2?`<form class="stack" data-form="fp2" novalidate><p class="small muted">驗證碼已寄至 <b>${esc(FP.email)}</b></p><div><label class="f">輸入驗證碼</label><input class="in" name="code" inputmode="numeric" maxlength="6"></div><div class="err" id="fp-err"></div><button class="btn pri block">驗證</button><button type="button" class="btn ghost block" data-act="fp-resend">再次傳送驗證碼</button></form>`:''}
+   ${s===3?`<form class="stack" data-form="fp3" novalidate><div><label class="f">輸入新密碼</label><input class="in" name="pw" type="password"></div><div><label class="f">再次輸入新密碼</label><input class="in" name="pw2" type="password"></div><div class="err" id="fp-err"></div><button class="btn pri block">修改密碼</button></form>`:''}
+   <p class="small" style="margin-top:14px"><a href="#/${admin?'admin':'login'}" data-act="fp-reset">← 回到登入</a></p></div></div>`
+}
+function sendCode(){FP.code=String(Math.floor(100000+Math.random()*900000));modal(`<h3>📧 模擬收信</h3><p>學租圈驗證碼：<b style="font-size:22px;letter-spacing:4px">${FP.code}</b></p><p class="small muted">（原型示範：實際上線會寄到使用者信箱）</p><div class="acts"><button class="btn pri" data-act="close">知道了</button></div>`)}
+
+let meTab='profile';
+function vMe(parts,q){
+  const u=cur();if(!u){setTimeout(()=>go('/login?r=/me'),0);return ''}
+  if(q.get('tab'))meTab=q.get('tab');
+  const vb={verified:['b-ok','已驗證'],pending:['b-pending','審核中'],rejected:['b-bad','未通過，請補件'],none:['b-gray','未驗證']}[u.verify];
+  const tabs=[['profile','個人檔案'],['verify','學生身分驗證'],['needs','個人租屋需求'],['favs','收藏名單'],['notices','通知']];
+  const unread=u.notices.filter(n=>!n.read).length;
+  let body='';
+  if(meTab==='profile')body=`<form class="stack" data-form="profile"><div class="grid2"><div><label class="f">姓名</label><input class="in" name="name" value="${esc(u.name)}"></div><div><label class="f">電話</label><input class="in" name="phone" value="${esc(u.phone)}"></div></div>
+   <div><label class="f">Email（登入帳號）</label><input class="in" value="${esc(u.email)}" disabled></div>
+   <div class="row" style="justify-content:flex-end"><button class="btn pri">儲存變更</button></div></form>
+   <section class="danger" aria-labelledby="dz"><h3 id="dz">帳號管理（危險操作區）</h3><div class="row between" style="flex-wrap:wrap;gap:12px"><p class="small muted" style="flex:1 1 320px">刪除後，你的個人資料、學生驗證狀態與私人看房紀錄將永久清除，無法復原。</p><button type="button" class="btn danger-o" data-act="del-acct">刪除帳號</button></div></section>`;
+  if(meTab==='verify')body=`<div class="stack"><p>目前狀態：<span class="badge ${vb[0]}">${vb[1]}</span></p>
+   ${u.verify==='verified'?`<p class="muted small">已驗證學校：${esc(u.school)}（${esc(u.schoolEmail)}）</p>`:`
+   <form class="stack" data-form="verify"><div class="grid2"><div><label class="f">學校 <em>*</em></label><input class="in" name="school" value="${esc(u.school)}" placeholder="例：國立清華大學"></div><div><label class="f">學校信箱 <em>*</em></label><input class="in" name="schoolEmail" type="email" value="${esc(u.schoolEmail)}" placeholder="xxx@xxx.edu.tw"></div></div>
+   <div><label class="f">學生證照片</label><input class="in" type="file" accept="image/*" name="card"></div><div class="err" id="v-err"></div>
+   <div class="row" style="justify-content:flex-end"><button class="btn pri">${u.verify==='pending'?'重新送出':'送出驗證'}</button></div></form>`}</div>`;
+  if(meTab==='needs'){const n=u.needs;body=`<form class="stack" data-form="needs"><p class="small muted">設定後：找房會依符合程度排序、看屋須知會產生客製清單。</p>
+   <div class="grid2"><div><label class="f">每月預算上限</label><input class="in" name="budget" type="number" min="0" step="500" value="${n.budget||''}" placeholder="例：8000"></div>
+   <div><label class="f">偏好類型</label><select class="in" name="type"><option value="">不限</option>${TYPES.map(t=>`<option ${n.type===t?'selected':''}>${t}</option>`).join('')}</select></div></div>
+   <div><label class="f">偏好區域</label><div class="tag-wrap">${ZONES.map(z=>`<label class="chip"><input type="checkbox" name="zones" value="${z}" ${n.zones.includes(z)?'checked':''}> ${z}</label>`).join('')}</div></div>
+   <div><label class="f">必要條件</label><div class="tag-wrap">${TAGS.map(z=>`<label class="chip"><input type="checkbox" name="tags" value="${z}" ${n.tags.includes(z)?'checked':''}> ${z}</label>`).join('')}</div></div>
+   <div class="row" style="justify-content:flex-end"><button class="btn pri">儲存需求</button></div></form>`}
+  if(meTab==='favs')body=u.favs.length?`<div class="cards">${u.favs.map(L).filter(Boolean).map(lcard).join('')}</div>`:'<p class="muted">還沒有收藏的房源。<a href="#/">去找房 →</a></p>';
+  if(meTab==='notices')body=u.notices.length?u.notices.slice().reverse().map(n=>`<div class="log"><span class="tiny muted">${fmt(n.t)}</span> ${n.read?'':'<span class="badge b-bad">新</span>'}<div>${esc(n.msg)}</div></div>`).join(''):'<p class="muted">沒有通知</p>';
+  if(meTab==='notices'&&unread){setTimeout(()=>{u.notices.forEach(n=>n.read=true);save();renderHeader('me')},800)}
+  return `<div class="wrap" style="max-width:960px">
+   <div class="page-head row between"><div class="row"><span class="avatar" style="width:52px;height:52px;font-size:22px">${esc(u.name[0])}</span><div><h1 class="t-heading">${esc(u.name)}</h1><span class="badge ${vb[0]}">學生身分：${vb[1]}</span>${u.status!=='active'?` <span class="badge b-bad">帳號停權中</span>`:''}</div></div>
+    <button class="btn ghost sm" data-act="logout">登出</button></div>
+   <div class="tabs">${tabs.map(([k,t])=>`<button class="${meTab===k?'on':''}" data-act="metab" data-v="${k}">${t}${k==='notices'&&unread?` (${unread})`:''}</button>`).join('')}</div>
+   <div class="card">${body}</div>
+   <div class="grid3" style="margin-top:16px"><a class="card" href="#/records" style="text-decoration:none"><b>📝 我的看房紀錄</b><div class="small muted">${S.records.filter(r=>r.owner===u.id).length} 筆</div></a><a class="card" href="#/forum" style="text-decoration:none"><b>💬 我的貼文</b><div class="small muted">${S.posts.filter(p=>p.uid===u.id&&p.status!=='deleted').length} 篇</div></a><a class="card" href="#/support" style="text-decoration:none"><b>🎧 客服中心</b><div class="small muted">${S.tickets.filter(t=>normEmail(t.account)===normEmail(u.email)).length} 則紀錄</div></a></div>
+  </div>`
+}
+function deleteAccount(u){
+  const id=u.id,em=normEmail(u.email);
+  S.posts=S.posts.filter(p=>!(p.uid===id&&p.status!=='published'));
+  S.posts.forEach(p=>{if(p.uid===id){p.uid=null;p.author='已註銷用戶'}
+    p.comments=p.comments.filter(c=>!(c.uid===id&&c.status!=='shown'));p.comments.forEach(c=>{if(c.uid===id){c.uid=null;c.author='已註銷用戶'}})});
+  S.records=S.records.filter(r=>r.owner!==id);S.myProps=S.myProps.filter(m=>m.owner!==id);
+  ['checklists','compare','finalPick','viewed','carry'].forEach(k=>{if(S[k])delete S[k][id]});
+  S.tickets=S.tickets.filter(t=>normEmail(t.account)!==em);
+  S.users=S.users.filter(x=>x.id!==id);
+  S.session=null;S.adminLogs.push({t:new Date().toISOString(),msg:'一位會員自行刪除帳號（個人資料已移除，公開心得已匿名化）',sys:true});save()
+}
+function loginAs(u){
+  S.session=u.id;
+  const g='guest';
+  let moved=0;S.records.forEach(r=>{if(r.owner===g){r.owner=u.id;moved++}});
+  if(S.checklists[g]&&S.checklists[g].length&&(!S.checklists[u.id]||!S.checklists[u.id].length))S.checklists[u.id]=S.checklists[g];delete S.checklists[g];
+  if(S.carry[g]&&S.carry[g].length){S.carry[u.id]=S.carry[g];delete S.carry[g]}
+  S.myProps.forEach(m=>{if(m.owner===g)m.owner=u.id});
+  if(S.compare[g]){S.compare[u.id]=[...new Set([...(S.compare[u.id]||[]),...S.compare[g]])].slice(0,4);delete S.compare[g]}
+  if(S.viewed[g]){S.viewed[u.id]=[...new Set([...S.viewed[g],...(S.viewed[u.id]||[])])];delete S.viewed[g]}
+  save();return moved
+}
+
+/* =========================================================
+   後台管理系統
+   ========================================================= */
+let admQ='',admF='';
+function vAdmin(parts,q){
+  const sub=parts[1]||'';
+  if(sub==='forgot'){go('/forgot?admin=1');return ''}
+  if(!S.admin)return vAdminLogin();
+  const pendV=S.users.filter(u=>u.verify==='pending').length,pendP=S.posts.filter(p=>p.status==='pending').length,pendC=S.posts.reduce((a,p)=>a+p.comments.filter(c=>c.status==='pending').length,0),pendT=S.tickets.filter(t=>t.status==='open').length;
+  if(sub==='members'&&q.has('f')){admF=q.get('f');admQ=''}
+  if(sub==='posts'&&q.has('tab'))admPostTab=q.get('tab');
+  const nav=[['','📊 數據總覽',0],['members','👥 會員管理',pendV],['posts','📝 發文審核',pendP],['comments','💬 留言審核',pendC],['support','🎧 客服回覆',pendT]];
+  let content='';
+  if(sub==='')content=admDash(pendV,pendP,pendC,pendT);
+  else if(sub==='members')content=admMembers();
+  else if(sub==='member')content=admMember(parts[2]);
+  else if(sub==='posts')content=admPosts(parts[2]);
+  else if(sub==='comments')content=admComments();
+  else if(sub==='support')content=admSupport();
+  return `<div class="adm"><aside><div class="ttl tiny" style="padding:6px 12px;opacity:.6">後台管理系統</div>${nav.map(([h,t,c])=>`<a href="#/admin${h?'/'+h:''}" class="${sub===h||(sub==='member'&&h==='members')?'on':''}"><span>${t}</span>${c?`<span class="cnt">${c}</span>`:''}</a>`).join('')}</aside><div class="content">${content}</div></div>`
+}
+function vAdminLogin(){
+  return `<div class="wrap auth"><div class="card"><span class="chip blue">後台</span><h1 style="margin-top:8px">後台人員登入</h1>
+   <form class="stack" data-form="admin-login" style="margin-top:14px" novalidate>
+    <div><label class="f">帳號</label><input class="in" name="id" autocomplete="username"></div>
+    <div><label class="f">密碼</label><input class="in" name="pw" type="password" autocomplete="current-password"></div>
+    <div class="err" id="al-err"></div><button class="btn dark block">登入</button>
+    <a class="small" href="#/forgot?admin=1">忘記密碼？</a></form>${demoBox(true)}</div></div>`
+}
+let admLogTab='全部';
+function logCat(m){if(/刪除帳號/.test(m))return '會員驗證';return /驗證/.test(m)?'會員驗證':/文章|貼文/.test(m)?'貼文審核':/留言|停權|警告|違規|檢舉|恢復帳號/.test(m)?'檢舉處理':/客服/.test(m)?'客服回覆':'其他'}
+function admDash(v,p,c,t){
+  const wk=7*864e5,now=Date.now();const inW=(iso,o=0)=>{const d=now-new Date(iso);return d>=o*wk&&d<(o+1)*wk};
+  const cmts=S.posts.flatMap(x=>x.comments);const recT=r=>r.created||r.date;
+  const growth=[['本週新增會員',S.users,u=>u.created],['本週新增貼文',S.posts,x=>x.created],['本週新增看房紀錄',S.records,recT],['本週新增留言',cmts,x=>x.created]].map(([tt,arr,f])=>{const a=arr.filter(x=>f(x)&&inW(f(x))).length,b=arr.filter(x=>f(x)&&inW(f(x),1)).length;return [tt,a,a-b]});
+  const viol=S.users.filter(u=>u.violations.some(x=>!x.handled)).length;
+  const bar=(rows)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(([k,n])=>`<div class="bar"><span>${k}</span><i><u style="width:${n/mx*100}%"></u></i><span style="text-align:right">${n}</span></div>`).join('')};
+  const rent=[['5,000 以下',l=>l.price<5000],['5,000–7,000',l=>l.price>=5000&&l.price<7000],['7,000–9,000',l=>l.price>=7000&&l.price<9000],['9,000 以上',l=>l.price>=9000]];
+  const cats=['全部','會員驗證','貼文審核','檢舉處理','客服回覆'];
+  const logs=S.adminLogs.slice().reverse().filter(l=>admLogTab==='全部'||logCat(l.msg)===admLogTab).slice(0,12);
+  return `<h1 style="margin-bottom:4px">數據總覽</h1><p class="small muted">每張卡片都可以點進去看明細。</p>
+   <div class="dash-sec"><h2>待處理事項</h2><div class="kpi todo">${[['待驗證會員',v,'#/admin/members?f=pending'],['待審文章',p,'#/admin/posts?tab=pending'],['待審留言',c,'#/admin/comments'],['待處理客服',t,'#/admin/support'],['待處理檢舉',viol,'#/admin/members?f=viol']].map(([a,b,h])=>`<a href="${h}"><span>${a}</span><b>${b}</b><i>前往處理 →</i></a>`).join('')}</div></div>
+   <div class="dash-sec"><h2>平台概況</h2><div class="kpi">${[['會員總數',S.users.length,'#/admin/members?f='],['已驗證學生',S.users.filter(u=>u.verify==='verified').length,'#/admin/members?f=verified'],['房源總數',S.listings.length,'#/'],['已發布貼文',S.posts.filter(x=>x.status==='published').length,'#/admin/posts?tab=published'],['留言總數',cmts.length,'#/admin/comments']].map(([a,b,h])=>`<a href="${h}"><span>${a}</span><b>${b}</b><i>查看明細 →</i></a>`).join('')}<button data-act="adm-rec-stats"><span>看房紀錄</span><b>${S.records.length}</b><i>查看統計 →</i></button></div></div>
+   <div class="dash-sec"><h2>近期成長數據</h2><div class="kpi">${growth.map(([a,b,d])=>`<div class="card" style="padding:14px 16px"><span class="small muted">${a}</span><b style="display:block;font-size:28px;line-height:40px;color:var(--brand-pressed)">+${b}</b><span class="tiny" style="color:${d>=0?'var(--success)':'var(--error)'}">較上週 ${d>=0?'+':''}${d}</span></div>`).join('')}</div></div>
+   <div class="dash-sec"><h2>區域與內容分析</h2><div class="bars">
+    <div class="card"><b>各區域房源數</b>${bar(ZONES.map(z=>[z,S.listings.filter(l=>l.zone===z).length]))}</div>
+    <div class="card"><b>各類型貼文數（已發布）</b>${bar(CATS.map(k=>[k,S.posts.filter(x=>x.status==='published'&&x.cat===k).length]))}</div>
+    <div class="card"><b>房源租金分布</b>${bar(rent.map(([k,f])=>[k,S.listings.filter(f).length]))}</div></div></div>
+   <div class="dash-sec"><div class="card"><div class="row between" style="flex-wrap:wrap;gap:8px"><b style="font-size:17px">管理紀錄</b><div class="seg2">${cats.map(k=>`<button class="${admLogTab===k?'on':''}" data-act="adm-logtab" data-v="${k}">${k}</button>`).join('')}</div></div>
+    ${logs.map(l=>`<div class="log row" style="gap:10px;align-items:flex-start"><span class="tiny muted" style="white-space:nowrap;min-width:84px">${fmtT(l.t)}</span><span class="chip blue">${logCat(l.msg)}</span><span style="flex:1">${l.sys?'系統：':'管理員 admin '}${esc(l.msg)}</span></div>`).join('')||'<p class="small muted" style="margin-top:8px">尚無紀錄</p>'}</div></div>`
+}
+function admLog(msg){S.adminLogs.push({t:new Date().toISOString(),msg})}
+function notify(uid,msg){const u=S.users.find(x=>x.id===uid);if(u)u.notices.push({t:new Date().toISOString(),msg,read:false})}
+function admMembers(){
+  const vt={verified:'已驗證',pending:'待審核',rejected:'未通過',none:'未驗證'};
+  const qn=admQ.toLowerCase(),qd=admQ.replace(/\D/g,'');
+  const hit=u=>!admQ||(u.name+u.email+u.phone).toLowerCase().includes(qn)||(qd.length>=3&&String(u.phone).replace(/\D/g,'').includes(qd));
+  const list=S.users.filter(u=>hit(u)&&(!admF||(admF==='suspended'?u.status!=='active':admF==='viol'?u.violations.some(v=>!v.handled):u.verify===admF)));
+  return `<h1 style="margin-bottom:14px">會員管理</h1>
+   <form class="row" data-form="adm-search" style="margin-bottom:12px"><input class="in" name="q" value="${esc(admQ)}" placeholder="輸入姓名、email、電話" style="flex:1;min-width:180px">
+    <select class="in" name="f" style="width:auto"><option value="">全部狀態</option>${[['pending','待審核驗證'],['verified','已驗證'],['none','未驗證'],['rejected','驗證未通過'],['suspended','停權中'],['viol','有待處理違規']].map(([v,t])=>`<option value="${v}" ${admF===v?'selected':''}>${t}</option>`).join('')}</select><button class="btn dark">搜尋</button></form>
+   ${list.length?`<table class="tbl"><thead><tr><th>姓名</th><th>Email</th><th>學生身分</th><th>帳號狀態</th><th>違規</th></tr></thead><tbody>
+   ${list.map(u=>`<tr class="click" data-act="adm-open-member" data-id="${u.id}"><td data-l="姓名"><b>${esc(u.name)}</b></td><td data-l="Email">${esc(u.email)}</td><td data-l="學生身分"><span class="badge ${u.verify==='verified'?'b-ok':u.verify==='pending'?'b-pending':u.verify==='rejected'?'b-bad':'b-gray'}">${vt[u.verify]}</span></td><td data-l="帳號狀態">${u.status==='active'?'<span class="badge b-ok">正常</span>':u.status==='disabled'?'<span class="badge b-bad">永久停權</span>':`<span class="badge b-bad">停權至 ${fmt(u.until)}</span>`}</td><td data-l="違規">${u.violations.length?`<span class="badge ${u.violations.some(v=>!v.handled)?'b-bad':'b-gray'}">${u.violations.length} 筆${u.violations.some(v=>!v.handled)?`（${u.violations.filter(v=>!v.handled).length} 待處理）`:''}</span>`:'—'}</td></tr>`).join('')}</tbody></table>`
+   :`<div class="card" style="text-align:center">找不到符合的會員，請<b>調整搜尋條件</b>。</div>`}`
+}
+function admMember(id){
+  const u=S.users.find(x=>x.id===id);if(!u)return '<p>找不到會員</p>';
+  const vt={verified:'已驗證',pending:'待審核',rejected:'未通過',none:'未驗證'};
+  return `<a href="#/admin/members" class="small muted">← 返回會員列表</a>
+   <h1 class="t-heading" style="margin:8px 0 14px">${esc(u.name)} <span class="small muted">${esc(u.email)}</span></h1>
+   <div class="grid2">
+    <div class="card stack"><b>會員詳細資料</b>
+     <div class="small">電話：${esc(u.phone)}<br>學校：${esc(u.school||'—')}<br>學校信箱：${esc(u.schoolEmail||'—')}<br>註冊日：${fmt(u.created)}<br>帳號狀態：${u.status==='active'?'正常':u.status==='disabled'?'永久停權（停用）':'暫時停權至 '+fmt(u.until)}</div>
+     <hr style="border:none;border-top:1px solid #EDEFF3">
+     <b>學生身分驗證 <span class="badge ${u.verify==='verified'?'b-ok':u.verify==='pending'?'b-pending':u.verify==='rejected'?'b-bad':'b-gray'}">${vt[u.verify]}</span></b>
+     ${u.verify==='pending'?`<p class="small muted">會員已送出學校信箱與學生證，請核對。</p><div class="row"><button class="btn leaf sm" data-act="adm-verify" data-id="${u.id}" data-v="ok">驗證通過 → 更新為已驗證</button><button class="btn ghost sm" data-act="adm-verify" data-id="${u.id}" data-v="no">不通過 → 通知補交</button></div>`
+       :u.verify==='verified'?'<p class="small muted">已完成驗證。</p>':u.verify==='rejected'?`<p class="small muted">會員送出的驗證資料未通過，已通知補交，等待會員重新送出。</p><button class="btn ghost sm" data-act="adm-verify-remind" data-id="${u.id}">再次提醒補交</button>`:`<p class="small muted">會員尚未送出驗證資料。</p><button class="btn ghost sm" data-act="adm-verify-remind" data-id="${u.id}">發送提醒驗證通知</button>`}
+     ${u.status!=='active'?`<button class="btn ghost sm" data-act="adm-restore" data-id="${u.id}">恢復帳號正常使用</button>`:''}
+    </div>
+    <div class="card stack"><b>違規紀錄（${u.violations.length}）</b>
+     ${u.violations.slice().reverse().map(v=>`<div class="log"><span class="badge b-bad">${esc(v.type)}</span> <span class="badge ${v.handled?'b-gray':'b-pending'}">${v.handled?'已處理'+(v.result?'：'+esc(v.result):''):'待處理'}</span> <span class="tiny muted">${fmt(v.t)}</span><div>${esc(v.desc)}</div></div>`).join('')||'<p class="small muted">無違規紀錄</p>'}
+     <hr style="border:none;border-top:1px solid #EDEFF3"><b>審核是否違規／帳號處分</b>
+      <form class="stack" data-form="adm-punish" data-id="${u.id}">
+       <select class="in" name="kind"><option value="none">不違規：維持帳號正常使用</option><option value="warn">違規：警告（發送警告通知）</option><option value="temp">違規：暫時停權</option><option value="perm">違規：永久停權（停用帳號）</option></select>
+       <div class="days-box hide"><label class="f">停權天數 <em>*</em></label><input class="in" name="days" type="number" min="1" value="7"></div>
+       <div><label class="f">處分原因／備註 <span class="reason-req hide"><em>*</em>（必填）</span></label><textarea class="in" name="reason" style="min-height:60px"></textarea></div>
+       <div class="err" id="pun-err"></div>
+       <button class="btn warn">儲存管理紀錄</button><span class="tiny muted">儲存後，上方所有「待處理」違規會標記為已處理。</span></form>
+    </div></div>
+   <div class="card" style="margin-top:16px"><b>管理紀錄</b>${u.logs.slice().reverse().map(l=>`<div class="log"><span class="tiny muted">${fmt(l.t)}</span> ${esc(l.msg)}</div>`).join('')||'<p class="small muted">尚無紀錄</p>'}</div>`
+}
+let admPostTab='pending';
+const REVIEW=[
+ ['1. 內容基本規範',['是否符合學生租屋、看房或居住經驗分享主題','標題是否清楚且與內文相符','內文是否完整、通順且容易理解','是否包含無意義文字、大量無關資訊或重複內容']],
+ ['2. 房源資訊與內容真實性',['房源地點、租金等資訊是否前後一致','是否有明顯不實、誇大或誤導性描述','是否將未經確認的資訊寫成確定事實','是否清楚區分個人經驗與客觀資訊']],
+ ['3. 商業廣告與利益推廣',['是否含有房東、仲介或租屋業者的招租廣告','是否包含商業機構、商品或服務的推廣內容','是否刻意引導使用者至外部交易或聯絡管道']],
+ ['4. 個人隱私與資訊安全',['是否公開他人電話、Email或私人聯絡方式','是否包含身分證字號、帳號等敏感個資','是否公開可識別個人的住址或其他隱私資訊','圖片或附件是否包含門牌、個資或私人文件']],
+ ['5. 言論與社群安全',['是否包含人身攻擊、辱罵或歧視性言論','是否有威脅、騷擾或惡意中傷內容','是否有未經證實的嚴重指控或刻意煽動攻擊','是否包含仇恨、暴力或其他不當內容']],
+ ['6. 圖片與附件',['圖片或附件是否與貼文內容相關','是否包含違規、不當或令人不適的內容','是否有盜用他人圖片或未經授權使用素材的疑慮']],
+ ['7. 平台規範與使用安全',['是否違反服務條款或社群使用規範','是否涉及詐騙、非法交易或可疑招攬','是否有其他可能影響使用者安全的問題']]];
+const REVIEW_N=REVIEW.reduce((a,g)=>a+g[1].length,0);
+const AD_WORDS=['優惠','招租','出租','仲介','代租','報我名字','歡迎洽詢','歡迎私訊','限時','折扣','團購','免仲介費'];
+/* 系統初步檢查：只標記疑點，不自動刪文 */
+function scanPost(p){const txt=p.title+'\n'+p.body;const all=(re)=>[...txt.matchAll(re)].map(m=>m[0]);
+  const ad=AD_WORDS.filter(w=>txt.includes(w));
+  const pii=[...all(/09\d{2}-?\d{3}-?\d{3}/g),...all(/[\w.+-]+@[\w-]+\.[\w.]+/g),...all(/(?:line|賴)\s*(?:id)?\s*[:：]\s*[\w.@-]+/gi),...all(/[A-Z][12]\d{8}/g)];
+  const bad=flagOf(txt);const links=all(/(?:https?:\/\/|www\.)[\w./?=&%#-]+|\b(?:bit\.ly|reurl\.cc|tinyurl\.com|lihi\d?\.cc)\/[\w./?=&%#-]+/gi);
+  const miss=[!p.title.trim()&&'標題',!p.cat&&'分類',p.body.trim().length<10&&'內文（至少 10 字）'].filter(Boolean);
+  return [
+   {n:'商業廣告偵測',lv:ad.length?'flag':'ok',d:ad.length?`疑似招租推銷：${ad.join('、')}`:'未發現',hits:ad},
+   {n:'個人資訊偵測',lv:pii.length?'flag':'ok',d:pii.length?`含聯絡方式或個資：${pii.join('、')}`:'未發現',hits:pii},
+   {n:'敏感與不當文字',lv:bad.length?'flag':'ok',d:bad.length?`含敏感詞：${bad.join('、')}`:'未發現',hits:[]},
+   {n:'可疑連結偵測',lv:links.length?'warn':'ok',d:links.length?`請確認連結目的地：${links.join('、')}`:'未發現',hits:links},
+   {n:'必要欄位檢查',lv:miss.length?'flag':'ok',d:miss.length?`缺少：${miss.join('、')}`:'標題、分類、內文皆已填寫',hits:[]}]}
+const scanFlags=p=>scanPost(p).filter(x=>x.lv!=='ok').length;
+function markText(text,terms){let h=esc(text);[...new Set(terms)].filter(Boolean).sort((a,b)=>b.length-a.length).forEach(t=>{const e=esc(t);if(!h.includes(e))return;h=h.split(e).join('\u0001'+e+'\u0002')});return h.replace(/\u0001/g,'<mark>').replace(/\u0002/g,'</mark>')}
+function reviewStat(p){const v=p.review||{};const keys=Object.keys(v).filter(k=>v[k]);return {done:keys.length,bad:keys.filter(k=>v[k]==='bad').length}}
+function reviewHTML(p){const v=p.review||{};const {done,bad}=reviewStat(p);const ro=p.status!=='pending';
+  return `<div class="row between" style="flex-wrap:wrap;gap:8px"><b style="font-size:17px">貼文審核檢查表</b><span>已完成檢查 <b>${done}/${REVIEW_N}</b>・不符合 <b style="color:var(--error)">${bad}</b> 項</span></div>
+   <div class="progress" style="height:10px;margin-top:10px" role="progressbar" aria-valuemin="0" aria-valuemax="${REVIEW_N}" aria-valuenow="${done}" aria-label="檢查進度"><i style="width:${done/REVIEW_N*100}%;background:var(--brand)"></i></div>
+   <div class="rv-grid">${REVIEW.map(([g,qs],gi)=>{const gd=qs.filter((_,qi)=>v[gi+'-'+qi]).length;return `<fieldset><legend>${g} <span class="muted" style="font-weight:400">${gd}/${qs.length}</span></legend>${qs.map((q,qi)=>{const k=gi+'-'+qi;return `<div class="rv-row"><span>${q}</span><button class="rv ok ${v[k]==='ok'?'on':''}" data-act="rv" data-id="${p.id}" data-k="${k}" data-v="ok" aria-pressed="${v[k]==='ok'}" ${ro?'disabled':''}>符合</button><button class="rv bad ${v[k]==='bad'?'on':''}" data-act="rv" data-id="${p.id}" data-k="${k}" data-v="bad" aria-pressed="${v[k]==='bad'}" ${ro?'disabled':''}>不符合</button></div>`}).join('')}</fieldset>`}).join('')}</div>`}
+function pubHTML(p){const {done,bad}=reviewStat(p);const ok=done===REVIEW_N&&bad===0;
+  return `<p class="small ${bad?'':'muted'}" style="${bad?'color:var(--error)':''}">${bad?`有 ${bad} 項不符合：建議退回修改或刪除文章。`:done<REVIEW_N?`請完成全部 ${REVIEW_N} 項檢查（還剩 ${REVIEW_N-done} 項）。`:'全部符合，可以發布。'}</p>
+   <button class="btn leaf" data-act="adm-pub" data-id="${p.id}" ${ok?'':'disabled'}>✓ 符合規範：發布文章</button>`}
+function admPosts(id){
+  if(id){const p=S.posts.find(x=>x.id===id);if(!p)return '<p>找不到文章</p>';const l=L(p.listingId);const sc=scanPost(p);
+   const stt={pending:['b-pending','待審核'],published:['b-ok','已通過'],returned:['b-bad','已退回修改'],deleted:['b-bad','已拒絕']}[p.status];
+   return `<a href="#/admin/posts" class="small muted">← 返回發文審核</a>
+    <div class="card" style="margin-top:10px"><div class="row"><span class="chip">${p.cat}</span><span class="badge ${stt[0]}">${stt[1]}</span></div>
+     <h2 style="margin:8px 0">${esc(p.title)}</h2><div class="small muted">作者：${esc(p.author)}（前台顯示：${esc(authorLabel(p.uid))}）・送出 ${fmtT(p.created)}${l?'・相關房源：'+esc(l.title):''}</div>
+     <b class="small muted" style="display:block;margin-top:14px">貼文全文</b><div class="fulltext">${markText(p.body,sc.flatMap(x=>x.hits))}</div>${scoreRow(p.scores)}</div>
+    <div class="card" style="margin-top:14px"><div class="row between" style="flex-wrap:wrap;gap:8px"><b style="font-size:17px">系統自動偵測結果</b><span class="small muted">系統只標記疑點，由管理員判斷，不會自動刪文</span></div>
+     <div class="scan-grid">${sc.map(x=>`<div class="scan ${x.lv}"><b>${x.n}・${x.lv==='ok'?'通過':x.lv==='warn'?'請確認':'疑似'}</b>${esc(x.d)}</div>`).join('')}</div></div>
+    <div class="card" style="margin-top:14px" id="rv-box">${reviewHTML(p)}</div>
+    ${p.status==='pending'?`<div class="card stack" style="margin-top:14px"><b style="font-size:17px">審核決定</b><div id="rv-pub">${pubHTML(p)}</div>
+     <div class="grid2"><form class="stack" data-form="adm-return" data-id="${p.id}"><label class="f">需修改／部分調整：輸入修改意見</label><textarea class="in" name="reason" required style="min-height:70px" placeholder="${sc.some(x=>x.lv!=='ok')?'例：請移除外部聯絡方式與招租內容':''}"></textarea><button class="btn ghost">退回撰寫者</button></form>
+     <form class="stack" data-form="adm-delpost" data-id="${p.id}"><label class="f">違規：輸入違規原因</label><textarea class="in" name="reason" required style="min-height:70px"></textarea><button class="btn warn">刪除文章</button></form></div></div>`
+     :`<div class="card" style="margin-top:14px"><b>處理結果</b><p class="small muted" style="margin-top:4px">${stt[1]}${p.reason?'：'+esc(p.reason):''}</p></div>`}`}
+  const tabs=[['pending','待審核','var(--brand-pressed)'],['published','已通過','var(--success)'],['deleted','已拒絕','var(--error)'],['returned','已退回修改','var(--gold)']];
+  const list=S.posts.filter(p=>p.status===admPostTab).sort((a,b)=>admPostTab==='pending'?a.created.localeCompare(b.created):b.created.localeCompare(a.created));
+  return `<h1 style="margin-bottom:14px">發文審核</h1>
+   <div class="pstat">${tabs.map(([k,t,col])=>{const n=S.posts.filter(p=>p.status===k).length;const fl=k==='pending'?S.posts.filter(p=>p.status==='pending'&&scanFlags(p)).length:0;return `<button class="${admPostTab===k?'on':''}" data-act="adm-ptab" data-v="${k}" aria-pressed="${admPostTab===k}"><span class="small muted">${t}</span><b style="color:${col}">${n} <small>件</small></b><small>${k==='pending'?(fl?`其中 ${fl} 件系統偵測到疑點`:'系統未偵測到疑點'):k==='published'?'已公開於交流版':k==='deleted'?'違規刪除':'等待作者修改後重送'}</small></button>`}).join('')}</div>
+   ${list.length?`<table class="tbl"><thead><tr><th style="width:38%">標題</th><th>分類</th><th>作者</th><th>系統偵測</th><th>時間</th></tr></thead><tbody>${list.map(p=>{const f=scanFlags(p);return `<tr class="click" data-act="adm-open-post" data-id="${p.id}"><td data-l="標題"><b>${esc(p.title)}</b></td><td data-l="分類">${p.cat}</td><td data-l="作者">${esc(p.author)}</td><td data-l="系統偵測"><span class="badge ${f?'b-bad':'b-ok'}">${f?f+' 項疑點':'未發現疑點'}</span></td><td data-l="時間">${fmtT(p.created)}</td></tr>`}).join('')}</tbody></table>`:'<div class="card">這個分類目前沒有文章</div>'}`
+}
+/* 敏感詞：純英數詞只比對完整單字（避免 night、online 被誤判），含中文的詞去空白後比對子字串 */
+function flagOf(body){const raw=String(body).toLowerCase(),b=raw.replace(/\s+/g,'');return BAD_WORDS.filter(w=>{w=w.toLowerCase();return /^[a-z0-9]+$/.test(w)?new RegExp('(?<![a-z0-9])'+w+'(?![a-z0-9])').test(raw):b.includes(w)})}
+function admComments(){
+  const items=[],done=[];S.posts.forEach(p=>p.comments.forEach(c=>{if(c.status==='pending'&&p.status==='published')items.push({p,c});else if(c.status!=='pending'&&c.handledAt)done.push({p,c})}));
+  items.sort((a,b)=>a.c.created.localeCompare(b.c.created));done.sort((a,b)=>b.c.handledAt.localeCompare(a.c.handledAt));
+  return `<h1 style="margin-bottom:6px">留言審核</h1><p class="small muted" style="margin-bottom:14px">系統會自動以敏感詞標記可疑留言（標記為垃圾訊息／人工審核）。</p>
+   ${items.length?items.map(({p,c})=>{const fl=flagOf(c.body);return `<div class="card stack" style="margin-bottom:12px">
+    <div class="row between"><span class="small muted">於〈<a href="#/post/${p.id}" target="_blank">${esc(p.title)}</a>〉・${esc(c.author)}・${fmt(c.created)}</span>${fl.length?`<span class="badge b-bad">⚠ 敏感詞：${fl.join('、')}</span>`:'<span class="badge b-gray">人工審核</span>'}</div>
+    <div>${esc(c.body)}</div>
+    <form class="row" data-form="adm-cmt" data-p="${p.id}" data-c="${c.id}"><input class="in" name="reason" placeholder="違規原因（刪除時必填）" style="flex:1;min-width:160px">
+     <button type="button" class="btn leaf sm" data-act="adm-cmt-show" data-p="${p.id}" data-c="${c.id}">符合規定：顯示留言</button><button class="btn warn sm">刪除／隱藏留言</button></form></div>`}).join(''):'<div class="card">🎉 目前沒有待審核留言</div>'}
+   <b class="small muted" style="display:block;margin-top:20px">最近處理</b>
+   ${done.length?`<table class="tbl" style="margin-top:8px"><tbody>${done.slice(0,10).map(({p,c})=>`<tr><td data-l="留言">${esc(c.body)}<div class="tiny muted">${esc(c.author)}・於〈<a href="#/post/${p.id}" target="_blank">${esc(p.title)}</a>〉</div></td><td data-l="狀態"><span class="badge ${c.status==='shown'?'b-ok':'b-bad'}">${c.status==='shown'?'已顯示':'已隱藏'}</span>${c.reason&&c.status==='hidden'?`<div class="tiny muted">${esc(c.reason)}</div>`:''}</td><td data-l="操作">${c.status==='hidden'?`<button class="btn ghost sm" data-act="adm-cmt-restore" data-p="${p.id}" data-c="${c.id}">處理錯誤：恢復顯示</button>`:`<button class="btn ghost sm" data-act="adm-cmt-rehide" data-p="${p.id}" data-c="${c.id}">改為待審核</button>`}</td></tr>`).join('')}</tbody></table>`:'<p class="small muted" style="margin-top:6px">尚無紀錄</p>'}`
+}
+let admSupF='open',admSupT='',admEdit='';
+function admSupport(){
+  const tabs=[['open','待處理'],['done','已處理'],['all','全部']];
+  const byType=S.tickets.filter(t=>!admSupT||t.type===admSupT);
+  const inTab=(t,k)=>k==='all'||(k==='open'?t.status==='open':t.status!=='open');
+  const list=byType.slice().reverse().filter(t=>inTab(t,admSupF));
+  const cnt=k=>byType.filter(t=>inTab(t,k)).length;
+  const form=(t,val)=>`<form class="row" data-form="adm-reply" data-id="${t.id}"><input class="in" name="reply" value="${esc(val||'')}" placeholder="輸入回覆內容" style="flex:1;min-width:180px"><button class="btn dark sm">${val?'儲存修改':'進行回覆'}</button>${val?`<button type="button" class="btn ghost sm" data-act="adm-edit-cancel">取消</button>`:''}</form>`;
+  return `<h1 style="margin-bottom:14px">客服回覆</h1>
+   <div class="tabs" style="margin-bottom:14px">${tabs.map(([k,t])=>`<button class="${admSupF===k?'on':''}" data-act="adm-supf" data-v="${k}">${t}（${cnt(k)}）</button>`).join('')}
+    <select class="in" id="adm-supt" aria-label="問題類型篩選" style="width:auto;margin-left:auto;align-self:center"><option value="">全部問題類型</option>${TICKET_TYPES.map(c=>`<option ${admSupT===c?'selected':''}>${c}</option>`).join('')}</select></div>
+   ${list.length?list.map(t=>{const exists=S.users.some(u=>normEmail(u.email)===normEmail(t.account));return `<div class="card stack" style="margin-bottom:12px">
+    <div class="row between"><span><b>${esc(t.type)}</b> <span class="small muted">${esc(t.account)}・${fmt(t.created)}</span></span>
+     ${t.status==='open'?'<span class="badge b-pending">待處理</span>':t.status==='failed'?'<span class="badge b-bad">聯繫失敗</span>':'<span class="badge b-ok">已回覆</span>'}</div>
+    <div>${esc(t.body)}</div>
+    <div class="small">帳號是否存在：${exists?'<span class="badge b-ok">存在</span>':'<span class="badge b-bad">不存在</span>'}${exists?'':' <span class="tiny muted">（非會員無法收到站內通知）</span>'}</div>
+    ${t.status==='open'?`${form(t)}${exists?'':`<div><button class="btn ghost sm" data-act="adm-acct-err" data-id="${t.id}">或：回覆帳號錯誤</button></div>`}`
+      :admEdit===t.id?form(t,t.reply):`<div class="row between"><div class="small muted">💬 ${esc(t.reply)}</div><button class="btn ghost sm" data-act="adm-edit-reply" data-id="${t.id}">修改回覆</button></div>`}
+   </div>`}).join(''):'<div class="card">🎉 這裡沒有客服單</div>'}`
+}
+
+/* =========================================================
+   事件處理
+   ========================================================= */
+const A={
+  'modal-bg':(t,e)=>{if(e.target===t)closeModal()},
+  close:()=>closeModal(),
+  menu:()=>$('#nav').classList.toggle('open'),
+  reset:()=>{modal(`<h3>重設示範資料？</h3><p class="muted">會清除你在這台裝置上的所有操作，回到初始示範資料。</p><div class="acts"><button class="btn ghost" data-act="close">取消</button><button class="btn warn" data-act="reset-ok">重設</button></div>`)},
+  'reset-ok':()=>{S=seed();save();closeModal();toast('已重設');go('/');render()},
+  'open-listing':(t,e)=>{if(e.target.closest('[data-act=fav]'))return;go('/listing/'+t.dataset.id)},
+  fav:(t,e)=>{e.stopPropagation();const u=cur();if(!u)return needLogin(location.hash.slice(1),'登入會員後即可收藏房源，建立你的收藏名單。');
+    const id=t.dataset.id;const i=u.favs.indexOf(id);i>=0?u.favs.splice(i,1):u.favs.push(id);save();toast(i>=0?'已取消收藏':'已加入收藏名單');
+    if(parse().parts[0]==='listing'||parse().parts[0]==='me')render();else refreshResults()},
+  tagf:t=>{const x=t.dataset.t;F.tags=F.tags.includes(x)?F.tags.filter(y=>y!==x):[...F.tags,x];t.classList.toggle('on');refreshResults()},
+  view:t=>{F.view=t.dataset.v;refreshResults()},
+  'clear-filter':()=>{Object.assign(F,{q:'',zone:'',type:'',max:'',tags:[],adv:[],page:1});advOpen=false;render()},
+  'adv-toggle':()=>{advOpen=!advOpen;advDraft=[...F.adv];refreshSearch()},
+  'adv-clear':()=>{advDraft=[];refreshSearch()},
+  'adv-apply':()=>{F.adv=[...advDraft];F.page=1;advOpen=false;refreshSearch()},
+  'adv-rm':t=>{F.adv=F.adv.filter(k=>k!==t.dataset.k);F.page=1;refreshSearch()},
+  'adv-reset':()=>{F.adv=[];F.page=1;refreshSearch()},
+  page:t=>{F.page=+t.dataset.v;refreshResults();$('#results').scrollIntoView({behavior:'smooth',block:'start'})},
+  totop:()=>window.scrollTo({top:0,behavior:'smooth'}),
+  // guide
+  gtab:t=>{guideTab=t.dataset.v;render()},
+  kcat:t=>{knowCat=t.dataset.v;render()},
+  'cl-toggle':t=>{const it=getChecklist().find(i=>i.id===t.dataset.id);it.checked=t.checked;save();render()},
+  'cl-del':t=>{const o=owner();S.checklists[o]=getChecklist().filter(i=>i.id!==t.dataset.id);save();render()},
+  'cl-add':()=>clAddModal(),
+  'cl-add-ok':()=>{const n=$('#m-name').value.trim();if(!n){$('#m-err').classList.remove('hide');return}getChecklist().push({id:nid('c'),name:n,cat:$('#m-cat').value,checked:false,custom:true});save();closeModal();render();toast('已新增項目')},
+  'cl-reset':()=>{S.checklists[owner()]=buildChecklist(cur());save();render();toast('已重置客製化清單')},
+  'k-add':t=>{const k=KNOW[t.dataset.i];getChecklist().push({id:nid('c'),name:k[3],cat:k[0],checked:true});save();toast('已加入檢查清單（並自動勾選）');render()},
+  carry:()=>{const items=getChecklist().filter(i=>i.checked).map(i=>i.name);if(!items.length)return toast('請先勾選要帶入的項目');
+    if(!cur()){modal(`<h3>尚未登入會員</h3><p class="muted">登入後紀錄可雲端同步；也可以先暫存在這台裝置，稍後登入再同步。剛剛勾選的 ${items.length} 個項目都會保留。</p>
+      <div class="acts"><button class="btn ghost" data-act="carry-local">先在本機暫存</button><button class="btn pri" data-act="carry-login">登入並同步</button></div>`);return}
+    S.carry[owner()]=items;save();toast('已雲端同步，前往現場看房紀錄');go('/record/new')},
+  'carry-local':()=>{S.carry.guest=getChecklist().filter(i=>i.checked).map(i=>i.name);save();closeModal();go('/record/new')},
+  'carry-login':()=>{S.carry.guest=getChecklist().filter(i=>i.checked).map(i=>i.name);save();closeModal();go('/login?r=/record/new')},
+  // record form
+  'prop-new':()=>goPropNew(),
+  'prop-save':t=>saveProp(t.dataset.v),
+  'prop-back':(t,e)=>{e.preventDefault();if(RF)RF_KEEP=true;go(RF_RET||'/record/new')},
+  star:t=>{const k=t.dataset.k,v=+t.dataset.v;if(k==='overall'){RF.overall=v;$('#ov-t').textContent=v+' / 5'}else RF.ratings[k]=v;t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v<=v))},
+  chk:t=>{const c=RF.checks[t.dataset.i];c.v=c.v===t.dataset.v?'':t.dataset.v;$('#checks').innerHTML=checksHTML()},
+  'add-check':()=>{const i=$('#new-check');const v=i.value.trim();if(!v)return;RF.checks.push({name:v,v:''});i.value='';$('#checks').innerHTML=checksHTML()},
+  'del-check':t=>{RF.checks.splice(t.dataset.i,1);$('#checks').innerHTML=checksHTML()},
+  ptag:t=>{const g=RF[t.dataset.g],x=t.dataset.t;const i=g.indexOf(x);i>=0?g.splice(i,1):g.push(x);t.classList.toggle('on')},
+  'del-photo':t=>{RF.photos.splice(t.dataset.i,1);$('#thumbs').innerHTML=thumbsHTML()},
+  rsave:t=>saveRecord(t.dataset.v),
+  'new-again':()=>{closeModal();if(location.hash==='#/record/new')render()},
+  // records
+  rsel:t=>{const o=owner();S.compare[o]=S.compare[o]||[];const a=S.compare[o];const id=t.dataset.id;
+    if(t.checked){if(a.length>=4){t.checked=false;return toast('最多只能比較 4 筆')}a.push(id)}else S.compare[o]=a.filter(x=>x!==id);save();render()},
+  'rsel-clear':()=>{S.compare[owner()]=[];save();render()},
+  need2:(t,e)=>{e.preventDefault();toast('請選擇 2 到 4 筆紀錄才能開始比較')},
+  rec2post:t=>{const u=cur();if(!u){closeModal();return needLogin('/records','轉成心得需要登入會員。')}if(blockedByStatus())return;closeModal();go('/forum?new=1&rec='+t.dataset.id)},
+  'rec2post-pick':()=>{const u=cur();if(!u)return needLogin('/forum','轉成心得需要登入會員。');const list=S.records.filter(r=>r.owner===u.id&&r.status==='saved');
+    modal(`<h3>選擇要分享的看房紀錄</h3><p class="small muted">會帶入評分、優缺點與檢查結果；私人備註與照片不會公開。</p>
+     ${list.length?`<div class="side-list" style="margin-top:10px">${list.map(r=>`<button data-act="rec2post" data-id="${r.id}"><span><b>${esc(rName(r))}</b><br><small class="muted">${esc(r.date)}・整體 ${r.overall}/5</small></span><span>→</span></button>`).join('')}</div>`
+       :'<p style="margin-top:10px">還沒有已完成的看房紀錄。</p>'}
+     <div class="acts"><button class="btn ghost" data-act="close">取消</button><a class="btn ghost" href="#/records" data-act="close">前往我的看房紀錄</a></div>`)},
+  rview:t=>{const r=S.records.find(x=>x.id===t.dataset.id);r&&recordDetail(r)},
+  rdel:t=>{modal(`<h3>刪除這筆看房紀錄？</h3><p class="muted">刪除後無法復原。</p><div class="acts"><button class="btn ghost" data-act="close">取消</button><button class="btn warn" data-act="rdel-ok" data-id="${t.dataset.id}">刪除</button></div>`)},
+  'rdel-ok':t=>{const id=t.dataset.id;S.records=S.records.filter(r=>r.id!==id);const o=owner();S.compare[o]=(S.compare[o]||[]).filter(x=>x!==id);save();closeModal();render();toast('已刪除')},
+  // compare
+  'cmp-move':t=>{const a=S.compare[owner()];const i=+t.dataset.i,j=i+ +t.dataset.d;[a[i],a[j]]=[a[j],a[i]];save();render()},
+  'cmp-rm':t=>{const o=owner();S.compare[o]=S.compare[o].filter(x=>x!==t.dataset.id);save();render();toast('已從比較中移除')},
+  final:t=>{const o=owner();S.finalPick[o]=S.finalPick[o]===t.dataset.id?null:t.dataset.id;save();render();if(S.finalPick[o])toast('已標記為最終選擇 🎉')},
+  export:()=>modal(`<h3>匯出比較結果</h3><p class="muted small">選擇要匯出的格式：</p><div class="acts" style="justify-content:stretch"><button class="btn ghost" style="flex:1" data-act="exp-pdf">📄 儲存為 PDF</button><button class="btn ghost" style="flex:1" data-act="exp-img">🖼 儲存為圖片</button></div><p class="tiny muted" style="margin-top:10px">PDF：在列印視窗選擇「另存為 PDF」。</p>`),
+  'exp-pdf':()=>{closeModal();setTimeout(()=>window.print(),100)},
+  'exp-img':()=>{closeModal();exportImage()},
+  share:()=>modal(`<h3>分享比較結果</h3><p class="muted small">選擇分享對象：</p><div class="stack" style="margin-top:10px">
+    <button class="btn ghost block" data-act="sh-copy">📋 複製摘要（傳給室友／家人）</button>
+    ${navigator.share?'<button class="btn ghost block" data-act="sh-native">📱 使用手機分享</button>':''}
+    <button class="btn ghost block" data-act="sh-forum">💬 帶到交流版發文，詢問大家意見</button></div><div class="acts"><button class="btn ghost" data-act="close">取消</button></div>`),
+  'sh-copy':()=>{const txt=compareSummary();(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('已複製到剪貼簿')).catch(()=>{modal(`<h3>請手動複製</h3><textarea class="in" style="min-height:200px">${esc(txt)}</textarea><div class="acts"><button class="btn pri" data-act="close">完成</button></div>`)});closeModal()},
+  'sh-native':()=>{navigator.share({title:'學租圈 看房比較',text:compareSummary()}).catch(()=>{});closeModal()},
+  'sh-forum':()=>{if(!cur()){closeModal();return needLogin('/compare','發文需要登入會員')}S.postDraft=compareSummary()+'\n\n大家覺得哪一間比較好呢？';save();closeModal();go('/forum?new=1')},
+  'cmp-end':()=>modal(`<h3>結束比較？</h3><p class="muted">比較清單會被清空，看房紀錄不會刪除。</p><div class="acts"><button class="btn ghost" data-act="close">繼續比較</button><button class="btn dark" data-act="cmp-end-ok">結束比較</button></div>`),
+  'cmp-end-ok':()=>{S.compare[owner()]=[];save();closeModal();go('/records');toast('已結束比較')},
+  // forum
+  fcat:t=>{forumCat=t.dataset.v;render()},
+  fsort:t=>{forumSort=t.dataset.v;render()},
+  fzone:t=>{forumZone=t.dataset.v;render()},
+  fq:t=>{forumQ=t.dataset.v;render()},
+  'save-post':(t,e)=>{e.stopPropagation();const u=cur();if(!u)return needLogin(location.hash.slice(1),'登入後即可收藏貼文。');u.savedPosts=u.savedPosts||[];const i=u.savedPosts.indexOf(t.dataset.id);i>=0?u.savedPosts.splice(i,1):u.savedPosts.push(t.dataset.id);save();toast(i>=0?'已取消收藏':'已收藏貼文');render()},
+  best:t=>{const p=S.posts.find(x=>x.id===t.dataset.p);const u=cur();if(!u||u.id!==p.uid)return;p.best=t.dataset.c;const c=p.comments.find(x=>x.id===p.best);if(c&&c.uid)notify(c.uid,`你在〈${p.title}〉的回覆被選為最佳解答！`);save();toast('已標記為最佳解答');render()},
+  'chat-q':t=>{chatAsk(t.dataset.v)},
+  'chat-fb':t=>{const m=CHAT.msgs[+t.dataset.i];m.voted=true;if(t.dataset.v==='ok')CHAT.msgs.push({who:'bot',t:'太好了！還有其他問題都可以再問我。'});else CHAT.msgs.push({who:'bot',t:'抱歉沒幫上忙，可以按下方「轉接真人客服」，我會把剛剛的對話帶過去。'});refreshChat()},
+  'chat-esc':()=>{const qs=CHAT.msgs.filter(m=>m.who==='me').map(m=>'・'+m.t).join('\n');const f=$('#ticket-form');if(!f)return;f.body.value=(qs?'【AI 客服對話中的問題】\n'+qs+'\n\n':'')+f.body.value.replace(/^【AI 客服對話中的問題】[\s\S]*?\n\n/,'');f.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>f.account.value?f.body.focus():f.account.focus(),400)},
+  'del-acct':()=>{modal(`<h3>確定要刪除帳號嗎？</h3>
+   <div class="del-box bad"><b>以下資料會全部清空，且無法復原：</b><ul><li>個人資料（姓名、電話、Email）</li><li>學生驗證狀態與學生證資料</li><li>僅本人可見的看房紀錄、筆記與收藏</li></ul></div>
+   <div class="del-box keep"><b>公開心得會匿名保留</b><div>你發表過的房源評價與心得會繼續留在網站上，發文者改顯示為「已註銷用戶」。</div></div>
+   <div style="margin-top:14px"><label class="f" for="del-in">請輸入 <b style="color:var(--error);font-family:monospace">DELETE</b> 以確認</label><input class="in" id="del-in" autocomplete="off" placeholder="DELETE" style="font-family:monospace"></div>
+   <div class="acts"><button class="btn ghost" data-act="close">取消</button><button class="btn warn" id="del-ok" data-act="del-ok" disabled>永久刪除帳號</button></div>`);setTimeout(()=>{const i=$('#del-in');if(i)i.focus()},50)},
+  'del-ok':()=>{const u=cur();if(!u||$('#del-in').value.trim()!=='DELETE')return;deleteAccount(u);closeModal();go('/');setTimeout(()=>toast('帳號與個人資料已成功刪除'),60)},
+  'adm-ptab':t=>{admPostTab=t.dataset.v;render()},
+  'adm-logtab':t=>{admLogTab=t.dataset.v;render()},
+  'adm-rec-stats':()=>{const r=S.records;const done=r.filter(x=>x.status==='saved').length;const by=ZONES.map(z=>[z,r.filter(x=>(L(x.listingId)||{}).zone===z).length]);
+    modal(`<h3>看房紀錄統計</h3><p class="small muted">看房紀錄僅本人可見，後台只顯示匿名統計，不顯示個別內容。</p><div class="kpi" style="margin-top:10px"><div class="card"><span>全部</span><b>${r.length}</b></div><div class="card"><span>已完成</span><b>${done}</b></div><div class="card"><span>草稿</span><b>${r.length-done}</b></div></div><div style="margin-top:12px">${by.map(([z,n])=>`<div class="bar"><span>${z}</span><i><u style="width:${n/Math.max(1,...by.map(b=>b[1]))*100}%"></u></i><span>${n}</span></div>`).join('')}<div class="bar"><span>自行輸入房源</span><i><u style="width:0"></u></i><span>${r.filter(x=>x.mode==='manual').length}</span></div></div><div class="acts"><button class="btn pri" data-act="close">關閉</button></div>`)},
+  rv:t=>{const p=S.posts.find(x=>x.id===t.dataset.id);if(!p||p.status!=='pending')return;p.review=p.review||{};const k=t.dataset.k;p.review[k]=p.review[k]===t.dataset.v?'':t.dataset.v;save();$('#rv-box').innerHTML=reviewHTML(p);const pb=$('#rv-pub');if(pb)pb.innerHTML=pubHTML(p)},
+  fclear:()=>{forumQ='';forumZone='';render()},
+  'forum-new':t=>{const c=t.dataset.cat?'&cat='+encodeURIComponent(t.dataset.cat):'';if(!cur())return needLogin('/forum?new=1'+c,'分享貼文需要登入會員。');if(blockedByStatus())return;go('/forum?new=1'+c)},
+  'forum-back':()=>go('/forum'),
+  'open-post':t=>go('/post/'+t.dataset.id),
+  like:t=>{const p=S.posts.find(x=>x.id===t.dataset.id);p.likes++;save();render()},
+  'post-preview':()=>{const f=document.querySelector('form[data-form=post]');const l=L(f.listingId.value);
+    $('#preview').innerHTML=`<label class="f" style="margin-top:6px">預覽</label><div class="preview-box"><span class="chip">${esc(f.cat.value)}</span>${l?` <span class="chip leaf">🏠 ${esc(l.road)}</span>`:''}<h3 style="margin:8px 0">${esc(f.title.value)||'（尚未輸入標題）'}</h3><p style="white-space:pre-wrap">${esc(f.body.value)||'（尚未輸入內容）'}</p><div class="small muted">${esc(cur().name)}・剛剛</div></div>`},
+  // me
+  metab:t=>{meTab=t.dataset.v;location.hash==='#/me'?render():go('/me')},
+  logout:()=>{S.session=null;save();toast('已登出');go('/')},
+  'fp-resend':()=>{sendCode();toast('已重新傳送驗證碼')},
+  'fp-reset':()=>{FP={step:1,email:'',code:'',admin:false}},
+  // admin
+  'admin-logout':()=>{S.admin=false;save();go('/admin')},
+  'adm-open-member':t=>go('/admin/member/'+t.dataset.id),
+  'adm-open-post':t=>go('/admin/posts/'+t.dataset.id),
+  'adm-verify':t=>{const u=S.users.find(x=>x.id===t.dataset.id);
+    if(t.dataset.v==='ok'){u.verify='verified';notify(u.id,'你的學生身分驗證已通過！現在可以使用所有會員功能。');u.logs.push({t:new Date().toISOString(),msg:'學生身分驗證通過'});admLog(`${u.name}：學生身分驗證通過`);save();render();toast('已更新為已驗證')}
+    else modal(`<h3>驗證不通過</h3><label class="f">通知會員補交的原因</label><textarea class="in" id="m-reason">學生證照片模糊，請重新上傳清楚的照片。</textarea><div class="acts"><button class="btn ghost" data-act="close">取消</button><button class="btn warn" data-act="adm-verify-no" data-id="${u.id}">送出通知</button></div>`)},
+  'adm-verify-no':t=>{const u=S.users.find(x=>x.id===t.dataset.id);const r=$('#m-reason').value.trim();u.verify='rejected';notify(u.id,'學生身分驗證未通過，請補交或重新驗證：'+r);u.logs.push({t:new Date().toISOString(),msg:'驗證未通過，通知補交：'+r});admLog(`${u.name}：驗證未通過，已通知補交`);save();closeModal();render();toast('已通知會員補交或重新驗證')},
+  'adm-verify-remind':t=>{const u=S.users.find(x=>x.id===t.dataset.id);notify(u.id,'提醒您完成學生身分驗證，以使用完整會員功能。');u.logs.push({t:new Date().toISOString(),msg:'發送驗證提醒'});admLog(`${u.name}：發送驗證提醒`);save();render();toast('已發送提醒')},
+  'adm-restore':t=>{const u=S.users.find(x=>x.id===t.dataset.id);u.status='active';u.until=null;notify(u.id,'你的帳號已恢復正常使用。');u.logs.push({t:new Date().toISOString(),msg:'恢復帳號正常使用'});admLog(`${u.name}：恢復帳號`);save();render();toast('已恢復帳號')},
+  'adm-pub':t=>{const p=S.posts.find(x=>x.id===t.dataset.id);const rs=reviewStat(p);if(rs.done<REVIEW_N||rs.bad){toast('請先完成檢查表，且全部符合才能發布');return}p.status='published';p.created=new Date().toISOString();notify(p.uid,`你的貼文〈${p.title}〉已通過審核並公開。`);admLog(`發布文章〈${p.title}〉`);save();toast('文章已發布');go('/admin/posts')},
+  'adm-cmt-show':t=>{const p=S.posts.find(x=>x.id===t.dataset.p);const c=p.comments.find(x=>x.id===t.dataset.c);c.status='shown';c.handledAt=new Date().toISOString();notify(c.uid,`你在〈${p.title}〉的留言已通過審核並顯示。`);admLog(`顯示留言（${c.author}）`);save();render();toast('留言已顯示並通知留言者')},
+  'adm-cmt-restore':t=>{const p=S.posts.find(x=>x.id===t.dataset.p);const c=p.comments.find(x=>x.id===t.dataset.c);c.status='shown';c.handledAt=new Date().toISOString();
+    const u=S.users.find(x=>x.id===c.uid);if(u)u.violations=u.violations.filter(v=>v.ref!==c.id);
+    notify(c.uid,`你在〈${p.title}〉的留言經重新審核，已恢復顯示。`);admLog(`恢復留言（${c.author}），並撤銷該筆違規紀錄`);save();render();toast('已恢復顯示')},
+  'adm-cmt-rehide':t=>{const p=S.posts.find(x=>x.id===t.dataset.p);const c=p.comments.find(x=>x.id===t.dataset.c);c.status='pending';c.handledAt='';admLog(`留言（${c.author}）改回待審核`);save();render();toast('已改回待審核')},
+  terms:(t,e)=>{e.preventDefault();e.stopPropagation();const lb=t.closest('label');openTerms(lb?lb.querySelector('input[name=agree]'):null)},
+  'terms-agree':()=>{if(termsBox)termsBox.checked=true;closeModal()},
+  'adm-supf':t=>{admSupF=t.dataset.v;admEdit='';render()},
+  'adm-edit-reply':t=>{admEdit=t.dataset.id;render()},
+  'adm-edit-cancel':()=>{admEdit='';render()},
+  'adm-acct-err':t=>{const tk=S.tickets.find(x=>x.id===t.dataset.id);tk.status='failed';tk.reply='您輸入的帳號不存在，請確認帳號後重新聯繫客服。';admLog(`客服：${tk.account} 帳號不存在，聯繫失敗`);save();render();toast('已回覆帳號錯誤')},
+};
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;
+  const a=t.dataset.act;if(A[a]){if(t.tagName==='BUTTON'&&t.type!=='submit'&&!t.closest('form'))e.preventDefault();A[a](t,e)}
+  if(t.closest('nav.main'))$('#nav').classList.remove('open');
+});
+document.addEventListener('click',e=>{if(e.target.closest('nav.main a'))$('#nav').classList.remove('open')});
+document.addEventListener('input',e=>{const f=e.target.dataset.f;if(f==='q'){F.q=e.target.value.trim();F.page=1;refreshResults();const b=$('#adv-apply');if(b)b.textContent=`顯示 ${advCount(advDraft)} 間房源`}
+  if(e.target.closest&&e.target.closest('[data-form=property]')){const f=e.target.form,pv=$('#pf-preview');if(f&&pv)pv.textContent=propAddr({district:f.district.value,street:f.street.value.trim(),lane:f.lane.value.trim(),alley:f.alley.value.trim(),no:f.no.value.trim(),floor:f.floor.value.trim()})||'—'}
+  if(e.target.id==='del-in'){const b=$('#del-ok');if(b)b.disabled=e.target.value.trim()!=='DELETE'}});
+document.addEventListener('change',e=>{const k=e.target.dataset.adv;if(k!==undefined){advDraft=e.target.checked?[...new Set([...advDraft,k])]:advDraft.filter(x=>x!==k);$('#adv-n').textContent=advDraft.length;$('#adv-apply').textContent=`顯示 ${advCount(advDraft)} 間房源`}
+  if(e.target.dataset.fz){forumZone=e.target.value;render()}
+  if(e.target.id==='rec-obj'){if(e.target.value==='__new__'){applyObj('');goPropNew()}else applyObj(e.target.value)}
+  if(e.target.id==='pf-district'){const pv=$('#pf-preview');if(pv){const f=e.target.form;pv.textContent=propAddr({district:f.district.value,street:f.street.value,lane:f.lane.value,alley:f.alley.value,no:f.no.value,floor:f.floor.value})||'—'}}
+  if(e.target.name==='cat'&&e.target.closest('[data-form=post]')){const b=$('#score-box');if(b)b.classList.toggle('hide',e.target.value!=='看屋心得')}});
+/* header 縮小、回到頂部 */
+document.body.insertAdjacentHTML('beforeend','<button id="totop" data-act="totop" aria-label="回到頁面頂端" title="回到頂端">↑</button>');
+function onScroll(){const y=window.scrollY;const h=$('#hdr');if(h)h.classList.toggle('compact',y>120&&!document.body.classList.contains('admin-mode'));const b=$('#totop');if(b)b.classList.toggle('show',y>400)}
+window.addEventListener('scroll',onScroll,{passive:true});
+document.addEventListener('change',e=>{const f=e.target.dataset.f;if(f&&f!=='q'){F[f]=e.target.value;F.page=1;refreshResults();const b=$('#adv-apply');if(b)b.textContent=`顯示 ${advCount(advDraft)} 間房源`}});
+document.addEventListener('change',e=>{if(e.target.id==='adm-supt'){admSupT=e.target.value;admEdit='';render()}});
+document.addEventListener('change',e=>{if(e.target.name==='kind'&&e.target.closest('[data-form=adm-punish]')){const fm=e.target.form,k=e.target.value;fm.querySelector('.days-box').classList.toggle('hide',k!=='temp');fm.querySelector('.reason-req').classList.toggle('hide',k==='none')}});
+
+const FORMS={
+  search:()=>{F.page=1;if(advOpen){F.adv=[...advDraft];advOpen=false;refreshSearch()}else refreshResults();$('#results').scrollIntoView({behavior:'smooth'})},
+  chat:f=>{const q=f.q.value.trim();if(!q)return;f.q.value='';chatAsk(q)},
+  login:f=>{const em=f.email.value.trim().toLowerCase(),pw=f.pw.value,err=$('#login-err');
+    if(!em||!pw){err.textContent='請輸入帳號與密碼';return}
+    const u=S.users.find(x=>x.email.toLowerCase()===em);
+    if(!u){err.innerHTML='此帳號尚未註冊。<a href="#/register">前往註冊 →</a>';return}
+    if(u.pw!==pw){err.innerHTML='密碼不正確，請重新輸入。<a href="#/forgot">忘記密碼？</a>';f.pw.value='';f.pw.focus();return}
+    if(u.status==='disabled'){err.textContent='此帳號已被停用，如有疑問請聯絡客服中心。';return}
+    if(u.status==='suspended'){if(new Date(u.until)>new Date()){err.textContent=`此帳號暫時停權至 ${fmt(u.until)}。`;return}u.status='active'}
+    const moved=loginAs(u);toast(`登入成功，歡迎 ${u.name}！${moved?`已同步 ${moved} 筆本機紀錄`:''}`);go(f.dataset.r||'/')},
+  register:f=>{const err=$('#reg-err');const v=k=>f[k].value.trim();
+    if(!v('name')||!v('phone')||!v('email')||!f.pw.value){err.textContent='請填寫所有必填欄位';return}
+    if(!/^\S+@\S+\.\S+$/.test(v('email'))){err.textContent='Email 格式不正確';return}
+    if(S.users.some(u=>u.email.toLowerCase()===v('email').toLowerCase())){err.innerHTML='此 Email 已註冊過，<a href="#/login">直接登入</a>';return}
+    if(f.pw.value.length<6){err.textContent='密碼至少 6 碼';return}
+    if(f.pw.value!==f.pw2.value){err.textContent='兩次輸入的密碼不一致';return}
+    if(!f.agree.checked){err.textContent='請勾選同意服務條款及隱私聲明';return}
+    const u={id:nid('U'),name:v('name'),phone:v('phone'),email:v('email'),pw:f.pw.value,school:'',schoolEmail:'',verify:'none',status:'active',created:new Date().toISOString(),needs:{budget:0,zones:[],type:'',tags:[]},favs:[],notices:[{t:new Date().toISOString(),msg:'註冊成功！請完成學生身分驗證以使用完整功能。',read:false}],violations:[],logs:[]};
+    S.users.push(u);loginAs(u);toast('註冊成功！下一步：學生身分驗證');meTab='verify';go('/me?tab=verify')},
+  fp1:f=>{const em=f.email.value.trim().toLowerCase();const ok=FP.admin?S.admins.some(a=>a.email===em):S.users.some(u=>u.email.toLowerCase()===em);
+    if(!ok){$('#fp-err').textContent=FP.admin?'查無此後台帳號信箱，請聯絡後台管理人員':'此電子郵件尚未註冊';return}FP.email=em;FP.step=2;render();sendCode()},
+  fp2:f=>{if(f.code.value.trim()!==FP.code){$('#fp-err').textContent='驗證碼不正確，驗證失敗。請重新輸入或再次傳送驗證碼。';return}FP.step=3;render()},
+  fp3:f=>{const e=$('#fp-err');if(f.pw.value.length<6){e.textContent='密碼至少 6 碼';return}
+    if(f.pw.value!==f.pw2.value){e.textContent='修改密碼失敗：兩筆密碼不一致，請重新輸入。';return}
+    if(FP.admin){S.admins.find(a=>a.email===FP.email).pw=f.pw.value}else{S.users.find(u=>u.email.toLowerCase()===FP.email).pw=f.pw.value}
+    save();const ad=FP.admin;FP={step:1,email:'',code:'',admin:false};toast('成功修改密碼，請用新密碼登入');go(ad?'/admin':'/login')},
+  profile:f=>{const u=cur();u.name=f.name.value.trim()||u.name;u.phone=f.phone.value.trim();save();toast('已儲存個人檔案');render()},
+  verify:f=>{const u=cur();const s=f.school.value.trim(),em=f.schoolEmail.value.trim();
+    if(!s||!em){$('#v-err').textContent='請填寫學校與學校信箱';return}if(!/\.edu(\.tw)?$/i.test(em)){$('#v-err').textContent='請使用學校信箱（.edu.tw 結尾）';return}
+    u.school=s;u.schoolEmail=em;u.verify='pending';save();toast('已送出驗證，等待後台審核');render()},
+  needs:f=>{const u=cur();u.needs={budget:Number(f.budget.value)||0,type:f.type.value,zones:[...f.querySelectorAll('[name=zones]:checked')].map(i=>i.value),tags:[...f.querySelectorAll('[name=tags]:checked')].map(i=>i.value)};
+    S.checklists[u.id]=buildChecklist(u);save();toast('已儲存，看屋須知已更新為客製清單');render()},
+  'forum-search':f=>{forumQ=f.q.value.trim();render()},
+  post:f=>{const u=cur();if(!u)return needLogin('/forum?new=1','發表貼文需要登入會員。');if(blockedByStatus())return;const title=f.title.value.trim(),body=f.body.value.trim();
+    if(!title||!body){$('#post-err').textContent='請輸入標題與內容';return}
+    const id=f.dataset.id;
+    const zone=f.zone.value||(L(f.listingId.value)||{}).zone||'';const scores={};if(f.cat.value==='看屋心得')SCORE_KEYS.forEach(([k])=>{const v=+f['s_'+k].value;if(v)scores[k]=v});
+    if(id){const p=S.posts.find(x=>x.id===id);Object.assign(p,{title,body,cat:f.cat.value,listingId:f.listingId.value,zone,scores,review:{},status:'pending',reason:''})}
+    else S.posts.unshift({id:nid('P'),uid:u.id,author:u.name,title,body,cat:f.cat.value,listingId:f.listingId.value,zone,scores,status:'pending',created:new Date().toISOString(),likes:0,comments:[]});
+    save();
+    nextModal=(`<h3>✓ 貼文已送出</h3><p class="muted">貼文將由管理員審核，通過後會公開顯示並通知你；若需修改，會退回給你並附上意見。</p><div class="acts"><button class="btn pri" data-act="close">好的</button></div>`);go('/forum')},
+  comment:f=>{const u=cur();if(!u)return needLogin(location.hash.slice(1),'留言需要登入會員。');if(blockedByStatus())return;const b=f.body.value.trim();if(!b)return;
+    const p=S.posts.find(x=>x.id===f.dataset.id);p.comments.push({id:nid('C'),uid:u.id,author:u.name,body:b,status:'pending',created:new Date().toISOString()});save();toast('留言已送出，審核通過後顯示');render()},
+  ticket:f=>{const e=$('#t-err');if(!f.account.value.trim()||!f.body.value.trim()){e.textContent='請填寫帳號與問題內容';return}if(!/^\S+@\S+\.\S+$/.test(f.account.value.trim())){e.textContent='Email 格式不正確，請輸入註冊時使用的 Email';return}if(!f.agree.checked){e.textContent='請勾選已同意服務條款及隱私聲明';return}
+    S.tickets.push({id:nid('T'),account:f.account.value.trim(),type:f.type.value,body:f.body.value.trim(),created:new Date().toISOString(),status:'open',reply:''});save();
+    nextModal=`<h3>✓ 已送出</h3><p class="muted">客服會確認帳號後，以站內通知回覆你（可在會員中心「通知」查看）。</p><div class="acts"><button class="btn pri" data-act="close">好的</button></div>`;render()},
+  'admin-login':f=>{const a=S.admins.find(x=>x.id===f.id.value.trim());const e=$('#al-err');
+    if(!a){e.textContent='帳號不存在，請重新輸入';return}if(a.pw!==f.pw.value){e.innerHTML='密碼錯誤，請重新輸入。<a href="#/forgot?admin=1">忘記密碼？</a>';return}
+    S.admin=true;save();toast('成功登入後台管理系統');render()},
+  'adm-search':f=>{admQ=f.q.value.trim();admF=f.f.value;render()},
+  'adm-punish':f=>{const u=S.users.find(x=>x.id===f.dataset.id);const k=f.kind.value,r=f.reason.value.trim(),now=new Date().toISOString();let msg='';
+    const err=$('#pun-err');if(k!=='none'&&!r){err.textContent='請輸入處分原因';f.reason.focus();return}
+    if(k==='temp'&&!(+f.days.value>=1)){err.textContent='請輸入停權天數（至少 1 天）';f.days.focus();return}
+    if(k==='none'){msg='審核不違規，維持帳號正常使用'}
+    if(k==='warn'){msg='警告：'+r;notify(u.id,'⚠ 警告通知：'+(r||'您的行為違反社群規範，請注意。'))}
+    if(k==='temp'){const d=Math.max(1,Math.floor(+f.days.value));u.status='suspended';u.until=new Date(Date.now()+d*864e5).toISOString();msg=`暫時停權 ${d} 天：${r}`;notify(u.id,`你的帳號已被暫時停權 ${d} 天。原因：${r||'違反社群規範'}`)}
+    if(k==='perm'){u.status='disabled';msg='永久停權（停用帳號）：'+r;notify(u.id,'你的帳號已被永久停權。原因：'+r)}
+    const res={none:'不違規',warn:'警告',temp:'暫時停權',perm:'永久停權'}[k];u.violations.forEach(v=>{if(!v.handled){v.handled=true;v.result=res}});
+    u.logs.push({t:now,msg});admLog(`${u.name}：${msg}`);save();toast('已儲存管理紀錄');go('/admin/members')},
+  'adm-return':f=>{const p=S.posts.find(x=>x.id===f.dataset.id);p.status='returned';p.reason=f.reason.value.trim();notify(p.uid,`你的貼文〈${p.title}〉需要修改：${p.reason}`);admLog(`退回文章〈${p.title}〉`);save();toast('文章已退回並通知撰寫者');go('/admin/posts')},
+  'adm-delpost':f=>{const p=S.posts.find(x=>x.id===f.dataset.id);p.status='deleted';p.reason=f.reason.value.trim();notify(p.uid,`你的貼文〈${p.title}〉因違規已被刪除：${p.reason}`);addViolation(p.uid,'貼文違規',`〈${p.title}〉遭刪除：${p.reason}`,p.id);admLog(`刪除文章〈${p.title}〉：${p.reason}`);save();toast('文章已刪除');go('/admin/posts')},
+  'adm-cmt':f=>{const r=f.reason.value.trim();if(!r){toast('請輸入違規原因');f.reason.focus();return}const p=S.posts.find(x=>x.id===f.dataset.p);const c=p.comments.find(x=>x.id===f.dataset.c);c.status='hidden';c.reason=r;c.handledAt=new Date().toISOString();notify(c.uid,`你在〈${p.title}〉的留言因違規已被刪除：${r}`);addViolation(c.uid,'留言違規',`於〈${p.title}〉的留言遭刪除：${r}`,c.id);admLog(`刪除留言（${c.author}）：${r}`);save();toast('留言已刪除並通知撰寫者');render()},
+  'adm-reply':f=>{const t=S.tickets.find(x=>x.id===f.dataset.id);const r=f.reply.value.trim();if(!r){toast('回覆內容不能是空白');f.reply.value='';f.reply.focus();return}
+    const edit=t.status!=='open';t.reply=r;t.status='replied';const u=S.users.find(x=>normEmail(x.email)===normEmail(t.account));if(u)notify(u.id,`客服${edit?'更新了回覆':'回覆'}：${t.reply}`);
+    admLog(`客服${edit?'修改回覆':'回覆'} ${t.account}`);admEdit='';save();toast(edit?'已更新回覆':'已回覆');render()},
+};
+document.addEventListener('submit',e=>{const f=e.target;const k=f.dataset.form;if(k&&FORMS[k]){e.preventDefault();FORMS[k](f)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if(e.key==='Enter'&&e.target.id==='new-check'){e.preventDefault();A['add-check']()}if(e.key==='Enter'&&e.target.id==='m-name'){e.preventDefault();A['cl-add-ok']()}});
+
+render();
+</script>
 </body>
 </html>
