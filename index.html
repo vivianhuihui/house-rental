@@ -791,14 +791,26 @@ function matchScore(l,u){
   if(n.budget&&l.price<=n.budget)s++; if(n.zones.includes(l.zone))s++; if(n.type&&l.type===n.type)s++;
   s+=n.tags.filter(t=>l.tags.includes(t)).length;return s
 }
+/* 我手動新增物件的看房紀錄（已完成）也放進找房結果，只有自己看得到 */
+function myRecListings(){const o=owner();return S.records.filter(r=>r.owner===o&&r.status==='saved'&&!L(r.listingId)).map(r=>({id:'R'+r.id,recId:r.id,mine:true,title:rName(r),zone:'',road:(r.manual&&r.manual.addr)||'',price:rRent(r),type:'手動新增物件',size:0,floor:'',tags:[],feat:[],rating:r.overall||0,reviews:0,desc:r.impression||'',walk:99,ride:99,cover:r.photos[0]||''}))}
+const myRec=id=>{const o=owner();return S.records.find(r=>r.owner===o&&r.status==='saved'&&r.listingId===id)};
+function allListings(){return S.listings.concat(myRecListings())}
 function filtered(){
   const u=cur();
-  let arr=S.listings.filter(l=>baseMatch(l)&&passAdv(l,F.adv));
+  let arr=allListings().filter(l=>baseMatch(l)&&passAdv(l,F.adv));
   const so={price:(a,b)=>a.price-b.price,priceD:(a,b)=>b.price-a.price,rating:(a,b)=>b.rating-a.rating,match:(a,b)=>matchScore(b,u)-matchScore(a,u)||b.rating-a.rating};
   return arr.sort(so[F.sort]||so.match)
 }
 function lcard(l){
-  const u=cur();const fav=u&&u.favs.includes(l.id);const m=matchScore(l,u);
+  if(l.mine)return `<article class="lcard" data-act="rview" data-id="${l.recId}">
+   <div class="photo" style="background:var(--brand-tint)">${l.cover?`<img src="${l.cover}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:''}<span class="ptag">📝 我的看房紀錄</span></div>
+   <div class="body">
+    <div class="row between"><div class="price">${l.price?money(l.price)+'<small> /月</small>':'<small>租金未填</small>'}</div><span class="small" style="color:var(--gold)">${starTxt(l.rating)}</span></div>
+    <b>${esc(l.title)}</b>
+    <div class="small muted">${esc(l.road||'手動新增物件')}</div>
+    <div class="tiny muted">🔒 手動新增的物件，只有你看得到</div>
+   </div></article>`;
+  const u=cur();const rec=myRec(l.id);const fav=u&&u.favs.includes(l.id);const m=matchScore(l,u);
   return `<article class="lcard" data-act="open-listing" data-id="${l.id}">
    ${photo(l,`<button class="fav" data-act="fav" data-id="${l.id}" aria-label="收藏">${fav?'♥':'♡'}</button>`)}
    <div class="body">
@@ -807,6 +819,7 @@ function lcard(l){
     <div class="small muted">${esc(l.type)}・${l.size} 坪・${esc(l.road)}</div>
     <div class="tag-wrap">${l.tags.slice(0,3).map(t=>`<span class="chip">${t}</span>`).join('')}</div>
     ${m?`<div class="match">✓ 符合你的 ${m} 項租屋需求</div>`:''}
+    ${rec?`<div class="small">📝 你看過這間・整體 <span style="color:var(--gold)">${starTxt(rec.overall)}</span></div>`:''}
    </div></article>`
 }
 function mapView(arr){
@@ -814,7 +827,7 @@ function mapView(arr){
   return `<div class="map">
    ${ZONES.map(z=>`<div class="zone" style="left:${zp[z][0]}%;top:${zp[z][1]}%;width:${zp[z][2]}%;aspect-ratio:1"><span>${z}</span></div>`).join('')}
    <div class="school" style="left:58%;top:36%">清華大學</div><div class="school" style="left:80%;top:15%">陽明交大</div><div class="school" style="left:24%;top:82%">清大南大校區</div>
-   ${arr.map(l=>`<button class="pin" style="left:${l.x}%;top:${l.y}%" data-act="open-listing" data-id="${l.id}" title="${esc(l.title)}">${money(l.price)}</button>`).join('')}
+   ${arr.filter(l=>!l.mine).map(l=>`<button class="pin" style="left:${l.x}%;top:${l.y}%" data-act="open-listing" data-id="${l.id}" title="${esc(l.title)}">${money(l.price)}</button>`).join('')}
   </div><p class="tiny muted" style="margin-top:6px">＊示意地圖，點價格標籤可查看房源。</p>`
 }
 function resultsHTML(){
@@ -832,7 +845,7 @@ function resultsHTML(){
    ${arr.length?(F.view==='map'?mapView(arr):`<div class="cards">${show.map(lcard).join('')}</div>${pager}`)
      :`<div class="card" style="text-align:center;padding:40px">找不到符合條件的房源，試著放寬篩選條件吧！<br><br><button class="btn ghost" data-act="clear-filter">清除篩選</button></div>`}`
 }
-function advCount(sel){return S.listings.filter(l=>baseMatch(l)&&passAdv(l,sel)).length}
+function advCount(sel){return allListings().filter(l=>baseMatch(l)&&passAdv(l,sel)).length}
 function advBtnHTML(){const n=F.adv.length;return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>篩選條件${n?`<span class="cnt">${n}</span>`:''}<span aria-hidden="true" style="font-size:11px">${advOpen?'▲':'▼'}</span>`}
 function advHTML(){
   if(!advOpen)return '';
@@ -1120,7 +1133,7 @@ function saveRecord(kind){
   save();
   if(kind==='draft'){toast('已儲存為草稿');go('/records');return}
   modal(`<h3>✓ 儲存成功</h3><p class="muted">「${esc(rName(RF))}」已${kind==='compare'?'儲存並加入比較清單':'儲存到我的看房紀錄'}。接下來要做什麼？</p>
-   <div class="acts"><a class="btn ghost" href="#/records">返回紀錄列表</a><a class="btn ghost" href="#/record/new" data-act="new-again">繼續新增下一筆</a><a class="btn pri" href="#/compare">${kind==='compare'?'前往比較':'看房紀錄比較'}</a></div>`)
+   <div class="acts"><a class="btn ghost" href="#/records">返回紀錄列表</a><a class="btn ghost" href="#/record/new" data-act="new-again">繼續新增下一筆</a><a class="btn ghost" href="#/">到找房查看</a><a class="btn pri" href="#/compare">${kind==='compare'?'前往比較':'看房紀錄比較'}</a></div>`)
 }
 
 /* ---------- 我的看房紀錄 ---------- */
